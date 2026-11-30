@@ -40,7 +40,6 @@ public class StateMachine : MonoBehaviour
 
     public void OnInterrupt(InterruptType iT)
     {
-        Debug.Log("Interrupt");
         switch (iT)
         {
             case InterruptType.TheButton:

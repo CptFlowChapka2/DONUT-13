@@ -44,7 +44,6 @@ public class Player : MonoBehaviour
     {
         if (almightyAction)
         {
-            Debug.Log("Almighty Action");
             StateMachine.Instance.onInterrupt.Invoke(InterruptType.TheButton);
             almightyAction = false;
         }

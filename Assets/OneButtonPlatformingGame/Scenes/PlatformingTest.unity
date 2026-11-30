@@ -366,9 +366,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Idle
   durations:
-    anticipation: 0
+    anticipation: 5
     execution: 0
     recovery: 0
+  speed: 6
+  airSpeed: 3
 --- !u!4 &396058791
 Transform:
   m_ObjectHideFlags: 0
@@ -663,6 +665,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gravity
   gravityValue: -9.81
+  gravityValueOnGound: -4.905
 --- !u!4 &940095517
 Transform:
   m_ObjectHideFlags: 0
@@ -947,6 +950,10 @@ PrefabInstance:
       propertyPath: allForces.Array.data[0].value.y
       value: -9.81
       objectReference: {fileID: 0}
+    - target: {fileID: 4367540881743448248, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 13400000, guid: d5316a5b2ca4f7440a0e4adda35763b4, type: 2}
     - target: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_Name
       value: Player
