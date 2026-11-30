@@ -5,7 +5,7 @@ public class Gravity : State
 {
     [SerializeField] private float gravityValue = -9.81f;
 
-    protected override void OnEnter()
+    public override void OnEnter()
     {
         player.states.Add(this);
     }
@@ -15,7 +15,7 @@ public class Gravity : State
         return new Vector2(0f, gravityValue) * Time.fixedDeltaTime;
     }
 
-    protected override void OnExit()
+    public override void OnExit()
     {
         player.states.Remove(this);
     }

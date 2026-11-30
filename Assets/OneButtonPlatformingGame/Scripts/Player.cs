@@ -5,10 +5,21 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    #region Singleton
+
+    public static Player Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    #endregion
+    
     [SerializeField] private List<State> statesInit = new List<State>();
-    CumulState cumulState;
+    public HashSet<State> states;
     public float orientation;
-    private ActionState currentActionState;
+    public ActionState currentActionState;
 
     private InputReader inputReader;
     private Rigidbody rb;
@@ -16,15 +27,11 @@ public class Player : MonoBehaviour
 
     [NonSerialized] public bool almightyAction;
 
-    private void Awake()
+    private void Start()
     {
         rb = GetComponent<Rigidbody>();
         meshRenderer = GetComponentInChildren<MeshRenderer>();
-        cumulState.states = statesInit.ToHashSet();
-    }
-
-    private void Start()
-    {
+        states = statesInit.ToHashSet();
         inputReader = InputReader.Instance;
     }
 
@@ -37,12 +44,15 @@ public class Player : MonoBehaviour
     {
         if (almightyAction)
         {
-            //fait des trucs
+            Debug.Log("Almighty Action");
+            StateMachine.Instance.onInterrupt.Invoke(InterruptType.TheButton);
             almightyAction = false;
         }
         
+        StateMachine.Instance.ObserveAndUpdate();
+        
         Vector3 movement = rb.linearVelocity;
-        foreach (State state in cumulState.states)
+        foreach (State state in states)
         {
             Vector2 force = state.Tick();
             movement += new Vector3(force.x, force.y, 0);
@@ -55,10 +65,4 @@ public class Player : MonoBehaviour
         if (orientation < 0) meshRenderer.gameObject.transform.forward = Vector3.left;
         if (orientation > 0) meshRenderer.gameObject.transform.forward = Vector3.right;
     }
-}
-
-[Serializable]
-public struct CumulState
-{
-    [SerializeField] public List<State> states;
 }
