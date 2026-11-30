@@ -1,64 +1,64 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    public CumulState cumulState;
-    public PlayerState playerState;
+    [SerializeField] private List<State> statesInit = new List<State>();
+    CumulState cumulState;
+    public float orientation;
+    private ActionState currentActionState;
 
-    public bool rightOriented = true;
+    private InputReader inputReader;
+    private Rigidbody rb;
+    private MeshRenderer meshRenderer;
 
-    [NonSerialized] public float t;
+    [NonSerialized] public bool almightyAction;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+        meshRenderer = GetComponentInChildren<MeshRenderer>();
+        cumulState.states = statesInit.ToHashSet();
+    }
 
     private void Start()
     {
-        cumulState = new CumulState(true, false, ActionState.None);
+        inputReader = InputReader.Instance;
     }
-    
+
     private void Update()
     {
-        //Reset l'action du player au bout du temps donné pour cette action
-        if (cumulState.currentAction == ActionState.None) return;
-        t -= Time.deltaTime;
-        if (t <= 0f)
+        VerifyOrientation();
+    }
+
+    private void FixedUpdate()
+    {
+        if (almightyAction)
         {
-            cumulState.currentAction = ActionState.None;
+            //fait des trucs
+            almightyAction = false;
         }
+        
+        Vector3 movement = rb.linearVelocity;
+        foreach (State state in cumulState.states)
+        {
+            Vector2 force = state.Tick();
+            movement += new Vector3(force.x, force.y, 0);
+        }
+        rb.linearVelocity = movement;
+    }
+
+    private void VerifyOrientation()
+    {
+        if (orientation < 0) meshRenderer.gameObject.transform.forward = Vector3.left;
+        if (orientation > 0) meshRenderer.gameObject.transform.forward = Vector3.right;
     }
 }
 
 [Serializable]
 public struct CumulState
 {
-    public ActionState currentAction;
-    public bool isGrounded;
-    public bool isOnWall;
-
-    public CumulState(bool a, bool b, ActionState c)
-    {
-        isGrounded = a;
-        isOnWall = b;
-        currentAction = c;
-    }
-    public bool Equals(CumulState other)
-    {
-        if (isGrounded == other.isGrounded && isOnWall == other.isOnWall && currentAction == other.currentAction)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-}
-
-public enum ActionState
-{
-    None,
-    Jump,
-    Dive,
-    Slide,
-    GroundPound,
-    WallJump
+    [SerializeField] public List<State> states;
 }
