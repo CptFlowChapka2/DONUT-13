@@ -23,12 +23,13 @@ public class Player : MonoBehaviour
     [SerializeField] public Rigidbody rb;
     [SerializeField] private MeshRenderer meshRenderer;
 
-    public float currentHozizontalSpeed;
-    public float CurrentVerticalSpeed;
+    public float currentSpeed;
+    public Vector3 currentDirection;
     
     private void Start()
     {
-        cumulState = new CumulState(true, false, ActionState.None);
+        cumulState = new CumulState(false, false, ActionState.None);
+        rb.linearVelocity = new Vector3(0.1f, 0.1f, 0);
     }
     
     private void Update()
@@ -53,7 +54,7 @@ public class Player : MonoBehaviour
 
     public void ApplyVelocityChange()
     {
-        rb.linearVelocity = new Vector3(currentHozizontalSpeed, CurrentVerticalSpeed, 0);
+        rb.linearVelocity = currentDirection * currentSpeed;
     }
 }
 

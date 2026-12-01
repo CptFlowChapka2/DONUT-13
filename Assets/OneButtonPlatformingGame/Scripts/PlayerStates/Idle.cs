@@ -16,6 +16,7 @@ public class Idle : PlayerState
 
     public override void OnUpdate()
     {
-        player.currentHozizontalSpeed = walkingSpeed;
+        player.currentDirection = new Vector3(player.orientation, 0, 0).normalized;
+        player.currentSpeed = walkingSpeed;
     }
 }

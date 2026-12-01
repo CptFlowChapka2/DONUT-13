@@ -296,7 +296,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 72
+  m_Constraints: 120
   m_CollisionDetection: 0
 --- !u!114 &7984917324969059783
 MonoBehaviour:
@@ -318,3 +318,5 @@ MonoBehaviour:
   orientation: 0
   rb: {fileID: 5853862786912704322}
   meshRenderer: {fileID: 5086429511505572425}
+  currentSpeed: 0
+  currentDirection: {x: 0, y: 0, z: 0}

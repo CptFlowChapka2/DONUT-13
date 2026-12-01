@@ -163,9 +163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0fe2d973fd37d4ead0f453ee531e76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlmightyButton
-  player: {fileID: 1872185018}
   actionsToPerformDependingOnPlayerState:
-  - key: {fileID: 1001221944}
+  - key: {fileID: 0}
     value: 0
   - key: {fileID: 1679227803}
     value: 1
@@ -227,8 +226,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a26762b7b5e56243a2fc8addb80f62a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Diving
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
 --- !u!1 &379134828
 GameObject:
   m_ObjectHideFlags: 0
@@ -434,12 +435,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 433546836}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1872185019}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &433546840
 MonoBehaviour:
@@ -543,8 +544,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4558c4014919d0941b74c81f6dccf601, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeFallOnWall
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
 --- !u!1 &657884249
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,7 +577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73356e202c9b60c499d0ecff78877644, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
-  player: {fileID: 1872185018}
+  runnerMode: 0
 --- !u!4 &657884251
 Transform:
   m_ObjectHideFlags: 0
@@ -635,8 +638,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61eff3e4f0e266f428cba4b63b537041, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sliding
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
 --- !u!1 &891225404
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,8 +686,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d76fb7a0ecf3c1b49b4d0109fe9bb993, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jumping
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
 --- !u!1 &929631058
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,12 +734,12 @@ MonoBehaviour:
       currentAction: 0
       isGrounded: 1
       isOnWall: 1
-    value: {fileID: 1233040730}
+    value: {fileID: 1679227803}
   - key:
       currentAction: 0
       isGrounded: 0
       isOnWall: 1
-    value: {fileID: 537943127}
+    value: {fileID: 1774976939}
   - key:
       currentAction: 1
       isGrounded: 1
@@ -747,12 +754,12 @@ MonoBehaviour:
       currentAction: 1
       isGrounded: 0
       isOnWall: 1
-    value: {fileID: 1001221944}
+    value: {fileID: 0}
   - key:
       currentAction: 1
       isGrounded: 1
       isOnWall: 1
-    value: {fileID: 1001221944}
+    value: {fileID: 0}
   - key:
       currentAction: 2
       isGrounded: 0
@@ -762,7 +769,7 @@ MonoBehaviour:
       currentAction: 2
       isGrounded: 1
       isOnWall: 1
-    value: {fileID: 1001221944}
+    value: {fileID: 0}
   - key:
       currentAction: 2
       isGrounded: 1
@@ -773,7 +780,6 @@ MonoBehaviour:
       isGrounded: 0
       isOnWall: 1
     value: {fileID: 1250240469}
-  player: {fileID: 1872185018}
 --- !u!4 &929631060
 Transform:
   m_ObjectHideFlags: 0
@@ -842,8 +848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f94ee22ea4cc0445a6ab743ffed9521, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UNDEFINED
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  player: {fileID: 0}
 --- !u!1 &1233040728
 GameObject:
   m_ObjectHideFlags: 0
@@ -888,8 +893,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323af916dec8aba4bb379f590f8f54aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IdleOnWall
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
 --- !u!1 &1250240467
 GameObject:
   m_ObjectHideFlags: 0
@@ -934,8 +941,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7539942dd204ad8429dae5e86727b1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallJumping
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
 --- !u!1 &1679227801
 GameObject:
   m_ObjectHideFlags: 0
@@ -980,8 +989,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81e32204111a13846904b8f2e96877e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Idle
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
+  walkingSpeed: 10
 --- !u!1 &1754908256
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,8 +1135,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69d644538f7d3b44ca40148129d36419, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeFall
-  stateTimeFrame: 1
-  player: {fileID: 1872185018}
+  stateTimeFrame:
+    anticipation: 0
+    execution: 0
+    recovery: 0
+  airAccel: 0
+  gravitySpeed: 9.81
+  speedLimitBeforeNotAdding: 20
+  weightBrutality: 0.5
 --- !u!4 &1774976940
 Transform:
   m_ObjectHideFlags: 0
@@ -1140,17 +1158,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 929631060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1872185018 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+--- !u!4 &1872185019 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
   m_PrefabInstance: {fileID: 7109203794607740583}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d893cd755956474ab18197b93876d9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!1001 &7109203794607740583
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1165,7 +1177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 11.9
       objectReference: {fileID: 0}
     - target: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1206,21 +1218,27 @@ PrefabInstance:
     - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: playerState
       value: 
-      objectReference: {fileID: 1679227803}
+      objectReference: {fileID: 1774976939}
+    - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: currentDirection.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: cumulState.isGrounded
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 433546839}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 433546839}
   - {fileID: 379134830}
   - {fileID: 1754908260}
   - {fileID: 7109203794607740583}
