@@ -1,3 +1,5 @@
+using System;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class FreeFall : PlayerState
@@ -15,11 +17,14 @@ public class FreeFall : PlayerState
     private float xSpeed;
     private float ySpeed;
 
+    private void Awake()
+    {
+        stateTimeFrame.execution = Int32.MaxValue;
+    }
 
     public override void OnEnter()
     {
-        movementWhenEnteringState = new Vector3(0.1f, 0.1f, 0);
-        //movementWhenEnteringState = player.rb.linearVelocity;
+        movementWhenEnteringState = player.rb.linearVelocity;
         yPositionWhenEnteringState = player.transform.position.y;
         
         angleWhenEnteringState = Vector3.Angle(movementWhenEnteringState, Vector3.right * movementWhenEnteringState.x);

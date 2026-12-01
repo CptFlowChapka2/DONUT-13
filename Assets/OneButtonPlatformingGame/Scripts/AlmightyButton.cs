@@ -24,7 +24,7 @@ public class AlmightyButton : MonoBehaviour
     }
 
     public void OnClick()
-    {
+    {   
         player.cumulState.currentAction =
             actionsToPerformDependingOnPlayerState[player.playerState];
     }

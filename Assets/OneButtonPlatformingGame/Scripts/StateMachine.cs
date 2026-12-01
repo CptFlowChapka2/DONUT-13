@@ -29,14 +29,13 @@ public class StateMachine : MonoBehaviour
 
     private void Update()
     {
-        ActionTimer();
         
     }
 
     private void ActionTimer()
     {
         if (player.cumulState.currentAction == ActionState.None) return;
-        t += Time.deltaTime;
+        t += 1;
         if (t >= player.playerState.stateTimeFrame.TotalTime())
         {
             player.cumulState.currentAction = ActionState.None;
@@ -45,7 +44,7 @@ public class StateMachine : MonoBehaviour
 
     private void FixedUpdate()
     {
-        
+        ActionTimer();   
         player.playerState.OnUpdate();
         player.ApplyVelocityChange();
         if (!player.cumulState.Equals(currentCumulState))
@@ -60,6 +59,7 @@ public class StateMachine : MonoBehaviour
 
     public void ChangePlayerStateTo(PlayerState state)
     {
+        //if(state is null)return;
         player.playerState.OnExit();
         player.playerState = state;
         t = 0;

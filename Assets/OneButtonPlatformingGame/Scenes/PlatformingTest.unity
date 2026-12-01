@@ -687,9 +687,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jumping
   stateTimeFrame:
-    anticipation: 0
-    execution: 0
-    recovery: 0
+    anticipation: 2
+    execution: 20
+    recovery: 2
+  enterSpeed: 15
+  speed: 10
 --- !u!1 &929631058
 GameObject:
   m_ObjectHideFlags: 0
@@ -1144,7 +1146,7 @@ MonoBehaviour:
     execution: 0
     recovery: 0
   airAccel: 10
-  gravitySpeed: 9.81
+  gravitySpeed: 5
   speedLimitBeforeNotAdding: 20
   weightBrutality: 0.5
 --- !u!4 &1774976940
@@ -1232,6 +1234,10 @@ PrefabInstance:
     - target: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 5853862786912704322, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: playerState
