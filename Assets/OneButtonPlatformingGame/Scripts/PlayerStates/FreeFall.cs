@@ -11,7 +11,6 @@ public class FreeFall : PlayerState
 
     private Vector3 movementWhenEnteringState;
     private float yPositionWhenEnteringState;
-    private float angleWhenEnteringState;
 
     private float t = 0;
     private float xSpeed;
@@ -27,11 +26,10 @@ public class FreeFall : PlayerState
         movementWhenEnteringState = player.rb.linearVelocity;
         yPositionWhenEnteringState = player.transform.position.y;
         
-        angleWhenEnteringState = Vector3.Angle(movementWhenEnteringState, Vector3.right * movementWhenEnteringState.x);
-        if (movementWhenEnteringState.y < 0) angleWhenEnteringState = -angleWhenEnteringState;
-        angleWhenEnteringState = angleWhenEnteringState * Mathf.Deg2Rad;
-        
         xSpeed = movementWhenEnteringState.x;
+        ySpeed = movementWhenEnteringState.y;
+
+        t = 0;
     }
 
     public override void OnExit()
@@ -42,37 +40,31 @@ public class FreeFall : PlayerState
     public override void OnUpdate()
     {
         t += Time.fixedDeltaTime;
-        float yValue = yPositionWhenEnteringState +
-                       movementWhenEnteringState.magnitude *
-                       Mathf.Sin(angleWhenEnteringState) *
-                       t - 
-                       ((gravitySpeed * (t * t)) / 2f);
-        
-        float xValue = player.transform.position.x + player.currentDirection.x;
-        
+        ySpeed = movementWhenEnteringState.y - gravitySpeed * t;
 
-        ySpeed = movementWhenEnteringState.magnitude * Mathf.Sin(angleWhenEnteringState) - gravitySpeed * t;
-        
-        //gauche droite
-        if (Mathf.Approximately(Mathf.Sign(player.orientation), Mathf.Sign(xSpeed)))
+        //gestion en x
+        if (player.orientation != 0)
         {
-            if (Mathf.Abs(xSpeed) < speedLimitBeforeNotAdding)
+            //cas dans le même sens
+            if ((xSpeed == 0 || (int)Mathf.Sign(player.orientation) == (int)Mathf.Sign(xSpeed)) && Mathf.Abs(xSpeed) < speedLimitBeforeNotAdding)
             {
-                xSpeed = Mathf.Clamp(
-                    xSpeed + (airAccel * player.orientation * Time.fixedDeltaTime),
-                    -speedLimitBeforeNotAdding, speedLimitBeforeNotAdding);
+                xSpeed = Mathf.MoveTowards(
+                    xSpeed,
+                    player.orientation * speedLimitBeforeNotAdding,
+                    airAccel * Time.fixedDeltaTime
+                );
             }
-            
+            //cas dans le sens inverse
+            else if ((int)Mathf.Sign(player.orientation) != (int)Mathf.Sign(xSpeed))
+            {
+                float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.orientation)*Time.fixedDeltaTime - xSpeed)) * weightBrutality + 2,1, Mathf.Infinity);
+                xSpeed += airAccel * weight * player.orientation * Time.fixedDeltaTime;
+            }
         }
-        else
-        {
-            float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.orientation)*Time.fixedDeltaTime - xSpeed)) * weightBrutality + 2,1, Mathf.Infinity);
-            xSpeed += airAccel * weight * player.orientation * Time.fixedDeltaTime;
-        }
-        player.currentDirection = (new Vector3(xSpeed, yValue, 0) - player.transform.position).normalized;
         
-        float speed = Mathf.Sqrt((xSpeed * xSpeed) + (ySpeed * ySpeed));
-        player.currentSpeed = speed;
+        Vector3 velocity = new Vector3(xSpeed, ySpeed, 0f);
+        player.currentSpeed = velocity.magnitude;
+        player.currentDirection = velocity.normalized;
     }
     
     

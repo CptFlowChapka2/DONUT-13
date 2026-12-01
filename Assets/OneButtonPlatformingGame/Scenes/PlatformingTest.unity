@@ -1146,8 +1146,8 @@ MonoBehaviour:
     execution: 0
     recovery: 0
   airAccel: 10
-  gravitySpeed: 5
-  speedLimitBeforeNotAdding: 20
+  gravitySpeed: 10
+  speedLimitBeforeNotAdding: 12
   weightBrutality: 0.5
 --- !u!4 &1774976940
 Transform:
