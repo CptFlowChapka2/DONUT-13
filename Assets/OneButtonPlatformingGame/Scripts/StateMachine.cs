@@ -30,16 +30,7 @@ public class StateMachine : MonoBehaviour
     private void Update()
     {
         ActionTimer();
-
-        //Check un potentiel changement de cumulState pour ajuster le PlayerState
-        if (!player.cumulState.Equals(currentCumulState))
-        {
-            if (player.playerState != allStates[player.cumulState])
-            {
-                ChangePlayerStateTo(allStates[player.cumulState]);
-            }
-            currentCumulState = player.cumulState;
-        }
+        
     }
 
     private void ActionTimer()
@@ -54,8 +45,17 @@ public class StateMachine : MonoBehaviour
 
     private void FixedUpdate()
     {
+        
         player.playerState.OnUpdate();
         player.ApplyVelocityChange();
+        if (!player.cumulState.Equals(currentCumulState))
+        {
+            if (player.playerState != allStates[player.cumulState])
+            {
+                ChangePlayerStateTo(allStates[player.cumulState]);
+            }
+            currentCumulState = player.cumulState;
+        }
     }
 
     public void ChangePlayerStateTo(PlayerState state)

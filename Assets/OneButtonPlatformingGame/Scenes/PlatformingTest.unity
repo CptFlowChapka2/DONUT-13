@@ -944,6 +944,11 @@ MonoBehaviour:
     anticipation: 0
     execution: 0
     recovery: 0
+--- !u!1 &1297512990 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+  m_PrefabInstance: {fileID: 7109203794607740583}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1679227801
 GameObject:
   m_ObjectHideFlags: 0
@@ -1162,6 +1167,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
   m_PrefabInstance: {fileID: 7109203794607740583}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1872185022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297512990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a27649183183a354bad0d2583e5a20b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
+  maxAngleToBeGround: 80
+  maxAngleToBeWall: 80
 --- !u!1001 &7109203794607740583
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1232,7 +1251,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 433546839}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1872185022}
   m_SourcePrefab: {fileID: 100100000, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
