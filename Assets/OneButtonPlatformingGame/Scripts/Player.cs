@@ -23,6 +23,9 @@ public class Player : MonoBehaviour
     [SerializeField] public Rigidbody rb;
     [SerializeField] private MeshRenderer meshRenderer;
 
+    public float currentHozizontalSpeed;
+    public float CurrentVerticalSpeed;
+    
     private void Start()
     {
         cumulState = new CumulState(true, false, ActionState.None);
@@ -45,6 +48,12 @@ public class Player : MonoBehaviour
             meshRenderer.gameObject.transform.forward = Vector3.left;
             rightOriented = false;
         }
+    }
+
+
+    public void ApplyVelocityChange()
+    {
+        rb.linearVelocity = new Vector3(currentHozizontalSpeed, CurrentVerticalSpeed, 0);
     }
 }
 

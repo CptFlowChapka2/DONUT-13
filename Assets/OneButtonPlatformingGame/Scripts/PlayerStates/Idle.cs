@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Idle : PlayerState
 {
-    [SerializeField] private float idleSpeed = 10f;
+    [SerializeField] private float walkingSpeed = 10f;
     
     public override void OnEnter()
     {
@@ -16,6 +16,6 @@ public class Idle : PlayerState
 
     public override void OnUpdate()
     {
-        player.rb.linearVelocity = new Vector3(idleSpeed * player.orientation, 0, 0);
+        player.currentHozizontalSpeed = walkingSpeed;
     }
 }

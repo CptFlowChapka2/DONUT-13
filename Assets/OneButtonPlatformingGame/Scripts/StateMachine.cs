@@ -55,6 +55,7 @@ public class StateMachine : MonoBehaviour
     private void FixedUpdate()
     {
         player.playerState.OnUpdate();
+        player.ApplyVelocityChange();
     }
 
     public void ChangePlayerStateTo(PlayerState state)
