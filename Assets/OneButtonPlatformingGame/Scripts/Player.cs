@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
     public ActionState currentActionState;
 
     private InputReader inputReader;
-    private Rigidbody rb;
+    public Rigidbody rb;
     private MeshRenderer meshRenderer;
 
     [NonSerialized] public bool almightyAction;
@@ -57,8 +57,26 @@ public class Player : MonoBehaviour
             movement += new Vector3(force.x, force.y, 0);
         }
         rb.linearVelocity = movement;
+        ApplyConditionalOverride();
     }
 
+    private Vector3 overrideMovement = Vector3.zero;
+    private bool overrideOccurred = false;
+    
+    public void SetOverride(Vector3 newOverride)
+    {
+        overrideOccurred = true;
+        overrideMovement = newOverride;
+    }
+
+    public void ApplyConditionalOverride()
+    {
+        if (!overrideOccurred) return;
+        
+        overrideOccurred = false;
+        rb.linearVelocity = overrideMovement;
+    }
+    
     private void VerifyOrientation()
     {
         if (orientation < 0) meshRenderer.gameObject.transform.forward = Vector3.left;

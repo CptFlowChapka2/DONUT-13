@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Uppercut : ActionState
 {
+    [SerializeField] private float upSpeed = 20;
+    
     public override void OnEnter()
     {
         Player.Instance.currentActionState = this;
@@ -11,7 +13,7 @@ public class Uppercut : ActionState
     public override Vector2 Tick()
     {
         currentCount++;
-        return Vector2.up * (20 * Time.fixedDeltaTime);
+        return Vector2.up * (upSpeed * Time.fixedDeltaTime);
     }
 
     public override void OnExit()

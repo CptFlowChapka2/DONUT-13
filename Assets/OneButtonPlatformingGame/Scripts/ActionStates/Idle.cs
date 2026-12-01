@@ -15,18 +15,20 @@ public class Idle : ActionState
     public override Vector2 Tick()
     {
         currentCount++;
-        Vector2 outpout = Player.Instance.orientation switch {
-            1f=> new Vector2(1,0),
-            -1f=> new Vector2(-1,0),
-            _ => Vector2.zero
-        };
-
-        float f = Player.Instance.states.Any(x => x is Grounded) switch
+        float o = player.orientation;
+        
+        switch (Player.Instance.states.Any(x => x is Grounded))
         {
-            true => speed,
-            false => airSpeed
-        };
-        return outpout*(f*Time.fixedDeltaTime);
+            case false:
+                Vector2 output = new Vector2(o, 0);
+                return output * (airSpeed * Time.fixedDeltaTime);
+                break;
+            case true:
+                Vector3 velocity = new Vector3 (o * speed, 0, 0);
+                Player.Instance.SetOverride(velocity);
+                return Vector2.zero;
+                break;
+        }
     }
 
     public override void OnExit()

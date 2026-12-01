@@ -4,7 +4,7 @@ public class Grounded : State
 {
     public override void OnEnter()
     {
-        
+        player.states.Add(this);
     }
 
     public override Vector2 Tick()
@@ -14,6 +14,6 @@ public class Grounded : State
 
     public override void OnExit()
     {
-        
+        player.states.Remove(this);
     }
 }

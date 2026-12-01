@@ -369,7 +369,7 @@ MonoBehaviour:
     anticipation: 5
     execution: 0
     recovery: 0
-  speed: 6
+  speed: 10
   airSpeed: 3
 --- !u!4 &396058791
 Transform:
@@ -620,6 +620,7 @@ MonoBehaviour:
     anticipation: 2
     execution: 12
     recovery: 5
+  upSpeed: 50
 --- !u!4 &679654302
 Transform:
   m_ObjectHideFlags: 0
@@ -884,7 +885,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 5.3
       objectReference: {fileID: 0}
     - target: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -918,6 +919,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2948792866171503787, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: groundAngle
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2948792866171503787, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: groundedState
+      value: 
+      objectReference: {fileID: 186525614}
     - target: {fileID: 3405428225332488861, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: currentActionState
       value: 
@@ -928,7 +937,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3405428225332488861, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: statesInit.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3405428225332488861, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: 'statesInit.Array.data[0]'
@@ -937,11 +946,11 @@ PrefabInstance:
     - target: {fileID: 3405428225332488861, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: 'statesInit.Array.data[1]'
       value: 
-      objectReference: {fileID: 186525614}
+      objectReference: {fileID: 940095516}
     - target: {fileID: 3405428225332488861, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: 'statesInit.Array.data[2]'
       value: 
-      objectReference: {fileID: 940095516}
+      objectReference: {fileID: 186525614}
     - target: {fileID: 3405428225332488861, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: allForces.Array.data[0].key
       value: 
@@ -953,7 +962,7 @@ PrefabInstance:
     - target: {fileID: 4367540881743448248, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_Material
       value: 
-      objectReference: {fileID: 13400000, guid: d5316a5b2ca4f7440a0e4adda35763b4, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_Name
       value: Player
