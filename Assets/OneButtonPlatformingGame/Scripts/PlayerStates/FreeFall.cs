@@ -45,7 +45,6 @@ public class FreeFall : PlayerState
         
         float xValue = player.transform.position.x + player.currentDirection.x;
         
-        player.currentDirection = (new Vector3(xValue, yValue, 0) - player.transform.position).normalized;
 
         ySpeed = movementWhenEnteringState.magnitude * Mathf.Sin(angleWhenEnteringState) - gravitySpeed * t;
         
@@ -58,12 +57,14 @@ public class FreeFall : PlayerState
                     xSpeed + (airAccel * player.orientation * Time.fixedDeltaTime),
                     -speedLimitBeforeNotAdding, speedLimitBeforeNotAdding);
             }
+            
         }
         else
         {
-            float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.orientation) - xSpeed)) * weightBrutality + 1,1, Mathf.Infinity);
+            float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.orientation)*Time.fixedDeltaTime - xSpeed)) * weightBrutality + 2,1, Mathf.Infinity);
             xSpeed += airAccel * weight * player.orientation * Time.fixedDeltaTime;
         }
+        player.currentDirection = (new Vector3(xSpeed, yValue, 0) - player.transform.position).normalized;
         
         float speed = Mathf.Sqrt((xSpeed * xSpeed) + (ySpeed * ySpeed));
         player.currentSpeed = speed;

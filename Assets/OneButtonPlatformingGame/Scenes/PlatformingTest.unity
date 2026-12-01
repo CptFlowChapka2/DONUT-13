@@ -848,7 +848,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f94ee22ea4cc0445a6ab743ffed9521, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UNDEFINED
-  player: {fileID: 0}
 --- !u!1 &1233040728
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,7 +1138,7 @@ MonoBehaviour:
     anticipation: 0
     execution: 0
     recovery: 0
-  airAccel: 0
+  airAccel: 10
   gravitySpeed: 9.81
   speedLimitBeforeNotAdding: 20
   weightBrutality: 0.5
