@@ -4,7 +4,9 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
-    [SerializeField] private Player player;
+    [SerializeField] private bool runnerMode = false;
+    
+    private Player player;
     private InputAction changeDirectionAction;
     private InputAction almightyButtonAction;
 
@@ -12,17 +14,21 @@ public class InputManager : MonoBehaviour
     {
         changeDirectionAction = InputSystem.actions["Move"];
         almightyButtonAction = InputSystem.actions["AlmightyButton"];
+        player = Player.instance;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        if (changeDirectionAction.ReadValue<float>() > 0)
+        if (runnerMode)
         {
-            player.rightOriented = true;
+            if (changeDirectionAction.WasPressedThisFrame())
+            {
+                player.orientation = changeDirectionAction.ReadValue<Vector2>().x;
+            }
         }
-        else if (changeDirectionAction.ReadValue<float>() < 0)
+        else
         {
-            player.rightOriented = false;
+            player.orientation = changeDirectionAction.ReadValue<Vector2>().x;
         }
 
         if (!almightyButtonAction.WasPressedThisFrame()) return;

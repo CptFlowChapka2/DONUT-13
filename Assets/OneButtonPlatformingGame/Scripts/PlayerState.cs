@@ -3,13 +3,28 @@ using UnityEngine;
 
 public abstract class PlayerState : MonoBehaviour
 {
-    public float stateTimeFrame = 1f;
+    [SerializeField] public StateTimers stateTimeFrame;
 
-    public Player player;
-    
+    protected Player player;
+
+    private void Start()
+    {
+        player = Player.instance;
+    }
+
     public virtual void OnEnter() { }
     public virtual void OnUpdate() { }
     public virtual void OnExit() { }
-    
-    
+}
+
+public struct StateTimers
+{
+    public int anticipation;
+    public int execution;
+    public int recovery;
+
+    public int TotalTime()
+    {
+        return anticipation + execution + recovery;
+    }
 }

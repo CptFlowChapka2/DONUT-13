@@ -15,8 +15,13 @@ public class AlmightyButton : MonoBehaviour
 
     #endregion
 
-    [SerializeField] private Player player;
+    private Player player;
     [SerializeField] private Dictionary<PlayerState, ActionState> actionsToPerformDependingOnPlayerState = new Dictionary<PlayerState, ActionState>();
+
+    private void Start()
+    {
+        player = Player.instance;
+    }
 
     public void OnClick()
     {

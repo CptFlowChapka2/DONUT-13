@@ -17,11 +17,20 @@ public class StateMachine : MonoBehaviour
     #endregion
     
     [SerializeField] private Dictionary<CumulState, PlayerState> allStates = new Dictionary<CumulState, PlayerState>();
-    [SerializeField] private Player player;
+    private Player player;
     private CumulState currentCumulState = new CumulState();
+    
+    private float t;
+
+    private void Start()
+    {
+        player = Player.instance;
+    }
 
     private void Update()
     {
+        ActionTimer();
+
         //Check un potentiel changement de cumulState pour ajuster le PlayerState
         if (!player.cumulState.Equals(currentCumulState))
         {
@@ -30,13 +39,29 @@ public class StateMachine : MonoBehaviour
                 ChangePlayerStateTo(allStates[player.cumulState]);
             }
             currentCumulState = player.cumulState;
-        }  
+        }
+    }
+
+    private void ActionTimer()
+    {
+        if (player.cumulState.currentAction == ActionState.None) return;
+        t += Time.deltaTime;
+        if (t >= player.playerState.stateTimeFrame.TotalTime())
+        {
+            player.cumulState.currentAction = ActionState.None;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        player.playerState.OnUpdate();
     }
 
     public void ChangePlayerStateTo(PlayerState state)
     {
         player.playerState.OnExit();
         player.playerState = state;
+        t = 0;
         player.playerState.OnEnter();
     }
 }

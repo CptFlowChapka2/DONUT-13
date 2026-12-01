@@ -3,12 +3,25 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    #region Singleton
+
+    public static Player instance;
+
+    private void Awake()
+    {
+        instance = this;
+    }
+
+    #endregion
+
     public CumulState cumulState;
     public PlayerState playerState;
 
-    public bool rightOriented = true;
-
-    [NonSerialized] public float t;
+    public float orientation = 0;
+    private bool rightOriented = true;
+    
+    [SerializeField] public Rigidbody rb;
+    [SerializeField] private MeshRenderer meshRenderer;
 
     private void Start()
     {
@@ -17,12 +30,20 @@ public class Player : MonoBehaviour
     
     private void Update()
     {
-        //Reset l'action du player au bout du temps donné pour cette action
-        if (cumulState.currentAction == ActionState.None) return;
-        t -= Time.deltaTime;
-        if (t <= 0f)
+        VerifyOrientation();
+    }
+
+    private void VerifyOrientation()
+    {
+        if (orientation > 0)
         {
-            cumulState.currentAction = ActionState.None;
+            meshRenderer.gameObject.transform.forward = Vector3.right;
+            rightOriented = true;
+        }
+        else if (orientation < 0)
+        {
+            meshRenderer.gameObject.transform.forward = Vector3.left;
+            rightOriented = false;
         }
     }
 }
