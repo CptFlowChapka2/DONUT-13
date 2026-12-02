@@ -21,7 +21,7 @@ public class Player : MonoBehaviour
     private bool rightOriented = true;
     
     [SerializeField] public Rigidbody rb;
-    [SerializeField] private MeshRenderer meshRenderer;
+    [SerializeField] public MeshRenderer meshRenderer;
 
     public float currentSpeed;
     public Vector3 currentDirection;

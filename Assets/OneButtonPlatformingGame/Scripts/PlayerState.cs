@@ -4,6 +4,7 @@ using UnityEngine;
 public abstract class PlayerState : MonoBehaviour
 {
     [SerializeField] public StateTimers stateTimeFrame;
+    [SerializeField] protected Color stateColor;
 
     protected Player player;
 

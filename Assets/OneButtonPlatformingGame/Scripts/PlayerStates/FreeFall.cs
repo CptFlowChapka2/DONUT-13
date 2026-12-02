@@ -23,6 +23,8 @@ public class FreeFall : PlayerState
 
     public override void OnEnter()
     {
+        player.meshRenderer.material.color = stateColor;
+        
         movementWhenEnteringState = player.rb.linearVelocity;
         yPositionWhenEnteringState = player.transform.position.y;
         

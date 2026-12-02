@@ -12,7 +12,7 @@ public class Idle : PlayerState
 
     public override void OnEnter()
     {
-        
+        player.meshRenderer.material.color = stateColor;
     }
 
     public override void OnExit()
