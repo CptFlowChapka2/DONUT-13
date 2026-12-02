@@ -228,9 +228,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Diving
   stateTimeFrame:
     anticipation: 0
-    execution: 0
+    execution: 17
     recovery: 0
-  stateColor: {r: 0, g: 0, b: 0, a: 0}
+  stateColor: {r: 0.5245282, g: 0.0385973, b: 0.45102125, a: 0}
+  speed: 10
+  angle: -40
 --- !u!1 &379134828
 GameObject:
   m_ObjectHideFlags: 0
