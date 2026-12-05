@@ -1,0 +1,28 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[CreateAssetMenu(fileName = "PlayerStateData", menuName = "State/PlayerStateData")]
+public class PlayerStateData : ScriptableObject
+{
+    public string displayNameInEditor;
+    public StateTimers framesDatas;
+    
+    public List<float> xSpeedEachFrame = new List<float>();
+    public bool xSpeedIsRelative = true;
+    public List<float> ySpeedEachFrame = new List<float>();
+    public bool ySpeedIsRelative = true;
+}
+
+[Serializable]
+public struct StateTimers
+{
+    public int anticipation;
+    public int execution;
+    public int recovery;
+
+    public int TotalTime()
+    {
+        return anticipation + execution + recovery;
+    }
+}

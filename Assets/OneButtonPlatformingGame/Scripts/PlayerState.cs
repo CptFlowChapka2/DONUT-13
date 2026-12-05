@@ -18,15 +18,4 @@ public abstract class PlayerState : MonoBehaviour
     public virtual void OnExit() { }
 }
 
-[Serializable]
-public struct StateTimers
-{
-    public int anticipation;
-    public int execution;
-    public int recovery;
 
-    public int TotalTime()
-    {
-        return anticipation + execution + recovery;
-    }
-}
