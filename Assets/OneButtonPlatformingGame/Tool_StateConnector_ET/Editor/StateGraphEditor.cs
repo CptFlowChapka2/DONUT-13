@@ -11,9 +11,9 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET.Editor
     [Serializable]
     class StateGraphEditor : Graph
     {
-        public const string AssetExtension = "simpleg";
+        public const string AssetExtension = "stateg";
 
-        [MenuItem("Assets/Create/Graph Toolkit Samples/Simple Graph", false)]
+        [MenuItem("Assets/Create/StateGraphEditor/StateGraphEditor", false)]
         static void CreateAssetFile()
         {
             GraphDatabase.PromptInProjectBrowserToCreateNewAsset<StateGraphEditor>();
