@@ -12,9 +12,13 @@ public class StateEditorWindow : EditorWindow
     private PlayerStateData[] stateDatas;
     private PlayerStateData currentEditableState;
     private bool[] buttonsStates;
-    
+
     [MenuItem("Tools/State Editor")]
-    private static void ShowWindow() { var window = GetWindow<StateEditorWindow>("State Editor"); }
+    private static void ShowWindow()
+    {
+        var window = GetWindow<StateEditorWindow>("State Editor");
+        window.minSize = new Vector2(900, 600);
+    }
 
     private void OnEnable()
     {
@@ -52,6 +56,43 @@ public class StateEditorWindow : EditorWindow
         }
 
         StatesBarRefresh();
+        
+        SerializedObject so = new SerializedObject(currentEditableState);
+        so.Update();
+        
+        EditorGUILayout.BeginHorizontal();
+        
+        EditorGUILayout.BeginVertical(GUILayout.Width(300));
+        
+        EditorGUILayout.Space(20);
+        
+        GUILayout.Label("Frames", EditorStyles.boldLabel);
+        
+        EditorGUILayout.Space(20);
+        
+        EditorGUILayout.PropertyField(so.FindProperty("framesDatas.anticipation"), new GUIContent("Anticipation"));
+        EditorGUILayout.PropertyField(so.FindProperty("framesDatas.execution"), new GUIContent("Execution"));
+        EditorGUILayout.PropertyField(so.FindProperty("framesDatas.recovery"), new GUIContent("Recovery"));
+        
+        EditorGUILayout.Space(20);
+
+        if (GUILayout.Button("Apply Changes"))
+        {
+            currentEditableState.framesDatas.anticipation = so.FindProperty("framesDatas.anticipation").intValue;
+            currentEditableState.framesDatas.execution = so.FindProperty("framesDatas.execution").intValue;
+            currentEditableState.framesDatas.recovery = so.FindProperty("framesDatas.recovery").intValue;
+        }
+        
+        EditorGUILayout.EndVertical();
+        
+        EditorGUILayout.BeginVertical(GUILayout.Width(300));
+        EditorGUILayout.Space(20);
+        GUILayout.Label("Trajectory", EditorStyles.boldLabel);
+        EditorGUILayout.EndVertical();
+        
+        EditorGUILayout.EndHorizontal();
+
+        so.ApplyModifiedProperties();
     }
 
     private void StatesBarRefresh()
