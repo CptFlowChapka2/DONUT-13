@@ -65,7 +65,7 @@ public struct CumulState
     public bool isGrounded;
     public bool isOnWall;
 
-    public CumulState(bool a, bool b, ActionState c)
+    public CumulState(bool a=false, bool b=false, ActionState c=ActionState.None)
     {
         isGrounded = a;
         isOnWall = b;
