@@ -76,12 +76,7 @@ public class StateEditorWindow : EditorWindow
         
         EditorGUILayout.Space(20);
 
-        if (GUILayout.Button("Apply Changes"))
-        {
-            currentEditableState.framesDatas.anticipation = so.FindProperty("framesDatas.anticipation").intValue;
-            currentEditableState.framesDatas.execution = so.FindProperty("framesDatas.execution").intValue;
-            currentEditableState.framesDatas.recovery = so.FindProperty("framesDatas.recovery").intValue;
-        }
+        ApplyButton(so);
         
         EditorGUILayout.EndVertical();
         
@@ -93,6 +88,16 @@ public class StateEditorWindow : EditorWindow
         EditorGUILayout.EndHorizontal();
 
         so.ApplyModifiedProperties();
+    }
+
+    private void ApplyButton(SerializedObject so)
+    {
+        if (GUILayout.Button("Apply Changes"))
+        {
+            currentEditableState.framesDatas.anticipation = so.FindProperty("framesDatas.anticipation").intValue;
+            currentEditableState.framesDatas.execution = so.FindProperty("framesDatas.execution").intValue;
+            currentEditableState.framesDatas.recovery = so.FindProperty("framesDatas.recovery").intValue;
+        }
     }
 
     private void StatesBarRefresh()
