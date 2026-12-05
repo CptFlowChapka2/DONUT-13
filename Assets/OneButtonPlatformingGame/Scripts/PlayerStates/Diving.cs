@@ -9,7 +9,7 @@ public class Diving : PlayerState
     public override void OnEnter()
     {
         inDir = player.currentDirection;
-        player.meshRenderer.material.color = stateColor;
+        player.meshRenderer.material.color = stateDatas.debugColor;
 
         Vector3 dir = player.orientation switch {
             1=>Vector3.right,

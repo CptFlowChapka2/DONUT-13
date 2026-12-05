@@ -18,12 +18,12 @@ public class FreeFall : PlayerState
 
     private void Awake()
     {
-        stateTimeFrame.execution = Int32.MaxValue;
+        stateDatas.framesDatas.execution = Int32.MaxValue;
     }
 
     public override void OnEnter()
     {
-        player.meshRenderer.material.color = stateColor;
+        player.meshRenderer.material.color = stateDatas.debugColor;
         
         movementWhenEnteringState = player.rb.linearVelocity;
         yPositionWhenEnteringState = player.transform.position.y;

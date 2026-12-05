@@ -7,7 +7,7 @@ public class Jumping : PlayerState
     
     public override void OnEnter()
     {
-        player.meshRenderer.material.color = stateColor;
+        player.meshRenderer.material.color = stateDatas.debugColor;
         player.cumulState.isGrounded = false;
         player.currentSpeed = enterSpeed;
         player.currentDirection = new Vector3(player.rb.linearVelocity.x,enterSpeed).normalized;

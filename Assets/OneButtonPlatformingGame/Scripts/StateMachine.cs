@@ -36,7 +36,7 @@ public class StateMachine : MonoBehaviour
     {
         if (player.cumulState.currentAction == ActionState.None) return;
         t += 1;
-        if (t >= player.playerState.stateTimeFrame.TotalTime())
+        if (t >= player.playerState.stateDatas.framesDatas.TotalTime())
         {
             player.cumulState.currentAction = ActionState.None;
         }

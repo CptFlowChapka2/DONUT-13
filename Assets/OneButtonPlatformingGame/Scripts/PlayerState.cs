@@ -3,8 +3,7 @@ using UnityEngine;
 
 public abstract class PlayerState : MonoBehaviour
 {
-    [SerializeField] public StateTimers stateTimeFrame;
-    [SerializeField] protected Color stateColor;
+    [SerializeField] public PlayerStateData stateDatas;
 
     protected Player player;
 

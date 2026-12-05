@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerStateData", menuName = "State/PlayerStateData")]
@@ -12,6 +13,10 @@ public class PlayerStateData : ScriptableObject
     public bool xSpeedIsRelative = true;
     public List<float> ySpeedEachFrame = new List<float>();
     public bool ySpeedIsRelative = true;
+    
+    //possibilité d'ajouter les anims, les sons, etc.
+
+    public Color debugColor;
 }
 
 [Serializable]
