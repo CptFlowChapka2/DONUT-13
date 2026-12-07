@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Metadata;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEditor;
@@ -82,15 +83,22 @@ public class StateEditorWindow : EditorWindow
         
         EditorGUILayout.EndVertical();
         
+        EditorGUILayout.BeginVertical(GUILayout.Width(15));
+        EditorGUILayout.Space(1);
+        EditorGUILayout.EndVertical();
+        
         EditorGUILayout.BeginVertical(GUILayout.Width(300));
         
         EditorGUILayout.Space(20);
         
-        GUILayout.Label("Trajectory", EditorStyles.boldLabel);
+        GUILayout.Label("   Trajectory", EditorStyles.boldLabel);
         
-        EditorGUILayout.Space(20);
+        EditorGUILayout.Space(230);
         
-        RefreshSliders(so);
+        Vector2Int graphOrigin = new Vector2Int(345, 185);
+        int graphHeight = 100;
+        int graphBaseSpacing = 20;
+        RefreshSliders(so, graphOrigin, graphHeight, graphBaseSpacing);
 
         EditorGUILayout.EndVertical();
         
@@ -99,42 +107,81 @@ public class StateEditorWindow : EditorWindow
         so.ApplyModifiedProperties();
     }
 
-    private void RefreshSliders(SerializedObject so)
+    private void RefreshSliders(SerializedObject so, Vector2Int origin, int height, int baseSpacing)
     {
         int nbOfFrames = so.FindProperty("framesDatas.anticipation").intValue +
                          so.FindProperty("framesDatas.execution").intValue +
                          so.FindProperty("framesDatas.recovery").intValue;
-        
-        if (slidersValues.Count != nbOfFrames)
+
+        #region Number Of Sliders Adjustement
+
+        if (slidersValues.Count != nbOfFrames + 1)
         {
-            while (slidersValues.Count != nbOfFrames)
+            while (slidersValues.Count != nbOfFrames + 1)
             {
-                if (slidersValues.Count < nbOfFrames)
+                if (slidersValues.Count < nbOfFrames + 1)
                 {
                     slidersValues.Add(0);
                 }
                 else
                 {
-                    slidersValues.RemoveAt(nbOfFrames);
+                    slidersValues.RemoveAt(nbOfFrames + 1);
                 }
             }
         }
 
-        List <float> bufferSlidersValues = slidersValues;
+        #endregion
+        
+        #region Draw Graph
+
+        Handles.BeginGUI();
+        
+        //fond noir
+        Handles.DrawSolidRectangleWithOutline(new Rect(origin.x - 15, origin.y - height, baseSpacing * (nbOfFrames + 1) + 10, height * 2), Color.black, Color.beige);
+        
+        Handles.color = Color.red;
+        //abscisses
+        Handles.DrawLine(new Vector3(origin.x - 15, origin.y, 0), new Vector3(origin.x - 5 + baseSpacing * (nbOfFrames + 1), origin.y, 0));
+        //ordonnées
+        Handles.DrawLine(new Vector3(origin.x, origin.y - height, 0), new Vector3(origin.x, origin.y + height, 0));
+        //fin anticipation
+        Handles.color = Color.blue;
+        float xCoord = origin.x + baseSpacing * so.FindProperty("framesDatas.anticipation").intValue;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        //fin execution
+        xCoord += so.FindProperty("framesDatas.execution").intValue * baseSpacing;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        //fin recovery
+        Handles.color = Color.red;
+        xCoord += so.FindProperty("framesDatas.recovery").intValue * baseSpacing;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        
+        //liens entre les points
+        Handles.color = Color.green;
         for (int i = 0; i < nbOfFrames; i++)
         {
-            slidersValues[i] = GUI.VerticalSlider(new Rect(325 + i*20, 85, 10, 200), slidersValues[i], 100.0f, -100.0f);
+            Handles.DrawLine(new Vector3(origin.x + baseSpacing * i, origin.y - slidersValues[i]), new Vector3(origin.x + baseSpacing * (i + 1), origin.y - slidersValues[i + 1]));
+        }
+        Handles.EndGUI();
+
+        #endregion
+        
+        EditorGUILayout.BeginHorizontal();
+        EditorGUILayout.Space(18);
+        List <float> bufferSlidersValues = slidersValues;
+        for (int i = 0; i < nbOfFrames + 1; i++)
+        {
+            slidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing, origin.y - height, 10, height * 2), (int)slidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUI.skin.verticalSliderThumb);
+            GUIStyle style = new GUIStyle(GUI.skin.textField);
+            style.fontSize = 8;
+            style.alignment = TextAnchor.MiddleCenter;
+            EditorGUILayout.FloatField(slidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
             if (slidersValues != bufferSlidersValues)
             {
-                Debug.Log("on change slider values");
                 //changer les valeurs de vitesse
             }
         }
-        
-        Handles.BeginGUI();
-        Handles.color = Color.red;
-        Handles.DrawLine(new Vector3(315, 185, 0), new Vector3(325 + 20 * nbOfFrames, 185, 0));
-        Handles.EndGUI();
+        EditorGUILayout.EndHorizontal();
     }
 
     private void ApplyButton(SerializedObject so)
