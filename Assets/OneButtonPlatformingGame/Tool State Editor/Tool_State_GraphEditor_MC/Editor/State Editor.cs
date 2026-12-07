@@ -12,6 +12,8 @@ public class StateEditorWindow : EditorWindow
     private PlayerStateData[] stateDatas;
     private PlayerStateData currentEditableState;
     private bool[] buttonsStates;
+    
+    List<float> slidersValues = new List<float>();
 
     [MenuItem("Tools/State Editor")]
     private static void ShowWindow()
@@ -81,13 +83,58 @@ public class StateEditorWindow : EditorWindow
         EditorGUILayout.EndVertical();
         
         EditorGUILayout.BeginVertical(GUILayout.Width(300));
+        
         EditorGUILayout.Space(20);
+        
         GUILayout.Label("Trajectory", EditorStyles.boldLabel);
+        
+        EditorGUILayout.Space(20);
+        
+        RefreshSliders(so);
+
         EditorGUILayout.EndVertical();
         
         EditorGUILayout.EndHorizontal();
 
         so.ApplyModifiedProperties();
+    }
+
+    private void RefreshSliders(SerializedObject so)
+    {
+        int nbOfFrames = so.FindProperty("framesDatas.anticipation").intValue +
+                         so.FindProperty("framesDatas.execution").intValue +
+                         so.FindProperty("framesDatas.recovery").intValue;
+        
+        if (slidersValues.Count != nbOfFrames)
+        {
+            while (slidersValues.Count != nbOfFrames)
+            {
+                if (slidersValues.Count < nbOfFrames)
+                {
+                    slidersValues.Add(0);
+                }
+                else
+                {
+                    slidersValues.RemoveAt(nbOfFrames);
+                }
+            }
+        }
+
+        List <float> bufferSlidersValues = slidersValues;
+        for (int i = 0; i < nbOfFrames; i++)
+        {
+            slidersValues[i] = GUI.VerticalSlider(new Rect(325 + i*20, 85, 10, 200), slidersValues[i], 100.0f, -100.0f);
+            if (slidersValues != bufferSlidersValues)
+            {
+                Debug.Log("on change slider values");
+                //changer les valeurs de vitesse
+            }
+        }
+        
+        Handles.BeginGUI();
+        Handles.color = Color.red;
+        Handles.DrawLine(new Vector3(315, 185, 0), new Vector3(325 + 20 * nbOfFrames, 185, 0));
+        Handles.EndGUI();
     }
 
     private void ApplyButton(SerializedObject so)
@@ -134,5 +181,10 @@ public class StateEditorWindow : EditorWindow
             string assetPath = AssetDatabase.GUIDToAssetPath(guids[i]);
             assets[i] = AssetDatabase.LoadAssetAtPath<T>(assetPath);
         }
+    }
+    
+    public static Component GetSerializedPropertyRootComponent(SerializedProperty property)
+    {
+        return (Component)property.serializedObject.targetObject;
     }
 }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateData
   displayNameInEditor: DiveKick
   framesDatas:
-    anticipation: 3
+    anticipation: 2
     execution: 10
     recovery: 3
   xSpeedEachFrame:
