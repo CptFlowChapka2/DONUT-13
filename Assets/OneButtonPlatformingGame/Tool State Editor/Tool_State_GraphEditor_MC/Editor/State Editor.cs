@@ -15,8 +15,11 @@ public class StateEditorWindow : EditorWindow
     private bool[] buttonsStates;
     
     List<float> trajectorySlidersValues = new List<float>();
+    List<float> realHeightValues = new List<float>();
     List<float> xSpeedSlidersValues = new List<float>();
+    List<float> realXSpeedValues = new List<float>();
     List<float> ySpeedSlidersValues = new List<float>();
+    List<float> realYSpeedValues = new List<float>();
     
     SerializedObject so;
 
@@ -85,6 +88,8 @@ public class StateEditorWindow : EditorWindow
                          so.FindProperty("framesDatas.execution").intValue +
                          so.FindProperty("framesDatas.recovery").intValue;
         
+        NumberOfSlidersAdjustement(nbOfFrames);
+        
         EditorGUILayout.Space(20);
         
         GUILayout.Label("Other Parameters", EditorStyles.boldLabel);
@@ -92,8 +97,10 @@ public class StateEditorWindow : EditorWindow
         EditorGUILayout.Space(20);
         
         EditorGUILayout.PropertyField(so.FindProperty("maxHeightThreshold"), new GUIContent("Max Height"));
-        EditorGUILayout.PropertyField(so.FindProperty("maxXSpeedThreshold"), new GUIContent("Max X Speed"));
-        EditorGUILayout.PropertyField(so.FindProperty("maxYSpeedThreshold"), new GUIContent("Max Y Speed"));
+        
+        float dividerHeight = 100f / so.FindProperty("maxHeightThreshold").floatValue;
+        float dividerX = 100f / so.FindProperty("maxXSpeedThreshold").floatValue;
+        float dividerY = 100f / so.FindProperty("maxYSpeedThreshold").floatValue;
         
         EditorGUILayout.Space(20);
 
@@ -116,7 +123,7 @@ public class StateEditorWindow : EditorWindow
         Vector2Int graphOrigin = new Vector2Int(370, 165);
         int graphHeight = 100;
         int graphBaseSpacing = 20;
-        DrawTrajectoryGraph(so, graphOrigin, graphHeight, graphBaseSpacing, nbOfFrames);
+        DrawTrajectoryGraph(so, graphOrigin, graphHeight, graphBaseSpacing, nbOfFrames, new []{dividerHeight});
         
         EditorGUILayout.EndVertical();
         EditorGUILayout.EndHorizontal();
@@ -134,7 +141,7 @@ public class StateEditorWindow : EditorWindow
         Vector2Int graphOrigin2 = new Vector2Int(20, 445);
         int graphHeight2 = 100;
         int graphBaseSpacing2 = 20;
-        DrawXSpeedGraph(so, graphOrigin2, graphHeight2, graphBaseSpacing2, nbOfFrames);
+        DrawXSpeedGraph(so, graphOrigin2, graphHeight2, graphBaseSpacing2, nbOfFrames, new []{dividerX});
         EditorGUILayout.EndVertical();
 
         EditorGUILayout.BeginVertical(GUILayout.Width(20));
@@ -150,7 +157,7 @@ public class StateEditorWindow : EditorWindow
         Vector2Int graphOrigin3 = new Vector2Int(20 + graphBaseSpacing2 * nbOfFrames + 50, 445);
         int graphHeight3 = 100;
         int graphBaseSpacing3 = 20;
-        DrawYSpeedGraph(so, graphOrigin3, graphHeight3, graphBaseSpacing3, nbOfFrames);
+        DrawYSpeedGraph(so, graphOrigin3, graphHeight3, graphBaseSpacing3, nbOfFrames, new []{dividerY});
         EditorGUILayout.EndVertical();
         
         EditorGUILayout.EndHorizontal();
@@ -160,10 +167,8 @@ public class StateEditorWindow : EditorWindow
         so.ApplyModifiedProperties();
     }
 
-    private void DrawTrajectoryGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames)
+    private void NumberOfSlidersAdjustement(int nbOfFrames)
     {
-        #region Number Of Sliders Adjustement
-
         if (trajectorySlidersValues.Count != nbOfFrames + 1)
         {
             while (trajectorySlidersValues.Count != nbOfFrames + 1)
@@ -179,8 +184,69 @@ public class StateEditorWindow : EditorWindow
             }
         }
 
-        #endregion
+        if (xSpeedSlidersValues.Count != nbOfFrames)
+        {
+            while (xSpeedSlidersValues.Count != nbOfFrames)
+            {
+                if (xSpeedSlidersValues.Count < nbOfFrames)
+                {
+                    xSpeedSlidersValues.Add(0);
+                }
+                else
+                {
+                    xSpeedSlidersValues.RemoveAt(nbOfFrames);
+                }
+            }
+        }
         
+        if (ySpeedSlidersValues.Count != nbOfFrames)
+        {
+            while (ySpeedSlidersValues.Count != nbOfFrames)
+            {
+                if (ySpeedSlidersValues.Count < nbOfFrames)
+                {
+                    ySpeedSlidersValues.Add(0);
+                }
+                else
+                {
+                    ySpeedSlidersValues.RemoveAt(nbOfFrames);
+                }
+            }
+        }
+
+        if (realXSpeedValues.Count != nbOfFrames)
+        {
+            while (realXSpeedValues.Count != nbOfFrames)
+            {
+                if (realXSpeedValues.Count < nbOfFrames)
+                {
+                    realXSpeedValues.Add(0);
+                }
+                else
+                {
+                    realXSpeedValues.RemoveAt(nbOfFrames);
+                }
+            }
+        }
+        
+        if (realYSpeedValues.Count != nbOfFrames)
+        {
+            while (realYSpeedValues.Count != nbOfFrames)
+            {
+                if (realYSpeedValues.Count < nbOfFrames)
+                {
+                    realYSpeedValues.Add(0);
+                }
+                else
+                {
+                    realYSpeedValues.RemoveAt(nbOfFrames);
+                }
+            }
+        }
+    }
+
+    private void DrawTrajectoryGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames, float[] dividers = null)
+    {
         #region Draw Visual Graph
 
         Handles.BeginGUI();
@@ -228,37 +294,23 @@ public class StateEditorWindow : EditorWindow
         for (int i = 0; i < nbOfFrames + 1; i++)
         {
             trajectorySlidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing, origin.y - height, 10, height * 2), (int)trajectorySlidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUIStyle.none);
+            float realHeightValue = trajectorySlidersValues[i] / dividers[0];
             GUIStyle style = new GUIStyle(GUI.skin.textField);
             style.fontSize = 8;
             style.alignment = TextAnchor.MiddleCenter;
-            EditorGUILayout.FloatField(trajectorySlidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
+            EditorGUILayout.FloatField(realHeightValue, style, GUILayout.Width(17), GUILayout.Height(12));
+
+            if (i <= 0) continue;
+
+            ySpeedSlidersValues[i - 1] = (trajectorySlidersValues[i] - trajectorySlidersValues[i - 1]) / 2f;
         }
         EditorGUILayout.EndHorizontal();
 
         #endregion
     }
     
-    private void DrawXSpeedGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames)
+    private void DrawXSpeedGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames, float[] dividers = null)
     {
-        #region Number Of Sliders Adjustement
-
-        if (xSpeedSlidersValues.Count != nbOfFrames)
-        {
-            while (xSpeedSlidersValues.Count != nbOfFrames)
-            {
-                if (xSpeedSlidersValues.Count < nbOfFrames)
-                {
-                    xSpeedSlidersValues.Add(0);
-                }
-                else
-                {
-                    xSpeedSlidersValues.RemoveAt(nbOfFrames);
-                }
-            }
-        }
-
-        #endregion
-        
         #region Draw Visual Graph
 
         Handles.BeginGUI();
@@ -303,37 +355,19 @@ public class StateEditorWindow : EditorWindow
         for (int i = 0; i < nbOfFrames; i++)
         {
             xSpeedSlidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing + baseSpacing/2f, origin.y - height, 10, height * 2), (int)xSpeedSlidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUIStyle.none);
+            realXSpeedValues[i] = xSpeedSlidersValues[i] / dividers[0];
             GUIStyle style = new GUIStyle(GUI.skin.textField);
             style.fontSize = 8;
             style.alignment = TextAnchor.MiddleCenter;
-            EditorGUILayout.FloatField(xSpeedSlidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
+            EditorGUILayout.FloatField(realXSpeedValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
         }
         EditorGUILayout.EndHorizontal();
 
         #endregion
     }
 
-    private void DrawYSpeedGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames)
+    private void DrawYSpeedGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames, float[] dividers = null)
     {
-        #region Number Of Sliders Adjustement
-
-        if (ySpeedSlidersValues.Count != nbOfFrames)
-        {
-            while (ySpeedSlidersValues.Count != nbOfFrames)
-            {
-                if (ySpeedSlidersValues.Count < nbOfFrames)
-                {
-                    ySpeedSlidersValues.Add(0);
-                }
-                else
-                {
-                    ySpeedSlidersValues.RemoveAt(nbOfFrames);
-                }
-            }
-        }
-
-        #endregion
-        
         #region Draw Visual Graph
 
         Handles.BeginGUI();
@@ -378,10 +412,13 @@ public class StateEditorWindow : EditorWindow
         for (int i = 0; i < nbOfFrames; i++)
         {
             ySpeedSlidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing + baseSpacing/2f, origin.y - height, 10, height * 2), (int)ySpeedSlidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUIStyle.none);
+            realYSpeedValues[i] = ySpeedSlidersValues[i] / dividers[0];
             GUIStyle style = new GUIStyle(GUI.skin.textField);
             style.fontSize = 8;
             style.alignment = TextAnchor.MiddleCenter;
-            EditorGUILayout.FloatField(ySpeedSlidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
+            EditorGUILayout.FloatField(realYSpeedValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
+            
+            trajectorySlidersValues[i + 1] = trajectorySlidersValues[i] + 2 * ySpeedSlidersValues[i];
         }
         EditorGUILayout.EndHorizontal();
 
@@ -398,6 +435,11 @@ public class StateEditorWindow : EditorWindow
             currentEditableState.maxHeightThreshold = so.FindProperty("maxHeightThreshold").floatValue;
             currentEditableState.maxXSpeedThreshold = so.FindProperty("maxXSpeedThreshold").floatValue;
             currentEditableState.maxYSpeedThreshold = so.FindProperty("maxYSpeedThreshold").floatValue;
+
+            currentEditableState.xSpeedEachFrame = realXSpeedValues;
+            currentEditableState.ySpeedEachFrame = realYSpeedValues;
+            currentEditableState.xSpeedIsRelative = so.FindProperty("xSpeedIsRelative").boolValue;
+            currentEditableState.ySpeedIsRelative = so.FindProperty("ySpeedIsRelative").boolValue;
         }
     }
 
@@ -420,9 +462,11 @@ public class StateEditorWindow : EditorWindow
             if (GUILayout.Button(stateDatas[i].name, style,GUILayout.Height(20), GUILayout.Width(100)))
             {
                 currentEditableState = stateDatas[i];
-                xSpeedSlidersValues = currentEditableState.xSpeedEachFrame;
-                ySpeedSlidersValues = currentEditableState.ySpeedEachFrame;
                 so = new SerializedObject(currentEditableState);
+                realXSpeedValues = currentEditableState.xSpeedEachFrame;
+                realYSpeedValues = currentEditableState.ySpeedEachFrame;
+                
+                //* 100f / so.FindProperty("maxXSpeedThreshold").floatValue
             }
         }
         EditorGUILayout.EndHorizontal();
