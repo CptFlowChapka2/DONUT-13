@@ -17,6 +17,7 @@ MonoBehaviour:
     anticipation: 3
     execution: 10
     recovery: 3
+  maxHeightThreshold: 20
   xSpeedEachFrame:
   - 0
   - 0

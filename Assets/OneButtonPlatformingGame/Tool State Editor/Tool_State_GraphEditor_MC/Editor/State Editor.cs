@@ -14,7 +14,11 @@ public class StateEditorWindow : EditorWindow
     private PlayerStateData currentEditableState;
     private bool[] buttonsStates;
     
-    List<float> slidersValues = new List<float>();
+    List<float> trajectorySlidersValues = new List<float>();
+    List<float> xSpeedSlidersValues = new List<float>();
+    List<float> ySpeedSlidersValues = new List<float>();
+    
+    SerializedObject so;
 
     [MenuItem("Tools/State Editor")]
     private static void ShowWindow()
@@ -38,6 +42,7 @@ public class StateEditorWindow : EditorWindow
         stateDatas = bufferList.ToArray();
         currentEditableState = stateDatas[0];
         buttonsStates = new bool[stateDatas.Length];
+        so = new SerializedObject(currentEditableState);
     }
     
     #region Refresh
@@ -60,14 +65,14 @@ public class StateEditorWindow : EditorWindow
 
         StatesBarRefresh();
         
-        SerializedObject so = new SerializedObject(currentEditableState);
         so.Update();
         
+        EditorGUILayout.BeginVertical();
         EditorGUILayout.BeginHorizontal();
         
-        EditorGUILayout.BeginVertical(GUILayout.Width(300));
+        EditorGUILayout.BeginVertical(GUILayout.Width(325));
         
-        EditorGUILayout.Space(20);
+        EditorGUILayout.Space(10);
         
         GUILayout.Label("Frames", EditorStyles.boldLabel);
         
@@ -76,6 +81,19 @@ public class StateEditorWindow : EditorWindow
         EditorGUILayout.PropertyField(so.FindProperty("framesDatas.anticipation"), new GUIContent("Anticipation"));
         EditorGUILayout.PropertyField(so.FindProperty("framesDatas.execution"), new GUIContent("Execution"));
         EditorGUILayout.PropertyField(so.FindProperty("framesDatas.recovery"), new GUIContent("Recovery"));
+        int nbOfFrames = so.FindProperty("framesDatas.anticipation").intValue +
+                         so.FindProperty("framesDatas.execution").intValue +
+                         so.FindProperty("framesDatas.recovery").intValue;
+        
+        EditorGUILayout.Space(20);
+        
+        GUILayout.Label("Other Parameters", EditorStyles.boldLabel);
+        
+        EditorGUILayout.Space(20);
+        
+        EditorGUILayout.PropertyField(so.FindProperty("maxHeightThreshold"), new GUIContent("Max Height"));
+        EditorGUILayout.PropertyField(so.FindProperty("maxXSpeedThreshold"), new GUIContent("Max X Speed"));
+        EditorGUILayout.PropertyField(so.FindProperty("maxYSpeedThreshold"), new GUIContent("Max Y Speed"));
         
         EditorGUILayout.Space(20);
 
@@ -89,54 +107,86 @@ public class StateEditorWindow : EditorWindow
         
         EditorGUILayout.BeginVertical(GUILayout.Width(300));
         
-        EditorGUILayout.Space(20);
+        EditorGUILayout.Space(10);
         
         GUILayout.Label("   Trajectory", EditorStyles.boldLabel);
         
         EditorGUILayout.Space(230);
         
-        Vector2Int graphOrigin = new Vector2Int(345, 185);
+        Vector2Int graphOrigin = new Vector2Int(370, 165);
         int graphHeight = 100;
         int graphBaseSpacing = 20;
-        RefreshSliders(so, graphOrigin, graphHeight, graphBaseSpacing);
+        DrawTrajectoryGraph(so, graphOrigin, graphHeight, graphBaseSpacing, nbOfFrames);
+        
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.EndHorizontal();
+        
+        EditorGUILayout.Space(10);
+        
+        EditorGUILayout.BeginHorizontal();
+        
+        EditorGUILayout.BeginVertical(GUILayout.Width(300));
+        EditorGUILayout.BeginHorizontal();
+        GUILayout.Label("X Speed                                 ", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(so.FindProperty("xSpeedIsRelative"), new GUIContent("Relative To Starting Vector"));
+        EditorGUILayout.EndHorizontal();
+        EditorGUILayout.Space(230);
+        Vector2Int graphOrigin2 = new Vector2Int(20, 445);
+        int graphHeight2 = 100;
+        int graphBaseSpacing2 = 20;
+        DrawXSpeedGraph(so, graphOrigin2, graphHeight2, graphBaseSpacing2, nbOfFrames);
+        EditorGUILayout.EndVertical();
 
+        EditorGUILayout.BeginVertical(GUILayout.Width(20));
+        EditorGUILayout.Space(1);
+        EditorGUILayout.EndVertical();
+        
+        EditorGUILayout.BeginVertical(GUILayout.Width(300));
+        EditorGUILayout.BeginHorizontal();
+        GUILayout.Label("Y Speed                                 ", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(so.FindProperty("ySpeedIsRelative"), new GUIContent("Relative To Starting Vector"));
+        EditorGUILayout.EndHorizontal();
+        EditorGUILayout.Space(230);
+        Vector2Int graphOrigin3 = new Vector2Int(20 + graphBaseSpacing2 * nbOfFrames + 50, 445);
+        int graphHeight3 = 100;
+        int graphBaseSpacing3 = 20;
+        DrawYSpeedGraph(so, graphOrigin3, graphHeight3, graphBaseSpacing3, nbOfFrames);
         EditorGUILayout.EndVertical();
         
         EditorGUILayout.EndHorizontal();
 
+        EditorGUILayout.EndVertical();
+
         so.ApplyModifiedProperties();
     }
 
-    private void RefreshSliders(SerializedObject so, Vector2Int origin, int height, int baseSpacing)
+    private void DrawTrajectoryGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames)
     {
-        int nbOfFrames = so.FindProperty("framesDatas.anticipation").intValue +
-                         so.FindProperty("framesDatas.execution").intValue +
-                         so.FindProperty("framesDatas.recovery").intValue;
-
         #region Number Of Sliders Adjustement
 
-        if (slidersValues.Count != nbOfFrames + 1)
+        if (trajectorySlidersValues.Count != nbOfFrames + 1)
         {
-            while (slidersValues.Count != nbOfFrames + 1)
+            while (trajectorySlidersValues.Count != nbOfFrames + 1)
             {
-                if (slidersValues.Count < nbOfFrames + 1)
+                if (trajectorySlidersValues.Count < nbOfFrames + 1)
                 {
-                    slidersValues.Add(0);
+                    trajectorySlidersValues.Add(0);
                 }
                 else
                 {
-                    slidersValues.RemoveAt(nbOfFrames + 1);
+                    trajectorySlidersValues.RemoveAt(nbOfFrames + 1);
                 }
             }
         }
 
         #endregion
         
-        #region Draw Graph
+        #region Draw Visual Graph
 
         Handles.BeginGUI();
         
         //fond noir
+        Handles.color = Color.white;
         Handles.DrawSolidRectangleWithOutline(new Rect(origin.x - 15, origin.y - height, baseSpacing * (nbOfFrames + 1) + 10, height * 2), Color.black, Color.beige);
         
         Handles.color = Color.red;
@@ -160,30 +210,184 @@ public class StateEditorWindow : EditorWindow
         Handles.color = Color.green;
         for (int i = 0; i < nbOfFrames; i++)
         {
-            Handles.DrawLine(new Vector3(origin.x + baseSpacing * i, origin.y - slidersValues[i]), new Vector3(origin.x + baseSpacing * (i + 1), origin.y - slidersValues[i + 1]));
+            Vector3 originPos = new Vector3(origin.x + baseSpacing * i, origin.y - trajectorySlidersValues[i]);
+            Vector3 destinationPos = new Vector3(origin.x + baseSpacing * (i + 1), origin.y - trajectorySlidersValues[i + 1]);
+            Handles.DrawSolidDisc(originPos, Vector3.forward, 2);
+            Handles.DrawSolidDisc(destinationPos, Vector3.forward, 2);
+            Handles.DrawLine(originPos, destinationPos);
         }
         Handles.EndGUI();
 
         #endregion
-        
+
+        #region Draw Sliders
+
         EditorGUILayout.BeginHorizontal();
         EditorGUILayout.Space(18);
-        List <float> bufferSlidersValues = slidersValues;
+        
         for (int i = 0; i < nbOfFrames + 1; i++)
         {
-            slidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing, origin.y - height, 10, height * 2), (int)slidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUI.skin.verticalSliderThumb);
+            trajectorySlidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing, origin.y - height, 10, height * 2), (int)trajectorySlidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUIStyle.none);
             GUIStyle style = new GUIStyle(GUI.skin.textField);
             style.fontSize = 8;
             style.alignment = TextAnchor.MiddleCenter;
-            EditorGUILayout.FloatField(slidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
-            if (slidersValues != bufferSlidersValues)
-            {
-                //changer les valeurs de vitesse
-            }
+            EditorGUILayout.FloatField(trajectorySlidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
         }
         EditorGUILayout.EndHorizontal();
+
+        #endregion
+    }
+    
+    private void DrawXSpeedGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames)
+    {
+        #region Number Of Sliders Adjustement
+
+        if (xSpeedSlidersValues.Count != nbOfFrames)
+        {
+            while (xSpeedSlidersValues.Count != nbOfFrames)
+            {
+                if (xSpeedSlidersValues.Count < nbOfFrames)
+                {
+                    xSpeedSlidersValues.Add(0);
+                }
+                else
+                {
+                    xSpeedSlidersValues.RemoveAt(nbOfFrames);
+                }
+            }
+        }
+
+        #endregion
+        
+        #region Draw Visual Graph
+
+        Handles.BeginGUI();
+        
+        //fond noir
+        Handles.color = Color.white;
+        Handles.DrawSolidRectangleWithOutline(new Rect(origin.x - 15, origin.y - height, baseSpacing * (nbOfFrames + 1) + 10, height * 2), Color.black, Color.beige);
+        
+        Handles.color = Color.red;
+        //abscisses
+        Handles.DrawLine(new Vector3(origin.x - 15, origin.y, 0), new Vector3(origin.x - 5 + baseSpacing * (nbOfFrames + 1), origin.y, 0));
+        //ordonnées
+        Handles.DrawLine(new Vector3(origin.x, origin.y - height, 0), new Vector3(origin.x, origin.y + height, 0));
+        //fin anticipation
+        Handles.color = Color.blue;
+        float xCoord = origin.x + baseSpacing * so.FindProperty("framesDatas.anticipation").intValue;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        //fin execution
+        xCoord += so.FindProperty("framesDatas.execution").intValue * baseSpacing;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        //fin recovery
+        Handles.color = Color.red;
+        xCoord += so.FindProperty("framesDatas.recovery").intValue * baseSpacing;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        
+        //liens entre les points
+        Handles.color = Color.yellow;
+        for (int i = 0; i < nbOfFrames; i++)
+        {
+            Vector3 originPos = new Vector3(origin.x + baseSpacing * i + baseSpacing/2f, origin.y - xSpeedSlidersValues[i]);
+            Handles.DrawSolidDisc(originPos, Vector3.forward, 2);
+        }
+        Handles.EndGUI();
+
+        #endregion
+
+        #region Draw Sliders
+
+        EditorGUILayout.BeginHorizontal();
+        EditorGUILayout.Space(18);
+        
+        for (int i = 0; i < nbOfFrames; i++)
+        {
+            xSpeedSlidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing + baseSpacing/2f, origin.y - height, 10, height * 2), (int)xSpeedSlidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUIStyle.none);
+            GUIStyle style = new GUIStyle(GUI.skin.textField);
+            style.fontSize = 8;
+            style.alignment = TextAnchor.MiddleCenter;
+            EditorGUILayout.FloatField(xSpeedSlidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
+        }
+        EditorGUILayout.EndHorizontal();
+
+        #endregion
     }
 
+    private void DrawYSpeedGraph(SerializedObject so, Vector2Int origin, int height, int baseSpacing, int nbOfFrames)
+    {
+        #region Number Of Sliders Adjustement
+
+        if (ySpeedSlidersValues.Count != nbOfFrames)
+        {
+            while (ySpeedSlidersValues.Count != nbOfFrames)
+            {
+                if (ySpeedSlidersValues.Count < nbOfFrames)
+                {
+                    ySpeedSlidersValues.Add(0);
+                }
+                else
+                {
+                    ySpeedSlidersValues.RemoveAt(nbOfFrames);
+                }
+            }
+        }
+
+        #endregion
+        
+        #region Draw Visual Graph
+
+        Handles.BeginGUI();
+        
+        //fond noir
+        Handles.color = Color.white;
+        Handles.DrawSolidRectangleWithOutline(new Rect(origin.x - 15, origin.y - height, baseSpacing * (nbOfFrames + 1) + 10, height * 2), Color.black, Color.beige);
+        
+        Handles.color = Color.red;
+        //abscisses
+        Handles.DrawLine(new Vector3(origin.x - 15, origin.y, 0), new Vector3(origin.x - 5 + baseSpacing * (nbOfFrames + 1), origin.y, 0));
+        //ordonnées
+        Handles.DrawLine(new Vector3(origin.x, origin.y - height, 0), new Vector3(origin.x, origin.y + height, 0));
+        //fin anticipation
+        Handles.color = Color.blue;
+        float xCoord = origin.x + baseSpacing * so.FindProperty("framesDatas.anticipation").intValue;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        //fin execution
+        xCoord += so.FindProperty("framesDatas.execution").intValue * baseSpacing;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        //fin recovery
+        Handles.color = Color.red;
+        xCoord += so.FindProperty("framesDatas.recovery").intValue * baseSpacing;
+        Handles.DrawLine(new Vector3(xCoord, origin.y - height, 0), new Vector3(xCoord, origin.y + height, 0));
+        
+        //liens entre les points
+        Handles.color = Color.yellow;
+        for (int i = 0; i < nbOfFrames; i++)
+        {
+            Vector3 originPos = new Vector3(origin.x + baseSpacing * i + baseSpacing/2f, origin.y - ySpeedSlidersValues[i]);
+            Handles.DrawSolidDisc(originPos, Vector3.forward, 2);
+        }
+        Handles.EndGUI();
+
+        #endregion
+
+        #region Draw Sliders
+
+        EditorGUILayout.BeginHorizontal();
+        EditorGUILayout.Space(10);
+        
+        for (int i = 0; i < nbOfFrames; i++)
+        {
+            ySpeedSlidersValues[i] = GUI.VerticalSlider(new Rect(origin.x - 5 + i * baseSpacing + baseSpacing/2f, origin.y - height, 10, height * 2), (int)ySpeedSlidersValues[i], 100.0f, -100.0f, GUIStyle.none, GUIStyle.none);
+            GUIStyle style = new GUIStyle(GUI.skin.textField);
+            style.fontSize = 8;
+            style.alignment = TextAnchor.MiddleCenter;
+            EditorGUILayout.FloatField(ySpeedSlidersValues[i], style, GUILayout.Width(17), GUILayout.Height(12));
+        }
+        EditorGUILayout.EndHorizontal();
+
+        #endregion
+    }
+    
     private void ApplyButton(SerializedObject so)
     {
         if (GUILayout.Button("Apply Changes"))
@@ -191,6 +395,9 @@ public class StateEditorWindow : EditorWindow
             currentEditableState.framesDatas.anticipation = so.FindProperty("framesDatas.anticipation").intValue;
             currentEditableState.framesDatas.execution = so.FindProperty("framesDatas.execution").intValue;
             currentEditableState.framesDatas.recovery = so.FindProperty("framesDatas.recovery").intValue;
+            currentEditableState.maxHeightThreshold = so.FindProperty("maxHeightThreshold").floatValue;
+            currentEditableState.maxXSpeedThreshold = so.FindProperty("maxXSpeedThreshold").floatValue;
+            currentEditableState.maxYSpeedThreshold = so.FindProperty("maxYSpeedThreshold").floatValue;
         }
     }
 
@@ -213,6 +420,9 @@ public class StateEditorWindow : EditorWindow
             if (GUILayout.Button(stateDatas[i].name, style,GUILayout.Height(20), GUILayout.Width(100)))
             {
                 currentEditableState = stateDatas[i];
+                xSpeedSlidersValues = currentEditableState.xSpeedEachFrame;
+                ySpeedSlidersValues = currentEditableState.ySpeedEachFrame;
+                so = new SerializedObject(currentEditableState);
             }
         }
         EditorGUILayout.EndHorizontal();
@@ -228,10 +438,5 @@ public class StateEditorWindow : EditorWindow
             string assetPath = AssetDatabase.GUIDToAssetPath(guids[i]);
             assets[i] = AssetDatabase.LoadAssetAtPath<T>(assetPath);
         }
-    }
-    
-    public static Component GetSerializedPropertyRootComponent(SerializedProperty property)
-    {
-        return (Component)property.serializedObject.targetObject;
     }
 }

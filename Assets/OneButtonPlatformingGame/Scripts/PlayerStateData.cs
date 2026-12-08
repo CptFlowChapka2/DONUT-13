@@ -8,6 +8,10 @@ public class PlayerStateData : ScriptableObject
 {
     public string displayNameInEditor;
     public StateTimers framesDatas;
+
+    public float maxHeightThreshold;
+    public float maxXSpeedThreshold;
+    public float maxYSpeedThreshold;
     
     public List<float> xSpeedEachFrame = new List<float>();
     public bool xSpeedIsRelative = true;
