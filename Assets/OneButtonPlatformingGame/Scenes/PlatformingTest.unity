@@ -233,6 +233,11 @@ MonoBehaviour:
   stateColor: {r: 0.5245282, g: 0.0385973, b: 0.45102125, a: 0}
   speed: 10
   angle: -40
+--- !u!4 &215272738 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1222354698575347962, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+  m_PrefabInstance: {fileID: 7109203794607740583}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &379134828
 GameObject:
   m_ObjectHideFlags: 0
@@ -788,6 +793,7 @@ MonoBehaviour:
       isGrounded: 0
       isOnWall: 1
     value: {fileID: 1250240469}
+  t: 0
 --- !u!4 &929631060
 Transform:
   m_ObjectHideFlags: 0
@@ -1193,6 +1199,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
   maxAngleToBeGround: 80
   maxAngleToBeWall: 80
+--- !u!114 &1872185025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297512990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b99f6bf52a67b644a217782a9750cb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FakeAnimator
+  mesh: {fileID: 215272738}
+  stateMachine: {fileID: 929631059}
+  t: 0
+  jumpCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.15
+      value: 0
+      inSlope: -0.15901567
+      outSlope: -0.15901567
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.20288983
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -7.713619
+      outSlope: -7.713619
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.06789758
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  jumpSizes: {x: 1, y: 1.5}
+  fallSpeed: 10
+  fallSizes: {x: 0, y: 1}
+  runCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 0
+    m_RotationOrder: 4
+  runSizes: {x: 1, y: 1.5}
+  runSpeed: 5
 --- !u!1001 &7109203794607740583
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1241,6 +1315,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1222354698575347962, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222354698575347962, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222354698575347962, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222354698575347962, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222354698575347962, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1222354698575347962, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1271,6 +1369,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1872185022}
+    - targetCorrespondingSourceObject: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1872185025}
   m_SourcePrefab: {fileID: 100100000, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

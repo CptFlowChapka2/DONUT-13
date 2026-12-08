@@ -1,0 +1,51 @@
+using UnityEngine;
+
+public class FakeAnimator : MonoBehaviour
+{
+    public Transform mesh;
+    public StateMachine stateMachine;
+    private Player playerStates;
+    public float t;
+    
+    public AnimationCurve jumpCurve;
+    public Vector2 jumpSizes;
+    // public AnimationCurve fallCurve;
+    public float fallSpeed;
+    public Vector2 fallSizes;
+    public AnimationCurve runCurve;
+    public Vector2 runSizes;
+    public float runSpeed;
+    void Start()
+    {
+        playerStates = GetComponent<Player>();
+    }
+
+    
+    void Update()
+    {
+        t = stateMachine.t / playerStates.playerState.stateTimeFrame.TotalTime();
+        
+        if (playerStates.cumulState.currentAction == ActionState.Jump)
+        {
+            float yScale = Mathf.Lerp(jumpSizes.x, jumpSizes.y, jumpCurve.Evaluate(t));
+            mesh.localScale = new Vector3(mesh.localScale.x, yScale, mesh.localScale.z);
+            Debug.Log("animationjump");
+        }
+
+        if (playerStates.currentDirection.y < 0f)
+        {
+            float yScale = Mathf.Lerp(mesh.localScale.y, fallSizes.y, fallSpeed * Time.deltaTime);
+            mesh.localScale = new Vector3(mesh.localScale.x, yScale, mesh.localScale.z);
+        }
+
+
+        // if (playerStates.orientation != 0f)
+        // {
+        //     mesh.localRotation = Quaternion.Euler(mesh.localRotation.x, mesh.localRotation.y, 90f * Mathf.Sign(playerStates.orientation));
+        // }
+        // else
+        // {
+        //     mesh.localRotation = Quaternion.Euler(mesh.localRotation.x, mesh.localRotation.y, 0f);
+        // }
+    }
+}

@@ -20,7 +20,7 @@ public class StateMachine : MonoBehaviour
     private Player player;
     private CumulState currentCumulState = new CumulState();
     
-    private float t;
+    public float t;
 
     private void Start()
     {
