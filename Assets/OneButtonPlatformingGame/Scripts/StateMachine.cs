@@ -34,7 +34,7 @@ public class StateMachine : MonoBehaviour
 
     private void ActionTimer()
     {
-        if (player.cumulState.currentAction == ActionState.None) return;
+        if (player.cumulState.currentAction == ActionState.None || player.playerState.stateDatas.framesDatas.execution==-1) return;
         t += 1;
         if (t >= player.playerState.stateDatas.framesDatas.TotalTime())
         {

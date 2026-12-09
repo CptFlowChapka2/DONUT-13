@@ -58,6 +58,7 @@ public class FreeFall : PlayerState
             //cas dans le sens inverse
             else if ((int)Mathf.Sign(player.orientation) != (int)Mathf.Sign(xSpeed))
             {
+                //absolute oeuvre d'art
                 float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.orientation)*Time.fixedDeltaTime - xSpeed)) * weightBrutality + 2,1, Mathf.Infinity);
                 xSpeed += airAccel * weight * player.orientation * Time.fixedDeltaTime;
             }
