@@ -21,8 +21,6 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET.Editor
         {
             GraphDatabase.PromptInProjectBrowserToCreateNewAsset<StateGraphEditor>();
         }
-
-
     }
 
     [GraphToolbarElement(id, typeof(StateGraphEditor), order: 200)]
@@ -46,11 +44,12 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET.Editor
                 graphWindow.Graph.UndoBeginRecordGraph("Fill");
                 for (int i = 0; i < graphWindow.Graph.GetNodes().Count(); i++)
                 {
-                    if( graphWindow.Graph.GetNode(i) is null)
+                    if (graphWindow.Graph.GetNode(i) is null)
                     {
                         graphWindow.Graph.UndoEndRecordGraph();
                         return;
                     }
+
                     graphWindow.Graph.RemoveNode(graphWindow.Graph.GetNode(i));
                 }
 
@@ -77,69 +76,70 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET.Editor
                 graphWindow.Graph.UndoEndRecordGraph();
             }
         }
-
-        
-
-        #endregion StateGraphEditor
-
-
-
-        #region State
-
-        [Serializable]
-        class State : Node
-        {
-            public CumulState _cumulState = new CumulState();
-
-            public State(CumulState cumulState = new CumulState())
-            {
-                _cumulState = cumulState;
-            }
-
-            protected override void OnDefinePorts(IPortDefinitionContext context)
-            {
-                context.AddInputPort<AnimationClip>("Transitory_Animation").Build();
-                context.AddOutputPort("next").Build();
-            }
-
-            protected override void OnDefineOptions(IOptionDefinitionContext context)
-            {
-                context.AddOption<ActionState>("Action").WithDefaultValue(_cumulState.currentAction).Build();
-                context.AddOption<bool>("isGrounded").WithDefaultValue(_cumulState.isGrounded).Build();
-                context.AddOption<bool>("isOnWalll").WithDefaultValue(_cumulState.isOnWall).Build();
-            }
-
-            public override void OnDisable()
-            {
-                GetNodeOptionByName("Action").TryGetValue<ActionState>(out var a);
-                GetNodeOptionByName("isGrounded").TryGetValue<bool>(out var g);
-                GetNodeOptionByName("isGrounded").TryGetValue<bool>(out var w);
-                _cumulState = new CumulState(g, w, a);
-            }
-        }
-
-        #endregion State
-
-        #region Animation
-
-        [Serializable]
-        class Animation : Node
-        {
-            protected override void OnDefinePorts(IPortDefinitionContext context)
-            {
-                context.AddInputPort("Entrance").Build();
-                context.AddOutputPort<AnimationClip>("Clip").Build();
-            }
-
-            protected override void OnDefineOptions(IOptionDefinitionContext context)
-            {
-                context
-                    .AddOption<AnimationClip>("Clip")
-                    .Build();
-            }
-
-        }
-
-        #endregion Animation
     }
+
+    #endregion
+
+
+    #region State
+
+    [Serializable]
+    public class State : Node
+    {
+        public CumulState _cumulState = new CumulState();
+
+        public State(CumulState cumulState = new CumulState())
+        {
+            _cumulState = cumulState;
+        }
+        public State()
+        {
+            _cumulState = new CumulState();
+        }
+
+        protected override void OnDefinePorts(IPortDefinitionContext context)
+        {
+            context.AddInputPort<AnimationClip>("Transitory_Animation").Build();
+            context.AddOutputPort("next").Build();
+        }
+
+        protected override void OnDefineOptions(IOptionDefinitionContext context)
+        {
+            context.AddOption<ActionState>("Action").WithDefaultValue(_cumulState.currentAction).Build();
+            context.AddOption<bool>("isGrounded").WithDefaultValue(_cumulState.isGrounded).Build();
+            context.AddOption<bool>("isOnWalll").WithDefaultValue(_cumulState.isOnWall).Build();
+        }
+
+        public override void OnDisable()
+        {
+            GetNodeOptionByName("Action").TryGetValue<ActionState>(out var a);
+            GetNodeOptionByName("isGrounded").TryGetValue<bool>(out var g);
+            GetNodeOptionByName("isGrounded").TryGetValue<bool>(out var w);
+            _cumulState = new CumulState(g, w, a);
+        }
+    }
+
+    #endregion State
+
+    #region Animation
+
+    [Serializable]
+    class Animation : Node
+    {
+        protected override void OnDefinePorts(IPortDefinitionContext context)
+        {
+            context.AddInputPort("Entrance").Build();
+            context.AddOutputPort<AnimationClip>("Clip").Build();
+        }
+
+        protected override void OnDefineOptions(IOptionDefinitionContext context)
+        {
+            context
+                .AddOption<AnimationClip>("Clip")
+                .Build();
+        }
+    }
+
+    #endregion Animation
 }
+

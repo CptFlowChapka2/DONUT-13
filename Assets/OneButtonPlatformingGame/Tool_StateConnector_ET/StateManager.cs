@@ -7,7 +7,7 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET
 {
     public class StateManager : MonoBehaviour
     {
-        [SerializeField] private Dictionary<CumulState, Transition> allStates = new Dictionary<CumulState, Transition>();
+        [SerializeField] public Dictionary<CumulState, Transition> allStates = new Dictionary<CumulState, Transition>();
     }
 
     [Serializable]
