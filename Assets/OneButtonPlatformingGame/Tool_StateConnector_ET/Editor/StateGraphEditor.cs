@@ -78,33 +78,7 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET.Editor
             }
         }
 
-        [GraphToolbarElement(id, typeof(StateGraphEditor), order: 200)]
-        class CreateRuntimeGraph : EditorToolbarButton, IAccessContainerWindow
-        {
-            public const string path = "Assets/OneButtonPlatformingGame/Tool_StateConnector_ET";
-            public const string id = "StateGraphEditor/CreateRuntimeGraph";
-            public EditorWindow containerWindow { get; set; }
-
-            public CreateRuntimeGraph()
-            {
-                text = "CreateRuntimeGraph";
-                tooltip = "Save to a runtimeGraph";
-                icon = EditorGUIUtility.IconContent("console.infoicon").image as Texture2D;
-                clicked += OnClick;
-            }
-
-            void OnClick()
-            {
-                if (containerWindow is IGraphWindow graphWindow)
-                {
-                    var rtg = ScriptableObject.CreateInstance<RuntimeStateGraph>();
-                    
-                    rtg.Build(GraphDatabase.LoadGraphForImporter<StateGraphEditor>(AssetDatabase.GUIDToAssetPath(graphWindow.Graph.AssetGuid)));
-                    
-                    AssetDatabase.AddObjectToAsset(rtg,path+rtg.ToString()+".asset");
-                }
-            }
-        }
+        
 
         #endregion StateGraphEditor
 
