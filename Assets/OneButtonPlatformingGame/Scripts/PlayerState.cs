@@ -30,8 +30,8 @@ public abstract class PlayerState : MonoBehaviour
         if (stateDatas.ySpeedIsRelative) ySpeed = incidenceVector.y;
         
         player.currentMovementVector = new Vector3(
-            xSpeed + stateDatas.xSpeedEachFrame[StateMachine.instance.t - 1] * orientationWhenEnteringState,
-            ySpeed + stateDatas.ySpeedEachFrame[StateMachine.instance.t - 1],
+            (Mathf.Abs(xSpeed) + stateDatas.xSpeedEachFrame[StateMachine.instance.t - 1]) * orientationWhenEnteringState,
+            (Mathf.Abs(ySpeed) + stateDatas.ySpeedEachFrame[StateMachine.instance.t - 1]),
             0);
     }
     public virtual void OnExit() { }

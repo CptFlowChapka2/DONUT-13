@@ -15,7 +15,6 @@ public class StateEditorWindow : EditorWindow
     private bool[] buttonsStates;
 
     List<float> trajectorySlidersValues = new List<float>();
-    List<float> realHeightValues = new List<float>();
     List<float> xSpeedSlidersValues = new List<float>();
     List<float> realXSpeedValues = new List<float>();
     List<float> ySpeedSlidersValues = new List<float>();
@@ -75,6 +74,7 @@ public class StateEditorWindow : EditorWindow
             return;
         }
 
+        //Met à jour les boutons en haut de la fenêtre, pour changer de state à éditer
         StatesBarRefresh();
 
         so.Update();
@@ -85,6 +85,8 @@ public class StateEditorWindow : EditorWindow
         EditorGUILayout.BeginVertical(GUILayout.Width(325));
 
         EditorGUILayout.Space(10);
+
+        #region Fields des frames
 
         GUILayout.Label("Frames", EditorStyles.boldLabel);
 
@@ -99,7 +101,11 @@ public class StateEditorWindow : EditorWindow
 
         NumberOfSlidersAdjustement(nbOfFrames);
 
+        #endregion
+
         EditorGUILayout.Space(20);
+
+        #region Autres fields et initialisation des dividers
 
         GUILayout.Label("Other Parameters", EditorStyles.boldLabel);
 
@@ -110,6 +116,8 @@ public class StateEditorWindow : EditorWindow
         float dividerHeight = 100f / so.FindProperty("maxHeightThreshold").floatValue;
         float dividerX = 100f / so.FindProperty("maxXSpeedThreshold").floatValue;
         float dividerY = 100f / so.FindProperty("maxYSpeedThreshold").floatValue;
+
+        #endregion
 
         EditorGUILayout.Space(20);
 
