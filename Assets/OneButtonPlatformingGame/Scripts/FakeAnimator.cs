@@ -34,18 +34,23 @@ public class FakeAnimator : MonoBehaviour
 
         if (playerStates.currentDirection.y < 0f)
         {
-            float yScale = Mathf.Lerp(mesh.localScale.y, fallSizes.y, fallSpeed * Time.deltaTime);
+            float yScale = Mathf.Lerp(fallSizes.x, fallSizes.y, fallSpeed * Time.deltaTime);
             mesh.localScale = new Vector3(mesh.localScale.x, yScale, mesh.localScale.z);
         }
 
 
-        // if (playerStates.orientation != 0f)
-        // {
-        //     mesh.localRotation = Quaternion.Euler(mesh.localRotation.x, mesh.localRotation.y, 90f * Mathf.Sign(playerStates.orientation));
-        // }
-        // else
-        // {
-        //     mesh.localRotation = Quaternion.Euler(mesh.localRotation.x, mesh.localRotation.y, 0f);
-        // }
+        if (playerStates.orientation != 0f && playerStates.cumulState.currentAction == ActionState.None)
+        {
+            mesh.localRotation = Quaternion.Euler(30f, 90f * Mathf.Sign(playerStates.orientation), mesh.localRotation.z);
+        }
+        else
+        {
+            mesh.localRotation = Quaternion.Euler(mesh.localRotation.x, 180f, 0f);
+        }
+
+        if (playerStates.cumulState.currentAction == ActionState.Dive)
+        {
+            mesh.localRotation = Quaternion.Euler(-45f, 90f * Mathf.Sign(playerStates.orientation), mesh.localRotation.z);
+        }
     }
 }

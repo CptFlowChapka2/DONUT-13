@@ -41,12 +41,12 @@ public class Player : MonoBehaviour
     {
         if (orientation > 0)
         {
-            meshRenderer.gameObject.transform.forward = Vector3.right;
+            // meshRenderer.gameObject.transform.forward = Vector3.right;
             rightOriented = true;
         }
         else if (orientation < 0)
         {
-            meshRenderer.gameObject.transform.forward = Vector3.left;
+            // meshRenderer.gameObject.transform.forward = Vector3.left;
             rightOriented = false;
         }
     }

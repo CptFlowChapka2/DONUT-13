@@ -17,7 +17,7 @@ public class Diving : PlayerState
             0=>Vector3.right*Mathf.Sign(inDir.x),
             _ => throw new ArgumentOutOfRangeException()
         };
-        dir = (Quaternion.AngleAxis(angle, Vector3.forward) * dir).normalized;
+        dir = (Quaternion.AngleAxis(angle * player.orientation, Vector3.forward) * dir).normalized;
 
         player.currentDirection = dir;
 
