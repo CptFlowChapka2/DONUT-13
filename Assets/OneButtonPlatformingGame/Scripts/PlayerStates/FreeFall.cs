@@ -23,7 +23,7 @@ public class FreeFall : PlayerState
 
     public override void OnEnter()
     {
-        player.meshRenderer.material.color = stateDatas.debugColor;
+        base.OnEnter();
         
         movementWhenEnteringState = player.rb.linearVelocity;
         yPositionWhenEnteringState = player.transform.position.y;
@@ -65,8 +65,7 @@ public class FreeFall : PlayerState
         }
         
         Vector3 velocity = new Vector3(xSpeed, ySpeed, 0f);
-        player.currentSpeed = velocity.magnitude;
-        player.currentDirection = velocity.normalized;
+        player.currentMovementVector = velocity;
     }
     
     

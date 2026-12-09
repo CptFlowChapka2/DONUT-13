@@ -19,8 +19,8 @@ public class StateMachine : MonoBehaviour
     [SerializeField] private Dictionary<CumulState, PlayerState> allStates = new Dictionary<CumulState, PlayerState>();
     private Player player;
     private CumulState currentCumulState = new CumulState();
-    
-    private float t;
+
+    public int t;
 
     private void Start()
     {

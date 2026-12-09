@@ -17,14 +17,13 @@ public class Player : MonoBehaviour
     public CumulState cumulState;
     public PlayerState playerState;
 
-    public float orientation = 0;
+    public int orientation = 0;
     private bool rightOriented = true;
     
     [SerializeField] public Rigidbody rb;
     [SerializeField] public MeshRenderer meshRenderer;
-
-    public float currentSpeed;
-    public Vector3 currentDirection;
+    
+    public Vector3 currentMovementVector;
     
     private void Start()
     {
@@ -54,7 +53,7 @@ public class Player : MonoBehaviour
 
     public void ApplyVelocityChange()
     {
-        rb.linearVelocity = currentDirection * currentSpeed;
+        rb.linearVelocity = currentMovementVector;
     }
 }
 

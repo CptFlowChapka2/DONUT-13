@@ -14,10 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateData
   displayNameInEditor: Uppercut
   framesDatas:
-    anticipation: 3
+    anticipation: 2
     execution: 10
     recovery: 3
   maxHeightThreshold: 20
+  maxXSpeedThreshold: 40
+  maxYSpeedThreshold: 40
   xSpeedEachFrame:
   - 0
   - 0
@@ -38,18 +40,18 @@ MonoBehaviour:
   ySpeedEachFrame:
   - 0
   - 0
-  - 10
-  - 9
-  - 8
-  - 7
-  - 6
-  - 5
-  - 4
-  - 3
-  - 2
-  - 1
   - 0
-  - -1
-  - -2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   ySpeedIsRelative: 0
   debugColor: {r: 1, g: 0, b: 0, a: 1}

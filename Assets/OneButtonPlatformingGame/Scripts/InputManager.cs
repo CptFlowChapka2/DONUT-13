@@ -23,12 +23,12 @@ public class InputManager : MonoBehaviour
         {
             if (changeDirectionAction.WasPressedThisFrame())
             {
-                player.orientation = changeDirectionAction.ReadValue<Vector2>().x;
+                player.orientation = (int)changeDirectionAction.ReadValue<Vector2>().x;
             }
         }
         else
         {
-            player.orientation = changeDirectionAction.ReadValue<Vector2>().x;
+            player.orientation = (int)changeDirectionAction.ReadValue<Vector2>().x;
         }
 
         if (!almightyButtonAction.WasPressedThisFrame()) return;

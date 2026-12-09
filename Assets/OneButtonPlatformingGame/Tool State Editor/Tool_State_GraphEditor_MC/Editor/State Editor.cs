@@ -435,7 +435,7 @@ public class StateEditorWindow : EditorWindow
             currentEditableState.maxHeightThreshold = so.FindProperty("maxHeightThreshold").floatValue;
             currentEditableState.maxXSpeedThreshold = so.FindProperty("maxXSpeedThreshold").floatValue;
             currentEditableState.maxYSpeedThreshold = so.FindProperty("maxYSpeedThreshold").floatValue;
-
+            
             currentEditableState.xSpeedEachFrame = realXSpeedValues;
             currentEditableState.ySpeedEachFrame = realYSpeedValues;
             currentEditableState.xSpeedIsRelative = so.FindProperty("xSpeedIsRelative").boolValue;
@@ -463,9 +463,45 @@ public class StateEditorWindow : EditorWindow
             {
                 currentEditableState = stateDatas[i];
                 so = new SerializedObject(currentEditableState);
-                realXSpeedValues = currentEditableState.xSpeedEachFrame;
-                realYSpeedValues = currentEditableState.ySpeedEachFrame;
+
+                realXSpeedValues = ((PlayerStateData)so.targetObject).xSpeedEachFrame;
+                realYSpeedValues = ((PlayerStateData)so.targetObject).ySpeedEachFrame;
                 
+                xSpeedSlidersValues = realXSpeedValues;
+                ySpeedSlidersValues = realYSpeedValues;
+                for (int j = 0; j < xSpeedSlidersValues.Count; j++)
+                {
+                    xSpeedSlidersValues[j] *= 100f / so.FindProperty("maxXSpeedThreshold").floatValue;
+                    ySpeedSlidersValues[j] *= 100f / so.FindProperty("maxYSpeedThreshold").floatValue;
+                }
+                
+                int nbOfFrames = so.FindProperty("framesDatas.anticipation").intValue +
+                                 so.FindProperty("framesDatas.execution").intValue +
+                                 so.FindProperty("framesDatas.recovery").intValue;
+
+                while (trajectorySlidersValues.Count != nbOfFrames + 1)
+                {
+                    if (trajectorySlidersValues.Count > nbOfFrames + 1)
+                    {
+                        trajectorySlidersValues.RemoveAt(nbOfFrames + 1);
+                    }
+                    else
+                    {
+                        trajectorySlidersValues.Add(0);
+                    }
+                }
+                
+                for (int j = 0; j < trajectorySlidersValues.Count; j++)
+                {
+                    if (j == 0)
+                    {
+                        trajectorySlidersValues[j] = 0;
+                        continue;
+                    }
+                
+                    trajectorySlidersValues[j] = trajectorySlidersValues[j - 1] + ySpeedSlidersValues[j - 1] * 2;
+                }
+
                 //* 100f / so.FindProperty("maxXSpeedThreshold").floatValue
             }
         }

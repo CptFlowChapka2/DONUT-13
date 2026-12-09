@@ -12,7 +12,7 @@ public class Idle : PlayerState
 
     public override void OnEnter()
     {
-        player.meshRenderer.material.color = stateDatas.debugColor;
+        base.OnEnter();
     }
 
     public override void OnExit()
@@ -22,7 +22,6 @@ public class Idle : PlayerState
 
     public override void OnUpdate()
     {
-        player.currentDirection = new Vector3(player.orientation, 0, 0).normalized;
-        player.currentSpeed = walkingSpeed;
+        player.currentMovementVector = new Vector3(player.orientation * walkingSpeed, 0, 0);
     }
 }

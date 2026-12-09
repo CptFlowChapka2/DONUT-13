@@ -18,8 +18,10 @@ MonoBehaviour:
     execution: 10
     recovery: 3
   maxHeightThreshold: 20
+  maxXSpeedThreshold: 40
+  maxYSpeedThreshold: 40
   xSpeedEachFrame:
-  - 2
+  - 0
   - 0
   - 0
   - 0
@@ -38,18 +40,18 @@ MonoBehaviour:
   ySpeedEachFrame:
   - 0
   - 0
-  - -0.5
-  - -1
-  - -1.5
-  - -2
-  - -2.5
-  - -3
-  - -3.5
-  - -4
-  - -4.5
-  - -5
-  - -5.5
-  - -6
-  - -6.5
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   ySpeedIsRelative: 0
   debugColor: {r: 0.9735143, g: 0, b: 1, a: 1}
