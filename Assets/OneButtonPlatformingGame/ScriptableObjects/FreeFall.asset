@@ -17,6 +17,9 @@ MonoBehaviour:
     anticipation: 0
     execution: -1
     recovery: 0
+  maxHeightThreshold: 0
+  maxXSpeedThreshold: 0
+  maxYSpeedThreshold: 0
   xSpeedEachFrame: []
   xSpeedIsRelative: 1
   ySpeedEachFrame: []

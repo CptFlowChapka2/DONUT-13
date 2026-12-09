@@ -18,7 +18,6 @@ public class FreeFall : PlayerState
 
     private void Awake()
     {
-        stateDatas.framesDatas.execution = Int32.MaxValue;
     }
 
     public override void OnEnter()
