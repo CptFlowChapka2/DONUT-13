@@ -9,12 +9,16 @@ public class FakeAnimator : MonoBehaviour
     
     public AnimationCurve jumpCurve;
     public Vector2 jumpSizes;
-    // public AnimationCurve fallCurve;
+    
     public float fallSpeed;
     public Vector2 fallSizes;
+    
     public AnimationCurve runCurve;
     public Vector2 runSizes;
     public float runSpeed;
+    
+    public AnimationCurve diveCurve;
+    public Vector2 diveSizes;
     void Start()
     {
         playerStates = GetComponent<Player>();
@@ -29,7 +33,6 @@ public class FakeAnimator : MonoBehaviour
         {
             float yScale = Mathf.Lerp(jumpSizes.x, jumpSizes.y, jumpCurve.Evaluate(t));
             mesh.localScale = new Vector3(mesh.localScale.x, yScale, mesh.localScale.z);
-            Debug.Log("animationjump");
         }
 
         if (playerStates.currentDirection.y < 0f)
@@ -42,6 +45,9 @@ public class FakeAnimator : MonoBehaviour
         if (playerStates.orientation != 0f && playerStates.cumulState.currentAction == ActionState.None)
         {
             mesh.localRotation = Quaternion.Euler(30f, 90f * Mathf.Sign(playerStates.orientation), mesh.localRotation.z);
+            // Quaternion rot = Quaternion.Lerp(mesh.localRotation,
+            //     Quaternion.Euler(new Vector3(30f, 90f * Mathf.Sign(playerStates.orientation), mesh.localRotation.z)), Time.deltaTime * 5f);
+            // mesh.localRotation = rot;
         }
         else
         {
@@ -51,6 +57,10 @@ public class FakeAnimator : MonoBehaviour
         if (playerStates.cumulState.currentAction == ActionState.Dive)
         {
             mesh.localRotation = Quaternion.Euler(-45f, 90f * Mathf.Sign(playerStates.orientation), mesh.localRotation.z);
+            // Quaternion rot = Quaternion.Lerp(mesh.localRotation,
+            //     Quaternion.Euler(new Vector3(-45f, 90f * Mathf.Sign(playerStates.orientation), mesh.localRotation.z)), Time.deltaTime * 10f);
+            float yScale = Mathf.Lerp(diveSizes.x, diveSizes.y, diveCurve.Evaluate(t));
+            mesh.localScale = new Vector3(mesh.localScale.x, yScale, mesh.localScale.z);
         }
     }
 }
