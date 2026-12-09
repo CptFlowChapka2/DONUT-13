@@ -20,7 +20,7 @@ public class StateMachine : MonoBehaviour
     private Player player;
     private CumulState currentCumulState = new CumulState();
     
-    private float t;
+    private int t;
 
     private void Start()
     {
@@ -47,9 +47,10 @@ public class StateMachine : MonoBehaviour
         ActionTimer();   
         player.playerState.OnUpdate();
         player.ApplyVelocityChange();
-        if (!player.cumulState.Equals(currentCumulState))
+        if (!player.cumulState.Equals(currentCumulState))//detection de changement de context 
         {
-            if (player.playerState != allStates[player.cumulState])
+            if ( allStates[player.cumulState] is not null
+                 &&player.playerState != allStates[player.cumulState])//Si l'action actuel est la même que l'action visé acune changement est opéré
             {
                 ChangePlayerStateTo(allStates[player.cumulState]);
             }
@@ -59,7 +60,6 @@ public class StateMachine : MonoBehaviour
 
     public void ChangePlayerStateTo(PlayerState state)
     {
-        //if(state is null)return;
         player.playerState.OnExit();
         player.playerState = state;
         t = 0;
