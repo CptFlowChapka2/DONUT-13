@@ -8,26 +8,7 @@ public class Diving : PlayerState
     private Vector3 inDir;
     public override void OnEnter()
     {
-        inDir = player.currentDirection;
-        player.meshRenderer.material.color = stateColor;
-
-        Vector3 dir = player.orientation switch {
-            1=>Vector3.right,
-            -1=>Vector3.left,
-            0=>Vector3.right*Mathf.Sign(inDir.x),
-            _ => throw new ArgumentOutOfRangeException()
-        };
-        dir = (Quaternion.AngleAxis(angle, Vector3.forward) * dir).normalized;
-
-        player.currentDirection = dir;
-
-        player.currentSpeed = (Mathf.Approximately(player.orientation, Mathf.Sign(inDir.x))) switch {
-            true => Mathf.Max(speed,inDir.x),
-            false => speed
-        };
-        
-
-
+        base.OnEnter();
     }
 
     public override void OnExit()
@@ -38,8 +19,6 @@ public class Diving : PlayerState
 
     public override void OnUpdate()
     {
-        
-        
-        
+        base.OnUpdate();
     }
 }

@@ -226,11 +226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a26762b7b5e56243a2fc8addb80f62a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Diving
-  stateTimeFrame:
-    anticipation: 0
-    execution: 17
-    recovery: 0
-  stateColor: {r: 0.5245282, g: 0.0385973, b: 0.45102125, a: 0}
+  stateDatas: {fileID: 11400000, guid: 5926c478e3d36834d9008b51b7e5710b, type: 2}
   speed: 10
   angle: -40
 --- !u!1 &379134828
@@ -439,7 +435,7 @@ Transform:
   m_GameObject: {fileID: 433546836}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalPosition: {x: 0, y: 1, z: -18.96}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -547,11 +543,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4558c4014919d0941b74c81f6dccf601, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeFallOnWall
-  stateTimeFrame:
-    anticipation: 0
-    execution: 0
-    recovery: 0
-  stateColor: {r: 0, g: 0, b: 0, a: 0}
+  stateDatas: {fileID: 0}
 --- !u!1 &657884249
 GameObject:
   m_ObjectHideFlags: 0
@@ -642,11 +634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61eff3e4f0e266f428cba4b63b537041, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sliding
-  stateTimeFrame:
-    anticipation: 0
-    execution: 0
-    recovery: 0
-  stateColor: {r: 0, g: 0, b: 0, a: 0}
+  stateDatas: {fileID: 0}
 --- !u!1 &891225404
 GameObject:
   m_ObjectHideFlags: 0
@@ -691,13 +679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d76fb7a0ecf3c1b49b4d0109fe9bb993, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jumping
-  stateTimeFrame:
-    anticipation: 2
-    execution: 20
-    recovery: 2
-  stateColor: {r: 1, g: 0, b: 0, a: 1}
-  enterSpeed: 15
-  speed: 10
+  stateDatas: {fileID: 11400000, guid: a88f233d87fc9fe4b9642f914140943b, type: 2}
 --- !u!1 &929631058
 GameObject:
   m_ObjectHideFlags: 0
@@ -788,6 +770,7 @@ MonoBehaviour:
       isGrounded: 0
       isOnWall: 1
     value: {fileID: 1250240469}
+  t: 0
 --- !u!4 &929631060
 Transform:
   m_ObjectHideFlags: 0
@@ -900,11 +883,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323af916dec8aba4bb379f590f8f54aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IdleOnWall
-  stateTimeFrame:
-    anticipation: 0
-    execution: 0
-    recovery: 0
-  stateColor: {r: 0, g: 0, b: 0, a: 0}
+  stateDatas: {fileID: 0}
 --- !u!1 &1250240467
 GameObject:
   m_ObjectHideFlags: 0
@@ -949,11 +928,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7539942dd204ad8429dae5e86727b1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallJumping
-  stateTimeFrame:
-    anticipation: 0
-    execution: 0
-    recovery: 0
-  stateColor: {r: 0, g: 0, b: 0, a: 0}
+  stateDatas: {fileID: 0}
 --- !u!1 &1297512990 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
@@ -1003,11 +978,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81e32204111a13846904b8f2e96877e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Idle
-  stateTimeFrame:
-    anticipation: 0
-    execution: 0
-    recovery: 0
-  stateColor: {r: 0.7056604, g: 0.7056604, b: 0.7056604, a: 1}
+  stateDatas: {fileID: 11400000, guid: 904e49fe4ff335f4b8eb7c72c58116fb, type: 2}
   walkingSpeed: 10
 --- !u!1 &1754908256
 GameObject:
@@ -1150,11 +1121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69d644538f7d3b44ca40148129d36419, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeFall
-  stateTimeFrame:
-    anticipation: 0
-    execution: 0
-    recovery: 0
-  stateColor: {r: 0, g: 0.4233706, b: 0.735849, a: 1}
+  stateDatas: {fileID: 11400000, guid: adad2a11d5c49074db7d816dcd5802e6, type: 2}
   airAccel: 10
   gravitySpeed: 30
   speedLimitBeforeNotAdding: 12

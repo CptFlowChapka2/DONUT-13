@@ -18,12 +18,11 @@ public class FreeFall : PlayerState
 
     private void Awake()
     {
-        stateTimeFrame.execution = Int32.MaxValue;
     }
 
     public override void OnEnter()
     {
-        player.meshRenderer.material.color = stateColor;
+        base.OnEnter();
         
         movementWhenEnteringState = player.rb.linearVelocity;
         yPositionWhenEnteringState = player.transform.position.y;
@@ -59,14 +58,14 @@ public class FreeFall : PlayerState
             //cas dans le sens inverse
             else if ((int)Mathf.Sign(player.orientation) != (int)Mathf.Sign(xSpeed))
             {
+                //absolute oeuvre d'art
                 float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.orientation)*Time.fixedDeltaTime - xSpeed)) * weightBrutality + 2,1, Mathf.Infinity);
                 xSpeed += airAccel * weight * player.orientation * Time.fixedDeltaTime;
             }
         }
         
         Vector3 velocity = new Vector3(xSpeed, ySpeed, 0f);
-        player.currentSpeed = velocity.magnitude;
-        player.currentDirection = velocity.normalized;
+        player.currentMovementVector = velocity;
     }
     
     

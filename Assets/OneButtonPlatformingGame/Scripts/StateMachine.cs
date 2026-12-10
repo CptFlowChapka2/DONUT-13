@@ -19,8 +19,8 @@ public class StateMachine : MonoBehaviour
     [SerializeField] private Dictionary<CumulState, PlayerState> allStates = new Dictionary<CumulState, PlayerState>();
     private Player player;
     private CumulState currentCumulState = new CumulState();
-    
-    private int t;
+
+    public int t;
 
     private void Start()
     {
@@ -34,9 +34,9 @@ public class StateMachine : MonoBehaviour
 
     private void ActionTimer()
     {
-        if (player.cumulState.currentAction == ActionState.None) return;
+        if (player.cumulState.currentAction == ActionState.None || player.playerState.stateDatas.framesDatas.execution==-1) return;
         t += 1;
-        if (t >= player.playerState.stateTimeFrame.TotalTime())
+        if (t >= player.playerState.stateDatas.framesDatas.TotalTime())
         {
             player.cumulState.currentAction = ActionState.None;
         }
