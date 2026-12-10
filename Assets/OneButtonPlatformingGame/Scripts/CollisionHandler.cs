@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class CollisionHandler : MonoBehaviour
 {
-    [SerializeField] private float maxAngleToBeGround=80;
-    [SerializeField] private float maxAngleToBeWall=80;
+    [SerializeField] private float maxAngleToBeGround=45;
+    [SerializeField] private float maxAngleToBeWall=45;
     private void OnCollisionStay(Collision collision)
     {
         if (Vector3.Angle(collision.GetContact(0).normal, Vector3.up) <= maxAngleToBeGround)

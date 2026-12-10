@@ -543,7 +543,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4558c4014919d0941b74c81f6dccf601, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeFallOnWall
-  stateDatas: {fileID: 0}
+  stateDatas: {fileID: 11400000, guid: adad2a11d5c49074db7d816dcd5802e6, type: 2}
 --- !u!1 &657884249
 GameObject:
   m_ObjectHideFlags: 0
@@ -634,7 +634,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61eff3e4f0e266f428cba4b63b537041, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sliding
-  stateDatas: {fileID: 0}
+  stateDatas: {fileID: 11400000, guid: 90bb7f70bd7c7e94f8a9bd71cdbe4ea4, type: 2}
 --- !u!1 &891225404
 GameObject:
   m_ObjectHideFlags: 0
@@ -793,6 +793,7 @@ Transform:
   - {fileID: 64207912}
   - {fileID: 852903488}
   - {fileID: 1250240468}
+  - {fileID: 2040822064}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1001221942
@@ -883,7 +884,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323af916dec8aba4bb379f590f8f54aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IdleOnWall
-  stateDatas: {fileID: 0}
+  stateDatas: {fileID: 11400000, guid: 904e49fe4ff335f4b8eb7c72c58116fb, type: 2}
 --- !u!1 &1250240467
 GameObject:
   m_ObjectHideFlags: 0
@@ -928,7 +929,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7539942dd204ad8429dae5e86727b1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallJumping
-  stateDatas: {fileID: 0}
+  stateDatas: {fileID: 11400000, guid: 727eff5bd4b56be4580f0fc4d3130c6c, type: 2}
 --- !u!1 &1297512990 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
@@ -1158,8 +1159,53 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a27649183183a354bad0d2583e5a20b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
-  maxAngleToBeGround: 80
-  maxAngleToBeWall: 80
+  maxAngleToBeGround: 45
+  maxAngleToBeWall: 45
+--- !u!1 &2040822063
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2040822064}
+  - component: {fileID: 2040822065}
+  m_Layer: 0
+  m_Name: GroundPound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2040822064
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040822063}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 33.22099, y: 0, z: 111.99516}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 929631060}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2040822065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040822063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 784871e467d5c99429814e34b156245d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundPound
+  stateDatas: {fileID: 11400000, guid: b031fa44613a09d49bb0cb5630c68093, type: 2}
 --- !u!1001 &7109203794607740583
 PrefabInstance:
   m_ObjectHideFlags: 0
