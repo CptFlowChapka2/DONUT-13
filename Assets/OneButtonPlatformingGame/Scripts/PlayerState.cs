@@ -40,7 +40,7 @@ public abstract class PlayerState : MonoBehaviour
     }
     public virtual void OnExit() { }
 
-    protected FrameState ReadFrameState()
+    public FrameState ReadFrameState()
     {
         if (StateMachine.instance.t <= stateDatas.framesDatas.anticipation)
         {
@@ -53,12 +53,12 @@ public abstract class PlayerState : MonoBehaviour
         return FrameState.Relachement;
     }
     
-    protected enum FrameState
-    {
-        Anticipation,
-        Exectution,
-        Relachement
-    }
+}
+[Serializable]public enum FrameState
+{
+    Anticipation,
+    Exectution,
+    Relachement
 }
 
 

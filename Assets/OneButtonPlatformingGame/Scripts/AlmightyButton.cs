@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 public class AlmightyButton : MonoBehaviour
@@ -16,7 +17,11 @@ public class AlmightyButton : MonoBehaviour
     #endregion
 
     private Player player;
-    [SerializeField] private Dictionary<PlayerState, ActionState> actionsToPerformDependingOnPlayerState = new Dictionary<PlayerState, ActionState>();
+
+    [SerializeField] [SerializedDictionary]
+    public SerializedDictionary<PlayerState, SerializedDictionary<FrameState, ActionState>>
+        actionsToPerformDependingOnPlayerState =
+            new SerializedDictionary<PlayerState, SerializedDictionary<FrameState, ActionState>>();
 
     private void Start()
     {
@@ -24,8 +29,8 @@ public class AlmightyButton : MonoBehaviour
     }
 
     public void OnClick()
-    {   
+    {
         player.cumulState.currentAction =
-            actionsToPerformDependingOnPlayerState[player.playerState];
+            actionsToPerformDependingOnPlayerState[player.playerState][player.playerState.ReadFrameState()];
     }
 }

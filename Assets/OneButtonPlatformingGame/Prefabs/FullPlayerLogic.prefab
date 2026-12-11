@@ -260,24 +260,70 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlmightyButton
   actionsToPerformDependingOnPlayerState:
-  - key: {fileID: 7935053165232555219}
-    value: 4
-  - key: {fileID: 7131949453243449755}
-    value: 1
-  - key: {fileID: 3435967868070088758}
-    value: 2
-  - key: {fileID: 2249506606318841179}
-    value: 1
-  - key: {fileID: 4110171850622027321}
-    value: 0
-  - key: {fileID: 4603299194108105412}
-    value: 2
-  - key: {fileID: 8406586080567903487}
-    value: 4
-  - key: {fileID: 6490433104582435919}
-    value: 1
-  - key: {fileID: 1460343851376771584}
-    value: 2
+    _serializedList:
+    - Key: {fileID: 8406586080567903487}
+      Value:
+        _serializedList:
+        - Key: 0
+          Value: 0
+        - Key: 1
+          Value: 0
+        - Key: 2
+          Value: 0
+    - Key: {fileID: 1460343851376771584}
+      Value:
+        _serializedList:
+        - Key: 0
+          Value: 0
+        - Key: 1
+          Value: 0
+        - Key: 2
+          Value: 0
+    - Key: {fileID: 6490433104582435919}
+      Value:
+        _serializedList:
+        - Key: 0
+          Value: 0
+        - Key: 1
+          Value: 0
+        - Key: 2
+          Value: 0
+    - Key: {fileID: 4603299194108105412}
+      Value:
+        _serializedList:
+        - Key: 0
+          Value: 0
+        - Key: 1
+          Value: 0
+        - Key: 2
+          Value: 0
+    - Key: {fileID: 7131949453243449755}
+      Value:
+        _serializedList:
+        - Key: 0
+          Value: 0
+        - Key: 1
+          Value: 0
+        - Key: 2
+          Value: 0
+    - Key: {fileID: 7935053165232555219}
+      Value:
+        _serializedList:
+        - Key: 0
+          Value: 0
+        - Key: 1
+          Value: 0
+        - Key: 2
+          Value: 0
+    - Key: {fileID: 3435967868070088758}
+      Value:
+        _serializedList:
+        - Key: 0
+          Value: 0
+        - Key: 1
+          Value: 0
+        - Key: 2
+          Value: 0
 --- !u!1 &3245422015197988148
 GameObject:
   m_ObjectHideFlags: 0
