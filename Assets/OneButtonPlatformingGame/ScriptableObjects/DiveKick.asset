@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateData
   displayNameInEditor: DiveKick
   framesDatas:
-    anticipation: 2
+    anticipation: 5
     execution: 10
     recovery: 3
   maxHeightThreshold: 20
@@ -26,32 +26,38 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
   xSpeedIsRelative: 1
   ySpeedEachFrame:
   - 0
   - 0
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
-  - -40
+  - 0
+  - 0
+  - 0
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
   ySpeedIsRelative: 0
   debugColor: {r: 0.9735143, g: 0, b: 1, a: 1}
