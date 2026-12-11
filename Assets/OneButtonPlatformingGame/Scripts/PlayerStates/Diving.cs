@@ -3,12 +3,11 @@ using UnityEngine;
 
 public class Diving : PlayerState
 {
-    [SerializeField] private float speed; 
-    [SerializeField] private float angle; 
-    private Vector3 inDir;
+    [SerializeField] private float minimalSpeed;
     public override void OnEnter()
     {
         base.OnEnter();
+        
     }
 
     public override void OnExit()
@@ -19,6 +18,27 @@ public class Diving : PlayerState
 
     public override void OnUpdate()
     {
-        base.OnUpdate();
+        switch (ReadFrameState())
+        {
+            case FrameState.Anticipation:
+                relativity.x = false;
+                xSpeed = 0;
+                base.OnUpdate();
+                break;
+            case FrameState.Exectution:
+                xSpeed = minimalSpeed;
+                relativity.x = !(Mathf.Abs(incidenceVector.x) < minimalSpeed);
+                base.OnUpdate();
+                break;
+            case FrameState.Relachement:
+                xSpeed = minimalSpeed;
+                relativity.x = !(Mathf.Abs(incidenceVector.x) < minimalSpeed);
+                base.OnUpdate();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
+        
     }
+    
 }

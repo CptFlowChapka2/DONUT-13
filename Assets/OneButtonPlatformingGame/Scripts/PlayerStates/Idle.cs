@@ -21,6 +21,6 @@ public class Idle : PlayerState
 
     public override void OnUpdate()
     {
-        player.currentMovementVector = new Vector3(player.orientation * walkingSpeed, 0, 0);
+        player.currentMovementVector = new Vector3(player.inputDir * walkingSpeed, 0, 0);
     }
 }

@@ -44,23 +44,23 @@ public class FreeFall : PlayerState
         ySpeed = movementWhenEnteringState.y - gravitySpeed * t;
 
         //gestion en x
-        if (player.orientation != 0)
+        if (player.inputDir != 0)
         {
             //cas dans le même sens
-            if ((xSpeed == 0 || (int)Mathf.Sign(player.orientation) == (int)Mathf.Sign(xSpeed)) && Mathf.Abs(xSpeed) < speedLimitBeforeNotAdding)
+            if ((xSpeed == 0 || (int)Mathf.Sign(player.inputDir) == (int)Mathf.Sign(xSpeed)) && Mathf.Abs(xSpeed) < speedLimitBeforeNotAdding)
             {
                 xSpeed = Mathf.MoveTowards(
                     xSpeed,
-                    player.orientation * speedLimitBeforeNotAdding,
+                    player.inputDir * speedLimitBeforeNotAdding,
                     airAccel * Time.fixedDeltaTime
                 );
             }
             //cas dans le sens inverse
-            else if ((int)Mathf.Sign(player.orientation) != (int)Mathf.Sign(xSpeed))
+            else if ((int)Mathf.Sign(player.inputDir) != (int)Mathf.Sign(xSpeed))
             {
                 //absolute oeuvre d'art
-                float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.orientation)*Time.fixedDeltaTime - xSpeed)) * weightBrutality + 2,1, Mathf.Infinity);
-                xSpeed += airAccel * weight * player.orientation * Time.fixedDeltaTime;
+                float weight = Mathf.Clamp(-(Mathf.Abs((speedLimitBeforeNotAdding * player.inputDir)*Time.fixedDeltaTime - xSpeed)) * weightBrutality + 2,1, Mathf.Infinity);
+                xSpeed += airAccel * weight * player.inputDir * Time.fixedDeltaTime;
             }
         }
         

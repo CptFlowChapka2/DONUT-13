@@ -17,8 +17,9 @@ public class Player : MonoBehaviour
     public CumulState cumulState;
     public PlayerState playerState;
 
-    public int orientation = 0;
-    private bool rightOriented = true;
+    [NonSerialized]public int inputDir = 0;
+    [NonSerialized] public int rightOriented = 1;
+    
     
     [SerializeField] public Rigidbody rb;
     [SerializeField] public MeshRenderer meshRenderer;
@@ -38,16 +39,17 @@ public class Player : MonoBehaviour
 
     private void VerifyOrientation()
     {
-        if (orientation > 0)
+        if (inputDir > 0)
         {
             meshRenderer.gameObject.transform.forward = Vector3.right;
-            rightOriented = true;
+            rightOriented = 1;
         }
-        else if (orientation < 0)
+        else if (inputDir < 0)
         {
             meshRenderer.gameObject.transform.forward = Vector3.left;
-            rightOriented = false;
+            rightOriented = -1;
         }
+       
     }
 
 
