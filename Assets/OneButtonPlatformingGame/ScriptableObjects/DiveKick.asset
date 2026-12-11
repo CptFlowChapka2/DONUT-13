@@ -21,11 +21,11 @@ MonoBehaviour:
   maxXSpeedThreshold: 40
   maxYSpeedThreshold: 40
   xSpeedEachFrame:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
   - 20
   - 20
   - 20
@@ -41,11 +41,11 @@ MonoBehaviour:
   - 20
   xSpeedIsRelative: 1
   ySpeedEachFrame:
-  - 0
-  - 0
-  - 0
-  - 0
-  - 0
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
   - -20
   - -20
   - -20
