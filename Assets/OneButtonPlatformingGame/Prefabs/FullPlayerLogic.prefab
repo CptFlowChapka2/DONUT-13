@@ -265,11 +265,11 @@ MonoBehaviour:
       Value:
         _serializedList:
         - Key: 0
-          Value: 0
+          Value: 4
         - Key: 1
-          Value: 0
+          Value: 4
         - Key: 2
-          Value: 0
+          Value: 4
     - Key: {fileID: 1460343851376771584}
       Value:
         _serializedList:
@@ -283,47 +283,47 @@ MonoBehaviour:
       Value:
         _serializedList:
         - Key: 0
-          Value: 0
+          Value: 1
         - Key: 1
-          Value: 0
+          Value: 1
         - Key: 2
-          Value: 0
+          Value: 1
     - Key: {fileID: 4603299194108105412}
       Value:
         _serializedList:
         - Key: 0
-          Value: 0
+          Value: 2
         - Key: 1
-          Value: 0
+          Value: 2
         - Key: 2
-          Value: 0
+          Value: 2
     - Key: {fileID: 7131949453243449755}
       Value:
         _serializedList:
         - Key: 0
-          Value: 0
+          Value: 1
         - Key: 1
-          Value: 0
+          Value: 1
         - Key: 2
-          Value: 0
+          Value: 1
     - Key: {fileID: 7935053165232555219}
       Value:
         _serializedList:
         - Key: 0
-          Value: 0
+          Value: 2
         - Key: 1
-          Value: 0
+          Value: 2
         - Key: 2
-          Value: 0
+          Value: 2
     - Key: {fileID: 3435967868070088758}
       Value:
         _serializedList:
         - Key: 0
-          Value: 0
+          Value: 2
         - Key: 1
-          Value: 0
+          Value: 2
         - Key: 2
-          Value: 0
+          Value: 2
 --- !u!1 &3245422015197988148
 GameObject:
   m_ObjectHideFlags: 0
@@ -944,11 +944,11 @@ PrefabInstance:
     - target: {fileID: 4930062554631702629, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: -876546973899608171, guid: 2019d78ad3d1c5c4a8d309a857ca449f, type: 3}
+      objectReference: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
     - target: {fileID: 5086429511505572425, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: -876546973899608171, guid: 2019d78ad3d1c5c4a8d309a857ca449f, type: 3}
+      objectReference: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
     - target: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_Name
       value: Player
