@@ -27,12 +27,14 @@ public class Diving : PlayerState
                 break;
             case FrameState.Exectution:
                 xSpeed = minimalSpeed;
-                relativity.x = !(Mathf.Abs(incidenceVector.x) < minimalSpeed);
+                relativity.x = !((int)Mathf.Sign(incidenceVector.x)!=player.rightOriented
+                                 ||Mathf.Abs(incidenceVector.x) < minimalSpeed);
                 base.OnUpdate();
                 break;
             case FrameState.Relachement:
                 xSpeed = minimalSpeed;
-                relativity.x = !(Mathf.Abs(incidenceVector.x) < minimalSpeed);
+                relativity.x = !((int)Mathf.Sign(incidenceVector.x)!=player.rightOriented
+                                 ||Mathf.Abs(incidenceVector.x) < minimalSpeed);
                 base.OnUpdate();
                 break;
             default:
