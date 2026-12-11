@@ -149,6 +149,11 @@ public class StateEditor1Window : EditorWindow
             trajectorySlidersValues[i] =
                 GUI.VerticalSlider(new Rect(158 + i * 600f/(float)stateTimer.TotalTime(), 80, 4, 450),
                     (int)trajectorySlidersValues[i], 1000.0f, -1000.0f, GUIStyle.none, GUIStyle.none);
+            
+            if (trajectorySlidersValues[i] > 1000.0f)
+            {
+                trajectorySlidersValues[i] = 1000.0f;
+            }
 
             if (i <= 0)
             {
@@ -232,15 +237,23 @@ public class StateEditor1Window : EditorWindow
 
         for (int i = 0; i < stateTimer.TotalTime(); i++)
         {
-            //gère le décalage dû à l'editorGUI de CON
-            int j = i % 3;
-            if (j == 0) j = 2;
-            else j = 3;
+            //gère approximativement le décalage dû à l'editorGUI de CON
+            int approxCorrection = i % 3;
+            if (approxCorrection == 0) approxCorrection = 2;
+            else approxCorrection = 3;
             
-            EditorGUILayout.BeginVertical(GUILayout.Width((600f/(float)stateTimer.TotalTime()) - j));
+            EditorGUILayout.BeginVertical(GUILayout.Width((600f/(float)stateTimer.TotalTime()) - approxCorrection));
             
-            xSpeeds[i] = EditorGUILayout.FloatField(xSpeeds[i], style2, GUILayout.Width((600f/(float)stateTimer.TotalTime()) - j));
-            ySpeeds[i] = EditorGUILayout.FloatField(ySpeeds[i], style2, GUILayout.Width((600f/(float)stateTimer.TotalTime()) - j));
+            xSpeeds[i] = EditorGUILayout.FloatField(xSpeeds[i], style2, GUILayout.Width((600f/(float)stateTimer.TotalTime()) - approxCorrection));
+            ySpeeds[i] = EditorGUILayout.FloatField(ySpeeds[i], style2, GUILayout.Width((600f/(float)stateTimer.TotalTime()) - approxCorrection));
+
+            if ((int)ySpeeds[i] != (int)ySpeedBuffer[i])
+            {
+                for (int j = i; j < stateTimer.TotalTime(); j++)
+                {
+                    trajectorySlidersValues[j + 1] = trajectorySlidersValues[j] + (int)(ySpeeds[j] * 1000.0f / maxHeight);
+                }
+            }
             
             EditorGUILayout.EndVertical();
         }
@@ -403,8 +416,8 @@ public class StateEditor1Window : EditorWindow
             currentEditableState.framesDatas = stateTimer;
             currentEditableState.maxHeightThreshold = maxHeight;
 
-            currentEditableState.xSpeedEachFrame = xSpeeds;
-            currentEditableState.ySpeedEachFrame = ySpeeds;
+            currentEditableState.xSpeedEachFrame = new List<float>(xSpeeds);
+            currentEditableState.ySpeedEachFrame = new List<float>(ySpeeds);
             currentEditableState.xSpeedIsRelative = xRelative;
             currentEditableState.ySpeedIsRelative = yRelative;
         }
@@ -429,6 +442,10 @@ public class StateEditor1Window : EditorWindow
             for (int i = 0; i < values.Count; i++)
             {
                 values[i] = 0;
+                if (values == ySpeeds)
+                {
+                    trajectorySlidersValues[i + 1] = 0;
+                }
             }
         }
     }
