@@ -20,8 +20,38 @@ MonoBehaviour:
   maxHeightThreshold: 10
   maxXSpeedThreshold: 0
   maxYSpeedThreshold: 0
-  xSpeedEachFrame: []
+  xSpeedEachFrame:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   xSpeedIsRelative: 0
-  ySpeedEachFrame: []
+  ySpeedEachFrame:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   ySpeedIsRelative: 0
   debugColor: {r: 0.3283019, g: 0, b: 0.19420679, a: 1}
