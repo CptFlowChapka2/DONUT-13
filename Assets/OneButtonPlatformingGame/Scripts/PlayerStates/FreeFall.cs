@@ -30,6 +30,7 @@ public class FreeFall : PlayerState
         localXSpeed = movementWhenEnteringState.x;
         localYSpeed = movementWhenEnteringState.y;
 
+        player.cumulState.currentAction = ActionState.None;
         t = 0;
     }
 

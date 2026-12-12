@@ -12,6 +12,7 @@ public class Idle : PlayerState
     public override void OnEnter()
     {
         base.OnEnter();
+        player.cumulState.currentAction = ActionState.None;
     }
 
     public override void OnExit()

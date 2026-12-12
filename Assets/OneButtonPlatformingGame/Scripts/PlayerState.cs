@@ -45,7 +45,6 @@ public abstract class PlayerState : MonoBehaviour
 
     public virtual void OnExit()
     {
-        player.cumulState.currentAction = ActionState.None;
     }
 
     public FrameState ReadFrameState()
