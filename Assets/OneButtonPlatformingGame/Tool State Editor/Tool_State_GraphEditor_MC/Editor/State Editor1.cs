@@ -85,11 +85,6 @@ public class StateEditor1Window : EditorWindow
         
         //Dessine le visuel du graph (son positionnement est hard codé, mais il n'a pas vocation à bouger de toute façon)
         DrawGraph();
-        
-        //Crée des listes buffer pour checker plus précisément les changements de valeur, et avoir plus de contrôle dessus
-        List<float> xSpeedBuffer = new List<float>(xSpeeds);
-        List<float> ySpeedBuffer = new List<float>(ySpeeds);
-        List<float> trajectoryBuffer = new List<float>(trajectorySlidersValues);
 
         //Tout le layout avec les fields à compléter
         EditorGUILayout.BeginVertical();
@@ -129,6 +124,9 @@ public class StateEditor1Window : EditorWindow
 
         #endregion
         
+        //Crée un buffer pour checker plus précisément les changements de valeur, et avoir plus de contrôle dessus
+        List<float> trajectoryBuffer = new List<float>(trajectorySlidersValues);
+        
         EditorGUILayout.Space(20);
 
         #region Height & Sliders
@@ -137,8 +135,16 @@ public class StateEditor1Window : EditorWindow
 
         #region Height Field
 
+        float heightBuffer = maxHeight;
         EditorGUILayout.LabelField("Max Height", GUILayout.Width(70));
         maxHeight = EditorGUILayout.FloatField(maxHeight, style, GUILayout.Width(40));
+        if ((int)heightBuffer != (int)maxHeight)
+        {
+            for (int i = 0; i < ySpeeds.Count; i++)
+            {
+                ySpeeds[i] = ySpeeds[i] * maxHeight / heightBuffer;
+            }
+        }
 
         #endregion
 
@@ -150,16 +156,13 @@ public class StateEditor1Window : EditorWindow
                 GUI.VerticalSlider(new Rect(158 + i * 600f/(float)stateTimer.TotalTime(), 80, 4, 450),
                     (int)trajectorySlidersValues[i], 1000.0f, -1000.0f, GUIStyle.none, GUIStyle.none);
             
-            if (trajectorySlidersValues[i] > 1000.0f)
-            {
-                trajectorySlidersValues[i] = 1000.0f;
-            }
-
-            if (i <= 0)
+            trajectorySlidersValues[i] = Mathf.Clamp(trajectorySlidersValues[i], -1000.0f, 1000.0f);
+            
+            if (i == 0)
             {
                 trajectorySlidersValues[i] = 0;
-                continue;
             }
+            
             else if ((int)trajectoryBuffer[i] != (int)trajectorySlidersValues[i])
             {
                 float speed = (trajectorySlidersValues[i] - trajectorySlidersValues[i - 1]) * maxHeight / 1000.0f;
@@ -168,7 +171,6 @@ public class StateEditor1Window : EditorWindow
                 speed = (int)(100 * speed) / 100f;
                 
                 ySpeeds[i - 1] = speed;
-                ySpeedBuffer[i - 1] = speed;
 
                 if (i < stateTimer.TotalTime())
                 {
@@ -178,7 +180,6 @@ public class StateEditor1Window : EditorWindow
                     speed = (int)(100 * speed) / 100f;
                     
                     ySpeeds[i] = speed;
-                    ySpeedBuffer[i] = speed;
                 }
             }
         }
@@ -190,6 +191,10 @@ public class StateEditor1Window : EditorWindow
         #endregion
         
         EditorGUILayout.Space(450);
+        
+        //Suite des buffers
+        List<float> xSpeedBuffer = new List<float>(xSpeeds);
+        List<float> ySpeedBuffer = new List<float>(ySpeeds);
 
         #region Speeds
 
