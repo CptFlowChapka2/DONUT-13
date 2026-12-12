@@ -192,7 +192,7 @@ public class StateEditor1Window : EditorWindow
 
         EditorGUILayout.LabelField("Tous les paramètres");
         EditorGUILayout.LabelField("sont pas forcément là.");
-        EditorGUILayout.LabelField("Allez voir le script svp");
+        EditorGUILayout.LabelField("Allez voir le component");
         
         EditorGUILayout.Space(390);
         
