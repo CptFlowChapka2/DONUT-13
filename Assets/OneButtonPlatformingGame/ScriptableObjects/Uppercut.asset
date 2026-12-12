@@ -15,12 +15,13 @@ MonoBehaviour:
   displayNameInEditor: Uppercut
   framesDatas:
     anticipation: 2
-    execution: 10
+    execution: 11
     recovery: 3
-  maxHeightThreshold: 10
+  maxHeightThreshold: 300
   maxXSpeedThreshold: 40
   maxYSpeedThreshold: 40
   xSpeedEachFrame:
+  - 0
   - 0
   - 0
   - 0
@@ -40,18 +41,19 @@ MonoBehaviour:
   ySpeedEachFrame:
   - 0
   - 0
-  - 0
-  - 25
   - 30
   - 30
   - 30
-  - 28
+  - 30
+  - 30
+  - 30
+  - 30
   - 25
   - 20
   - 15
-  - 9
-  - 3
-  - 0
-  - 0
+  - 10
+  - 10
+  - 5
+  - 5
   ySpeedIsRelative: 0
   debugColor: {r: 1, g: 0, b: 0, a: 1}
