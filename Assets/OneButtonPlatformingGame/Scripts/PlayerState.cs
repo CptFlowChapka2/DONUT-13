@@ -11,6 +11,10 @@ public abstract class PlayerState : MonoBehaviour
     protected float xSpeed = 0;
     protected float ySpeed = 0;
     protected (bool x , bool y) relativity;
+    public (
+        AnimationClip anticipation,
+        AnimationClip execution, 
+        AnimationClip relachement) animations;
 
     private void Start()
     {

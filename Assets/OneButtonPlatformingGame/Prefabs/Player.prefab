@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1222354698575347962}
   - component: {fileID: 3543135647624423310}
   - component: {fileID: 5086429511505572425}
+  - component: {fileID: 2971887719844784875}
   m_Layer: 0
   m_Name: Renderer
   m_TagString: Untagged
@@ -91,6 +92,28 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!95 &2971887719844784875
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148427946554677800}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 79211a5cee9108d4baf2ed10c994a983, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 1
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4233532947741768718
 GameObject:
   m_ObjectHideFlags: 0
@@ -315,8 +338,6 @@ MonoBehaviour:
     isGrounded: 0
     isOnWall: 0
   playerState: {fileID: 0}
-  orientation: 0
   rb: {fileID: 5853862786912704322}
   meshRenderer: {fileID: 5086429511505572425}
-  currentSpeed: 0
-  currentDirection: {x: 0, y: 0, z: 0}
+  currentMovementVector: {x: 0, y: 0, z: 0}
