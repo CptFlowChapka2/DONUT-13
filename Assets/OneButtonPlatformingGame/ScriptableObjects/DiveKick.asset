@@ -15,9 +15,9 @@ MonoBehaviour:
   displayNameInEditor: DiveKick
   framesDatas:
     anticipation: 5
-    execution: 10
+    execution: 15
     recovery: 3
-  maxHeightThreshold: 360
+  maxHeightThreshold: 600
   maxXSpeedThreshold: 40
   maxYSpeedThreshold: 40
   xSpeedEachFrame:
@@ -39,8 +39,18 @@ MonoBehaviour:
   - 20
   - 20
   - 20
+  - 20
+  - 20
+  - 20
+  - 20
+  - 20
   xSpeedIsRelative: 1
   ySpeedEachFrame:
+  - -20
+  - -20
+  - -20
+  - -20
+  - -20
   - -20
   - -20
   - -20
