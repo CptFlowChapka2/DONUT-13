@@ -18,6 +18,8 @@ public class Player : MonoBehaviour
     public CumulState cumulState;
     public PlayerState playerState;
 
+    [SerializeField] private float absoluteMaxSpeed = 30;
+
     [NonSerialized]public int inputDir = 0;
     [NonSerialized] public int rightOriented = 1;
     
@@ -57,7 +59,7 @@ public class Player : MonoBehaviour
 
     public void ApplyVelocityChange()
     {
-        rb.linearVelocity = currentMovementVector;
+        rb.linearVelocity = currentMovementVector.normalized * Mathf.Clamp(currentMovementVector.magnitude, -absoluteMaxSpeed, absoluteMaxSpeed);
     }
 }
 
