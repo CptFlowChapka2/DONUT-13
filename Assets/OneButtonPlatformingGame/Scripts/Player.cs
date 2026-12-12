@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -20,11 +21,11 @@ public class Player : MonoBehaviour
     [NonSerialized]public int inputDir = 0;
     [NonSerialized] public int rightOriented = 1;
     
-    
     [SerializeField] public Rigidbody rb;
     [SerializeField] public MeshRenderer meshRenderer;
     
     public Vector3 currentMovementVector;
+    [SerializeField] private TMP_Text debugText;  
     
     private void Start()
     {
@@ -35,6 +36,7 @@ public class Player : MonoBehaviour
     private void Update()
     {
         VerifyOrientation();
+        debugText.text = playerState.name;
     }
 
     private void VerifyOrientation()
