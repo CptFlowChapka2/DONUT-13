@@ -704,6 +704,26 @@ MonoBehaviour:
       isGrounded: 1
       isOnWall: 1
     value: {fileID: 7131949453243449755}
+  - key:
+      currentAction: 5
+      isGrounded: 0
+      isOnWall: 1
+    value: {fileID: 0}
+  - key:
+      currentAction: 5
+      isGrounded: 0
+      isOnWall: 0
+    value: {fileID: 0}
+  - key:
+      currentAction: 5
+      isGrounded: 1
+      isOnWall: 0
+    value: {fileID: 7131949453243449755}
+  - key:
+      currentAction: 5
+      isGrounded: 1
+      isOnWall: 1
+    value: {fileID: 7131949453243449755}
   t: 0
 --- !u!1 &7481574835086544106
 GameObject:

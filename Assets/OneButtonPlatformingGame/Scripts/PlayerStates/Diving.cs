@@ -12,8 +12,8 @@ public class Diving : PlayerState
 
     public override void OnExit()
     {
-        
-        
+       base.OnExit();
+       
     }
 
     public override void OnUpdate()

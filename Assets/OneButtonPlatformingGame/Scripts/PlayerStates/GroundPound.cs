@@ -9,6 +9,7 @@ public class GroundPound : PlayerState
 
     public override void OnExit()
     {
+       base.OnExit();
        
     }
 

@@ -16,6 +16,7 @@ public class Idle : PlayerState
 
     public override void OnExit()
     {
+       base.OnExit();
         
     }
 

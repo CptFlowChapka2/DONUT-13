@@ -10,7 +10,7 @@ public class Jumping : PlayerState
 
     public override void OnExit()
     {
-       
+       base.OnExit();
     }
 
     public override void OnUpdate()

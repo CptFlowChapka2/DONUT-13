@@ -35,7 +35,8 @@ public class FreeFall : PlayerState
 
     public override void OnExit()
     {
-        
+       base.OnExit();
+       
     }
 
     public override void OnUpdate()

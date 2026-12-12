@@ -42,7 +42,11 @@ public abstract class PlayerState : MonoBehaviour
             (Mathf.Abs(tySpeed) + stateDatas.ySpeedEachFrame[StateMachine.instance.t - 1]),
             0);
     }
-    public virtual void OnExit() { }
+
+    public virtual void OnExit()
+    {
+        player.cumulState.currentAction = ActionState.None;
+    }
 
     public FrameState ReadFrameState()
     {
