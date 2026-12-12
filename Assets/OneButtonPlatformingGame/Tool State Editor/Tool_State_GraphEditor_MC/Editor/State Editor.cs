@@ -45,6 +45,7 @@ public class StateEditorWindow : EditorWindow
         currentEditableState = stateDatas[0];
         buttonsStates = new bool[stateDatas.Length];
         so = new SerializedObject(currentEditableState);
+        InitializeValues();
     }
 
     #region Refresh
@@ -188,77 +189,26 @@ public class StateEditorWindow : EditorWindow
 
     private void NumberOfSlidersAdjustement(int nbOfFrames)
     {
-        if (trajectorySlidersValues.Count != nbOfFrames + 1)
-        {
-            while (trajectorySlidersValues.Count != nbOfFrames + 1)
-            {
-                if (trajectorySlidersValues.Count < nbOfFrames + 1)
-                {
-                    trajectorySlidersValues.Add(0);
-                }
-                else
-                {
-                    trajectorySlidersValues.RemoveAt(nbOfFrames + 1);
-                }
-            }
-        }
+        AdjustListSize(trajectorySlidersValues, nbOfFrames + 1);
+        AdjustListSize(xSpeedSlidersValues, nbOfFrames);
+        AdjustListSize(ySpeedSlidersValues, nbOfFrames);
+        AdjustListSize(realXSpeedValues, nbOfFrames);
+        AdjustListSize(realYSpeedValues, nbOfFrames);
+    }
 
-        if (xSpeedSlidersValues.Count != nbOfFrames)
+    private void AdjustListSize(List<float> list, int newLength)
+    {
+        if (list.Count != newLength)
         {
-            while (xSpeedSlidersValues.Count != nbOfFrames)
+            while (list.Count != newLength)
             {
-                if (xSpeedSlidersValues.Count < nbOfFrames)
+                if (list.Count < newLength)
                 {
-                    xSpeedSlidersValues.Add(0);
+                    list.Add(0);
                 }
                 else
                 {
-                    xSpeedSlidersValues.RemoveAt(nbOfFrames);
-                }
-            }
-        }
-
-        if (ySpeedSlidersValues.Count != nbOfFrames)
-        {
-            while (ySpeedSlidersValues.Count != nbOfFrames)
-            {
-                if (ySpeedSlidersValues.Count < nbOfFrames)
-                {
-                    ySpeedSlidersValues.Add(0);
-                }
-                else
-                {
-                    ySpeedSlidersValues.RemoveAt(nbOfFrames);
-                }
-            }
-        }
-
-        if (realXSpeedValues.Count != nbOfFrames)
-        {
-            while (realXSpeedValues.Count != nbOfFrames)
-            {
-                if (realXSpeedValues.Count < nbOfFrames)
-                {
-                    realXSpeedValues.Add(0);
-                }
-                else
-                {
-                    realXSpeedValues.RemoveAt(nbOfFrames);
-                }
-            }
-        }
-
-        if (realYSpeedValues.Count != nbOfFrames)
-        {
-            while (realYSpeedValues.Count != nbOfFrames)
-            {
-                if (realYSpeedValues.Count < nbOfFrames)
-                {
-                    realYSpeedValues.Add(0);
-                }
-                else
-                {
-                    realYSpeedValues.RemoveAt(nbOfFrames);
+                    list.RemoveAt(newLength);
                 }
             }
         }
@@ -514,49 +464,40 @@ public class StateEditorWindow : EditorWindow
                 currentEditableState = stateDatas[i];
                 so = new SerializedObject(currentEditableState);
 
-                realXSpeedValues = new List<float>(((PlayerStateData)so.targetObject).xSpeedEachFrame);
-                realYSpeedValues = new List<float>(((PlayerStateData)so.targetObject).ySpeedEachFrame);
-
-                xSpeedSlidersValues = new List<float>(realXSpeedValues);
-                ySpeedSlidersValues = new List<float>(realYSpeedValues);
-                for (int j = 0; j < xSpeedSlidersValues.Count; j++)
-                {
-                    xSpeedSlidersValues[j] *= 100f / so.FindProperty("maxXSpeedThreshold").floatValue;
-                    ySpeedSlidersValues[j] *= 100f / so.FindProperty("maxYSpeedThreshold").floatValue;
-                }
-
-                int nbOfFrames = so.FindProperty("framesDatas.anticipation").intValue +
-                                 so.FindProperty("framesDatas.execution").intValue +
-                                 so.FindProperty("framesDatas.recovery").intValue;
-
-                while (trajectorySlidersValues.Count != nbOfFrames + 1)
-                {
-                    if (trajectorySlidersValues.Count > nbOfFrames + 1)
-                    {
-                        trajectorySlidersValues.RemoveAt(nbOfFrames + 1);
-                    }
-                    else
-                    {
-                        trajectorySlidersValues.Add(0);
-                    }
-                }
-
-                for (int j = 0; j < trajectorySlidersValues.Count; j++)
-                {
-                    if (j == 0)
-                    {
-                        trajectorySlidersValues[j] = 0;
-                        continue;
-                    }
-
-                    trajectorySlidersValues[j] = trajectorySlidersValues[j - 1] + ySpeedSlidersValues[j - 1] * 2;
-                }
-
-                //* 100f / so.FindProperty("maxXSpeedThreshold").floatValue
+                InitializeValues();
             }
         }
 
         EditorGUILayout.EndHorizontal();
+    }
+
+    private void InitializeValues()
+    {
+        realXSpeedValues = new List<float>(((PlayerStateData)so.targetObject).xSpeedEachFrame);
+        realYSpeedValues = new List<float>(((PlayerStateData)so.targetObject).ySpeedEachFrame);
+
+        xSpeedSlidersValues = new List<float>(realXSpeedValues);
+        ySpeedSlidersValues = new List<float>(realYSpeedValues);
+        for (int j = 0; j < xSpeedSlidersValues.Count; j++)
+        {
+            xSpeedSlidersValues[j] *= 100f / so.FindProperty("maxXSpeedThreshold").floatValue;
+            ySpeedSlidersValues[j] *= 100f / so.FindProperty("maxYSpeedThreshold").floatValue;
+        }
+
+        int nbOfFrames = currentEditableState.framesDatas.TotalTime();
+
+        AdjustListSize(trajectorySlidersValues, nbOfFrames + 1);
+
+        for (int j = 0; j < trajectorySlidersValues.Count; j++)
+        {
+            if (j == 0)
+            {
+                trajectorySlidersValues[j] = 0;
+                continue;
+            }
+
+            trajectorySlidersValues[j] = trajectorySlidersValues[j - 1] + ySpeedSlidersValues[j - 1] * 2;
+        }
     }
 
     private void LoadAllAssetsOfType<T>(out T[] assets) where T : Object
