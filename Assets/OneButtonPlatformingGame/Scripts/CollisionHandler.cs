@@ -17,6 +17,18 @@ public class CollisionHandler : MonoBehaviour
             Player.instance.cumulState.isOnWall = true; 
         }
     }
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (Vector3.Angle(collision.GetContact(0).normal, Vector3.up) <= maxAngleToBeGround)
+        {
+            Player.instance.cumulState.isGrounded = true;
+        }
+        else if (Vector3.Angle(collision.GetContact(0).normal, Vector3.right ) <= maxAngleToBeGround 
+                 ||Vector3.Angle(collision.GetContact(0).normal, Vector3.left ) <= maxAngleToBeGround )
+        {
+            Player.instance.cumulState.isOnWall = true; 
+        }
+    }
 
     private void OnCollisionExit(Collision collision)
     {
