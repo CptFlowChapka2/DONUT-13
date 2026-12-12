@@ -124,29 +124,14 @@ public class StateEditor1Window : EditorWindow
 
         #endregion
         
+        EditorGUILayout.Space(20);
+        
         //Crée un buffer pour checker plus précisément les changements de valeur, et avoir plus de contrôle dessus
         List<float> trajectoryBuffer = new List<float>(trajectorySlidersValues);
         
-        EditorGUILayout.Space(20);
-
         #region Height & Sliders
 
         EditorGUILayout.BeginHorizontal();
-
-        #region Height Field
-
-        float heightBuffer = maxHeight;
-        EditorGUILayout.LabelField("Max Height", GUILayout.Width(70));
-        maxHeight = EditorGUILayout.FloatField(maxHeight, style, GUILayout.Width(40));
-        if ((int)heightBuffer != (int)maxHeight)
-        {
-            for (int i = 0; i < ySpeeds.Count; i++)
-            {
-                ySpeeds[i] = ySpeeds[i] * maxHeight / heightBuffer;
-            }
-        }
-
-        #endregion
 
         #region Draw Sliders
 
@@ -186,6 +171,21 @@ public class StateEditor1Window : EditorWindow
 
         #endregion
         
+        #region Height Field
+
+        float heightBuffer = maxHeight;
+        EditorGUILayout.LabelField("Max Height", GUILayout.Width(70));
+        maxHeight = EditorGUILayout.FloatField(maxHeight, style, GUILayout.Width(40));
+        if ((int)heightBuffer != (int)maxHeight)
+        {
+            for (int i = 0; i < ySpeeds.Count; i++)
+            {
+                ySpeeds[i] = ySpeeds[i] * maxHeight / heightBuffer;
+            }
+        }
+
+        #endregion
+        
         EditorGUILayout.EndHorizontal();
 
         #endregion
@@ -194,11 +194,21 @@ public class StateEditor1Window : EditorWindow
         EditorGUILayout.LabelField("sont pas forcément là.");
         EditorGUILayout.LabelField("Allez voir le component");
         
-        EditorGUILayout.Space(390);
+        EditorGUILayout.Space(200);
         
         //Suite des buffers
         List<float> xSpeedBuffer = new List<float>(xSpeeds);
         List<float> ySpeedBuffer = new List<float>(ySpeeds);
+
+        #region Offset Buttons
+
+        EditorGUILayout.BeginHorizontal();
+        OffsetButtons();
+        EditorGUILayout.EndHorizontal();
+
+        #endregion
+        
+        EditorGUILayout.Space(225);
 
         #region Speeds
 
@@ -359,13 +369,13 @@ public class StateEditor1Window : EditorWindow
         //fond noir
         Handles.color = Color.white;
         Handles.DrawSolidRectangleWithOutline(
-            new Rect(125, 80, 700, 450), Color.black,
+            new Rect(125, 80, 670, 450), Color.black,
             Color.beige);
 
         Handles.color = Color.red;
         //abscisses
         Handles.DrawLine(new Vector3(125, 80 + 225, 0),
-            new Vector3(125 + 700, 80 + 225, 0));
+            new Vector3(125 + 670, 80 + 225, 0));
         //ordonnées début + fin
         Handles.DrawLine(new Vector3(160, 80, 0), new Vector3(160, 80 + 450, 0));
         Handles.DrawLine(new Vector3(160 + 600, 80, 0), new Vector3(160 + 600, 80 + 450, 0));
@@ -433,7 +443,6 @@ public class StateEditor1Window : EditorWindow
             currentEditableState.ySpeedIsRelative = yRelative;
             
             Undo.RecordObject(currentEditableState, "Apply Changes");
-            
             Debug.Log("Travail terminé.");
         }
     }
@@ -460,6 +469,41 @@ public class StateEditor1Window : EditorWindow
                 if (values == ySpeeds)
                 {
                     trajectorySlidersValues[i + 1] = 0;
+                }
+            }
+        }
+    }
+    
+    private void OffsetButtons()
+    {
+        EditorGUILayout.BeginVertical(GUILayout.Width(800));
+        if (GUILayout.Button("Left Offset", GUILayout.Width(100)))
+        {
+            for (int i = 0; i < ySpeeds.Count; i++)
+            {
+                if (i == ySpeeds.Count - 1)
+                {
+                    ySpeeds[i] = 0;
+                }
+                else
+                {
+                    ySpeeds[i] = ySpeeds[i + 1];
+                }
+            }
+        }
+        EditorGUILayout.EndVertical();
+        
+        if (GUILayout.Button("Right Offset", GUILayout.Width(100)))
+        {
+            for (int i = ySpeeds.Count - 1; i >= 0; i--)
+            {
+                if (i == 0)
+                {
+                    ySpeeds[i] = 0;
+                }
+                else
+                {
+                    ySpeeds[i] = ySpeeds[i - 1];
                 }
             }
         }
