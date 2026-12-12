@@ -22,7 +22,7 @@ public class StateEditorWindow : EditorWindow
 
     SerializedObject so;
 
-    [MenuItem("Tools/State Editor")]
+    //[MenuItem("Tools/State Editor")]
     private static void ShowWindow()
     {
         var window = GetWindow<StateEditorWindow>("State Editor");

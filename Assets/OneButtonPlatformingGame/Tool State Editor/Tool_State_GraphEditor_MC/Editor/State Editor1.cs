@@ -26,7 +26,7 @@ public class StateEditor1Window : EditorWindow
     List<float> trajectorySlidersValues = new List<float>();
     List<float> trajectorySlidersOffsets = new List<float>();
 
-    [MenuItem("Tools/State Editor 1")]
+    [MenuItem("Tools/State Editor")]
     private static void ShowWindow()
     {
         var window = GetWindow<StateEditor1Window>("State Editor");
