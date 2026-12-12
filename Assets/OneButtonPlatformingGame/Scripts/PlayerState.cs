@@ -1,4 +1,5 @@
 using System;
+using UnityEditor.VersionControl;
 using UnityEngine;
 
 public abstract class PlayerState : MonoBehaviour
@@ -6,6 +7,7 @@ public abstract class PlayerState : MonoBehaviour
     [SerializeField] public PlayerStateData stateDatas;
 
     protected Player player;
+    [SerializeField]private Material debugmat;
     protected int orientationWhenEnteringState = 0;
     protected Vector3 incidenceVector;
     protected float xSpeed = 0;
@@ -23,7 +25,7 @@ public abstract class PlayerState : MonoBehaviour
 
     public virtual void OnEnter()
     {
-        player.meshRenderer.material.color = stateDatas.debugColor;
+        debugmat.color = stateDatas.debugColor;
         orientationWhenEnteringState = player.rightOriented;
         incidenceVector = player.rb.linearVelocity;
         relativity = (stateDatas.xSpeedIsRelative, stateDatas.ySpeedIsRelative);

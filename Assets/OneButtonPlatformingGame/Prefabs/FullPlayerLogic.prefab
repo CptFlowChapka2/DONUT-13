@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Idle
   stateDatas: {fileID: 11400000, guid: 904e49fe4ff335f4b8eb7c72c58116fb, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
   walkingSpeed: 10
 --- !u!1 &1588177530487352363
 GameObject:
@@ -91,6 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundPound
   stateDatas: {fileID: 11400000, guid: b031fa44613a09d49bb0cb5630c68093, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &2286076615764769368
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IdleOnWall
   stateDatas: {fileID: 11400000, guid: 904e49fe4ff335f4b8eb7c72c58116fb, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &2961380144941330828
 GameObject:
   m_ObjectHideFlags: 0
@@ -215,6 +218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeFallOnWall
   stateDatas: {fileID: 11400000, guid: adad2a11d5c49074db7d816dcd5802e6, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &3028780298631129484
 GameObject:
   m_ObjectHideFlags: 0
@@ -369,6 +373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FreeFall
   stateDatas: {fileID: 11400000, guid: adad2a11d5c49074db7d816dcd5802e6, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
   airAccel: 10
   gravitySpeed: 30
   speedLimitBeforeNotAdding: 12
@@ -464,6 +469,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sliding
   stateDatas: {fileID: 11400000, guid: 90bb7f70bd7c7e94f8a9bd71cdbe4ea4, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &4373653748706398274
 GameObject:
   m_ObjectHideFlags: 0
@@ -509,6 +515,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jumping
   stateDatas: {fileID: 11400000, guid: a88f233d87fc9fe4b9642f914140943b, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &4584355092410423856
 GameObject:
   m_ObjectHideFlags: 0
@@ -554,6 +561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Diving
   stateDatas: {fileID: 11400000, guid: 5926c478e3d36834d9008b51b7e5710b, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
   minimalSpeed: 0
 --- !u!1 &4805738213773045932
 GameObject:
@@ -724,7 +732,6 @@ MonoBehaviour:
       isGrounded: 1
       isOnWall: 1
     value: {fileID: 7131949453243449755}
-  t: 0
 --- !u!1 &7481574835086544106
 GameObject:
   m_ObjectHideFlags: 0
@@ -770,6 +777,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallJumping
   stateDatas: {fileID: 11400000, guid: 727eff5bd4b56be4580f0fc4d3130c6c, type: 2}
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &8600340183224983479
 GameObject:
   m_ObjectHideFlags: 0
