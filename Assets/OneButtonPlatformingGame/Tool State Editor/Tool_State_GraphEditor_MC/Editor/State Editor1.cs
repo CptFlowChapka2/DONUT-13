@@ -189,8 +189,12 @@ public class StateEditor1Window : EditorWindow
         EditorGUILayout.EndHorizontal();
 
         #endregion
+
+        EditorGUILayout.LabelField("Tous les paramètres");
+        EditorGUILayout.LabelField("sont pas forcément là.");
+        EditorGUILayout.LabelField("Allez voir le script svp");
         
-        EditorGUILayout.Space(450);
+        EditorGUILayout.Space(390);
         
         //Suite des buffers
         List<float> xSpeedBuffer = new List<float>(xSpeeds);
