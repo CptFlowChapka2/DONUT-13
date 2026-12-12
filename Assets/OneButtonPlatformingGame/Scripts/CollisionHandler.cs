@@ -19,6 +19,12 @@ public class CollisionHandler : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
+        if (collision.gameObject.CompareTag("Death"))
+        {
+            Player.instance.transform.position = Vector3.zero;
+        }
+        
+        
         if (Vector3.Angle(collision.GetContact(0).normal, Vector3.up) <= maxAngleToBeGround)
         {
             Player.instance.cumulState.isGrounded = true;
