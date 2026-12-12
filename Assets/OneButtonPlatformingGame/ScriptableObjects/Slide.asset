@@ -21,7 +21,7 @@ MonoBehaviour:
   maxXSpeedThreshold: 0
   maxYSpeedThreshold: 0
   xSpeedEachFrame:
-  - 0
+  - 3
   - 0
   - 0
   - 0

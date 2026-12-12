@@ -422,6 +422,8 @@ public class StateEditor1Window : EditorWindow
     {
         if (GUILayout.Button("Apply Changes", GUILayout.Width(200)))
         {
+            EditorUtility.SetDirty(currentEditableState);
+            
             currentEditableState.framesDatas = stateTimer;
             currentEditableState.maxHeightThreshold = maxHeight;
 
@@ -429,6 +431,8 @@ public class StateEditor1Window : EditorWindow
             currentEditableState.ySpeedEachFrame = new List<float>(ySpeeds);
             currentEditableState.xSpeedIsRelative = xRelative;
             currentEditableState.ySpeedIsRelative = yRelative;
+            
+            Undo.RecordObject(currentEditableState, "Apply Changes");
         }
     }
 
