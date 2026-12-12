@@ -124,29 +124,14 @@ public class StateEditor1Window : EditorWindow
 
         #endregion
         
+        EditorGUILayout.Space(20);
+        
         //Crée un buffer pour checker plus précisément les changements de valeur, et avoir plus de contrôle dessus
         List<float> trajectoryBuffer = new List<float>(trajectorySlidersValues);
         
-        EditorGUILayout.Space(20);
-
         #region Height & Sliders
 
         EditorGUILayout.BeginHorizontal();
-
-        #region Height Field
-
-        float heightBuffer = maxHeight;
-        EditorGUILayout.LabelField("Max Height", GUILayout.Width(70));
-        maxHeight = EditorGUILayout.FloatField(maxHeight, style, GUILayout.Width(40));
-        if ((int)heightBuffer != (int)maxHeight)
-        {
-            for (int i = 0; i < ySpeeds.Count; i++)
-            {
-                ySpeeds[i] = ySpeeds[i] * maxHeight / heightBuffer;
-            }
-        }
-
-        #endregion
 
         #region Draw Sliders
 
@@ -186,6 +171,21 @@ public class StateEditor1Window : EditorWindow
 
         #endregion
         
+        #region Height Field
+
+        float heightBuffer = maxHeight;
+        EditorGUILayout.LabelField("Max Height", GUILayout.Width(70));
+        maxHeight = EditorGUILayout.FloatField(maxHeight, style, GUILayout.Width(40));
+        if ((int)heightBuffer != (int)maxHeight)
+        {
+            for (int i = 0; i < ySpeeds.Count; i++)
+            {
+                ySpeeds[i] = ySpeeds[i] * maxHeight / heightBuffer;
+            }
+        }
+
+        #endregion
+        
         EditorGUILayout.EndHorizontal();
 
         #endregion
@@ -195,10 +195,14 @@ public class StateEditor1Window : EditorWindow
         //Suite des buffers
         List<float> xSpeedBuffer = new List<float>(xSpeeds);
         List<float> ySpeedBuffer = new List<float>(ySpeeds);
-        
+
+        #region Offset Buttons
+
         EditorGUILayout.BeginHorizontal();
         OffsetButtons();
         EditorGUILayout.EndHorizontal();
+
+        #endregion
         
         EditorGUILayout.Space(225);
 
