@@ -433,6 +433,8 @@ public class StateEditor1Window : EditorWindow
             currentEditableState.ySpeedIsRelative = yRelative;
             
             Undo.RecordObject(currentEditableState, "Apply Changes");
+            
+            Debug.Log("Travail terminé.");
         }
     }
 
