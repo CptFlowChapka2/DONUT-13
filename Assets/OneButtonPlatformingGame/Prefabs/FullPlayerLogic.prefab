@@ -566,10 +566,10 @@ MonoBehaviour:
   SlideTresholdsList:
   - from: 0
     percent: 0
-    strongerPercent: 25
+    strongerPercent: 20
   - from: 10
-    percent: 10
-    strongerPercent: 25
+    percent: 5
+    strongerPercent: 20
 --- !u!1 &4373653748706398274
 GameObject:
   m_ObjectHideFlags: 0
