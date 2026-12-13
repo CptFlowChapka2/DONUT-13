@@ -374,7 +374,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FreeFall
   stateDatas: {fileID: 11400000, guid: adad2a11d5c49074db7d816dcd5802e6, type: 2}
   debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
-  airAccel: 10
+  airAccel: 40
   gravitySpeed: 30
   speedLimitBeforeNotAdding: 12
   weightBrutality: 0.5
@@ -566,10 +566,10 @@ MonoBehaviour:
   SlideTresholdsList:
   - from: 0
     percent: 0
-    strongerPercent: 0
+    strongerPercent: 25
   - from: 10
-    percent: 20
-    strongerPercent: 50
+    percent: 10
+    strongerPercent: 25
 --- !u!1 &4373653748706398274
 GameObject:
   m_ObjectHideFlags: 0
