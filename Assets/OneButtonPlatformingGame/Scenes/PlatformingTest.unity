@@ -3885,22 +3885,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: FullPlayerLogic
       objectReference: {fileID: 0}
-    - target: {fileID: 3048258527945937937, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3173019773719829708, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4460304684343685402, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: m_CollisionDetection
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5784778066728267488, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: m_Material
-      value: 
-      objectReference: {fileID: 13400000, guid: bb4d39ffb5b78db4aa94b01a67a4220e, type: 2}
     - target: {fileID: 7213095150344101065, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
