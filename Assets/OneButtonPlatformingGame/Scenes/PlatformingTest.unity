@@ -4953,42 +4953,10 @@ PrefabInstance:
       propertyPath: debugText
       value: 
       objectReference: {fileID: 822502695}
-    - target: {fileID: 147235921215554463, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: onSceneDebugText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
-    - target: {fileID: 1460343851376771584, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
-    - target: {fileID: 2249506606318841179, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
     - target: {fileID: 2286076615764769368, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: m_Name
       value: FullPlayerLogic
       objectReference: {fileID: 0}
-    - target: {fileID: 3435967868070088758, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
-    - target: {fileID: 4110171850622027321, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
-    - target: {fileID: 4603299194108105412, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
-    - target: {fileID: 6490433104582435919, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
-    - target: {fileID: 7131949453243449755, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
     - target: {fileID: 7213095150344101065, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5029,14 +4997,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7935053165232555219, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
-    - target: {fileID: 8406586080567903487, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: nameText
-      value: 
-      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
