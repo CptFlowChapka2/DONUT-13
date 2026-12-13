@@ -138,7 +138,7 @@ public class StateEditor1Window : EditorWindow
         for (int i = 0; i <= stateTimer.TotalTime(); i++)
         { 
             trajectorySlidersValues[i] =
-                GUI.VerticalSlider(new Rect(158 + i * 600f/(float)stateTimer.TotalTime(), 80, 4, 450),
+                GUI.VerticalSlider(new Rect(156 + i * 600f/(float)stateTimer.TotalTime(), 80, 8, 450),
                     (int)trajectorySlidersValues[i], 1000.0f, -1000.0f, GUIStyle.none, GUIStyle.none);
             
             trajectorySlidersValues[i] = Mathf.Clamp(trajectorySlidersValues[i], -1000.0f, 1000.0f);
@@ -194,7 +194,7 @@ public class StateEditor1Window : EditorWindow
         EditorGUILayout.LabelField("sont pas forcément là.");
         EditorGUILayout.LabelField("Allez voir le component");
         
-        EditorGUILayout.Space(200);
+        EditorGUILayout.Space(140);
         
         //Suite des buffers
         List<float> xSpeedBuffer = new List<float>(xSpeeds);
@@ -310,11 +310,8 @@ public class StateEditor1Window : EditorWindow
         ySpeeds = new List<float>(currentEditableState.ySpeedEachFrame);
         xRelative = currentEditableState.xSpeedIsRelative;
         yRelative = currentEditableState.ySpeedIsRelative;
-        
-        AdjustListSize(trajectorySlidersValues, stateTimer.TotalTime() + 1);
-        AdjustListSize(trajectorySlidersOffsets, stateTimer.TotalTime() + 1);
-        AdjustListSize(xSpeeds, stateTimer.TotalTime());
-        AdjustListSize(ySpeeds, stateTimer.TotalTime());
+
+        AdjustLists();
 
         for (int i = 0; i <= stateTimer.TotalTime(); i++)
         {
