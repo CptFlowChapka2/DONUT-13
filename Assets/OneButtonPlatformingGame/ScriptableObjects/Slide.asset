@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateData
   displayNameInEditor: Slide
   framesDatas:
-    anticipation: 2
-    execution: 10
-    recovery: 3
+    anticipation: 0
+    execution: -1
+    recovery: 0
   maxHeightThreshold: 10
   maxXSpeedThreshold: 0
   maxYSpeedThreshold: 0
