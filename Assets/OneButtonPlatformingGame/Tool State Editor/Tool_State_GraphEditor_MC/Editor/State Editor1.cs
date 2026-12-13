@@ -25,12 +25,14 @@ public class StateEditor1Window : EditorWindow
 
     List<float> trajectorySlidersValues = new List<float>();
     List<float> trajectorySlidersOffsets = new List<float>();
+    
+    List<bool> selectablePoints = new List<bool>();
 
     [MenuItem("Tools/State Editor")]
     private static void ShowWindow()
     {
         var window = GetWindow<StateEditor1Window>("State Editor");
-        window.minSize = new Vector2(900, 600);
+        window.minSize = new Vector2(900, 620);
     }
 
     private void OnEnable()
@@ -208,7 +210,63 @@ public class StateEditor1Window : EditorWindow
 
         #endregion
         
-        EditorGUILayout.Space(225);
+        EditorGUILayout.Space(218);
+
+        #region Selection Buttons
+
+        EditorGUILayout.BeginHorizontal();
+
+        #region Surprise
+
+        EditorGUILayout.BeginVertical(GUILayout.Width(145));
+        if (GUILayout.Button("", GUIStyle.none))
+        {
+            Debug.Log("Bravo! Vous avez trouvé le bouton caché!");
+        }
+        EditorGUILayout.EndVertical();
+
+        #endregion
+
+        #region Individual Buttons
+
+        for (int i = 0; i < stateTimer.TotalTime() + 1; i++)
+        {
+            //gère approximativement le décalage dû à l'editorGUI de CON
+            int approxCorrection = i % 3;
+            if (approxCorrection == 0) approxCorrection = 2;
+            else approxCorrection = 3;
+            
+            EditorGUILayout.BeginVertical(GUILayout.Width((600f/(float)stateTimer.TotalTime()) - approxCorrection));
+
+            string text = "X";
+            if (selectablePoints[i]) text = "O";
+            if (GUILayout.Button(text, GUILayout.Width((600f / (float)stateTimer.TotalTime()) - approxCorrection)))
+            {
+                selectablePoints[i] = !selectablePoints[i];
+            }
+            
+            EditorGUILayout.EndVertical();
+        }
+
+        #endregion
+
+        #region SelectAll Button
+
+        if (GUILayout.Button("Select All", GUI.skin.button))
+        {
+            for (int i = 0; i < stateTimer.TotalTime() + 1; i++)
+            {
+                selectablePoints[i] = true;
+            }
+        }
+
+        #endregion
+        
+        EditorGUILayout.EndHorizontal();
+
+        #endregion
+        
+        EditorGUILayout.Space(5);
 
         #region Speeds
 
@@ -391,12 +449,32 @@ public class StateEditor1Window : EditorWindow
             Vector3 originPos = new Vector3(160 + i * (600f / (float)stateTimer.TotalTime()), 80 + 225 - (float)trajectorySlidersValues[i] * 0.225f);
             Vector3 destinationPos =
                 new Vector3(160 + (i + 1) * (600f / (float)stateTimer.TotalTime()), 80 + 225 - (float)trajectorySlidersValues[i + 1] * 0.225f);
-            Handles.DrawSolidDisc(originPos, Vector3.forward, 2);
-            Handles.DrawSolidDisc(destinationPos, Vector3.forward, 2);
             Handles.DrawLine(originPos, destinationPos);
+            
+            //Rapetisse les points et change la couleur quand non sélectionnés
+            int augmWhenSelected = AugmValueDependingOnSelectStatus(i);
+            Handles.DrawSolidDisc(originPos, Vector3.forward, 2 + augmWhenSelected);
+            augmWhenSelected = AugmValueDependingOnSelectStatus(i + 1);
+            Handles.DrawSolidDisc(destinationPos, Vector3.forward, 2 + augmWhenSelected);
+            
+            Handles.color = Color.green;
         }
 
         Handles.EndGUI();
+    }
+
+    private int AugmValueDependingOnSelectStatus(int i)
+    {
+        if (selectablePoints[i])
+        {
+            Handles.color = Color.green;
+            return 1;
+        }
+        else
+        {
+            Handles.color = Color.grey;
+            return 0;
+        }
     }
 
     private void AdjustListSize(List<float> list, int newLength)
@@ -423,6 +501,22 @@ public class StateEditor1Window : EditorWindow
         AdjustListSize(trajectorySlidersOffsets, stateTimer.TotalTime() + 1);
         AdjustListSize(xSpeeds, stateTimer.TotalTime());
         AdjustListSize(ySpeeds, stateTimer.TotalTime());
+        
+        //Ajusteur spécial pour la liste de bools
+        if (selectablePoints.Count != stateTimer.TotalTime() + 1)
+        {
+            while (selectablePoints.Count != stateTimer.TotalTime() + 1)
+            {
+                if (selectablePoints.Count < stateTimer.TotalTime() + 1)
+                {
+                    selectablePoints.Add(true);
+                }
+                else
+                {
+                    selectablePoints.RemoveAt(stateTimer.TotalTime() + 1);
+                }
+            }
+        }
     }
 
     private void ApplyButton()
