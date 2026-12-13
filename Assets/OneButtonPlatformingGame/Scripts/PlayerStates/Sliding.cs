@@ -31,13 +31,13 @@ public class Sliding : PlayerState
 
     public override FrameState ReadFrameState()
     {
-        if (t<= nbrOfAnticipationFrame)
-        {
-            return FrameState.Anticipation;
-        }
         if((int)Mathf.Sign(t)==-1)
         {
             return FrameState.Relachement;
+        }
+        if (t<= nbrOfAnticipationFrame)
+        {
+            return FrameState.Anticipation;
         }
         return FrameState.Exectution;
     }
@@ -48,7 +48,7 @@ public class Sliding : PlayerState
         switch (ReadFrameState())
         {
             case FrameState.Anticipation:
-                if (player.currentMovementVector.magnitude.Equals(absoluteValueForStopping))
+                if (player.currentMovementVector.magnitude<=absoluteValueForStopping)
                 {
                     t = -nbrOfRelachementFrame-1;
                     player.currentMovementVector = Vector3.zero;
@@ -56,7 +56,7 @@ public class Sliding : PlayerState
                 }
                 break;
             case FrameState.Exectution:
-                if (player.currentMovementVector.magnitude.Equals(absoluteValueForStopping))
+                if (player.currentMovementVector.magnitude<=absoluteValueForStopping)
                 {
                     t = -nbrOfRelachementFrame-1;
                     player.currentMovementVector = Vector3.zero;
