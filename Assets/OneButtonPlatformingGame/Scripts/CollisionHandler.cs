@@ -3,8 +3,19 @@ using UnityEngine;
 
 public class CollisionHandler : MonoBehaviour
 {
+    #region Singleton
+
+    public static CollisionHandler instance;
+
+    private void Awake()
+    {
+        instance = this;
+    }
+
+    #endregion
     [SerializeField] private float maxAngleToBeGround=45;
     [SerializeField] private float maxAngleToBeWall=45;
+    [NonSerialized] public float lastDepenetrationSpeed;
     private void OnCollisionStay(Collision collision)
     {
         CheckForSuitableCollisition(collision);
@@ -27,6 +38,7 @@ public class CollisionHandler : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         CheckForSuitableCollisition(collision);
+        lastDepenetrationSpeed = collision.impulse.magnitude / Time.fixedDeltaTime;
     }
 
     private void OnCollisionExit(Collision collision)

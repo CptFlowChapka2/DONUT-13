@@ -470,6 +470,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sliding
   stateDatas: {fileID: 11400000, guid: 90bb7f70bd7c7e94f8a9bd71cdbe4ea4, type: 2}
   debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
+  absoluteValueForStopping: 4
+  nbrOfAnticipationFrame: 3
+  nbrOfRelachementFrame: 3
+  SlideTresholdsList:
+  - from: 0
+    percent: 0
+    strongerPercent: 0
+  - from: 6
+    percent: 20
+    strongerPercent: 50
 --- !u!1 &4373653748706398274
 GameObject:
   m_ObjectHideFlags: 0

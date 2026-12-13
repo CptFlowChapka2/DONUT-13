@@ -49,7 +49,7 @@ public abstract class PlayerState : MonoBehaviour
     {
     }
 
-    public FrameState ReadFrameState()
+    public virtual FrameState ReadFrameState()
     {
         if (StateMachine.instance.t <= stateDatas.framesDatas.anticipation)
         {
