@@ -20,7 +20,7 @@ public class Sliding : PlayerState
         player.cumulState.currentAction = ActionState.Slide;
         player.currentMovementVector = 
             new Vector3(incidenceVector.x+ 
-                        ((Mathf.Abs(incidenceVector.y)+CollisionHandler.instance.lastDepenetrationSpeed)*Mathf.Sign(incidenceVector.x))
+                        ((Mathf.Abs(incidenceVector.y))*Mathf.Sign(incidenceVector.x))
                 , 0, 0);
     }
 
