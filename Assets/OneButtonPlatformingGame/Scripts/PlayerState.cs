@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEditor.VersionControl;
 using UnityEngine;
 
@@ -30,6 +31,17 @@ public abstract class PlayerState : MonoBehaviour
         orientationWhenEnteringState = player.rightOriented;
         incidenceVector = player.rb.linearVelocity;
         relativity = (stateDatas.xSpeedIsRelative, stateDatas.ySpeedIsRelative);
+        
+        spawnDebugStateOnScene();
+    }
+
+    private void spawnDebugStateOnScene()
+    {
+        if (player.showDebugOnScene)
+        {
+            TextMeshPro debugText = Instantiate(player.onSceneDebugText, player.transform.position + new Vector3(0, 0, -1f), transform.rotation);
+            debugText.text = name;
+        }
     }
 
     public virtual void OnUpdate()

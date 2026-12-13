@@ -1106,6 +1106,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3435967868070088758}
     - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: onSceneDebugText
+      value: 
+      objectReference: {fileID: 4540856423255484416, guid: 21a7d2344abd5a54499eb660417c396f, type: 3}
+    - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: currentDirection.x
       value: 0
       objectReference: {fileID: 0}

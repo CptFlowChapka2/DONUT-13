@@ -30,6 +30,8 @@ public class Player : MonoBehaviour
     
     public Vector3 currentMovementVector;
     [SerializeField] private TMP_Text debugText;  
+    public TextMeshPro onSceneDebugText;
+    public bool showDebugOnScene = false;
     
     private void Start()
     {
