@@ -18,6 +18,7 @@ public class Player : MonoBehaviour
     public CumulState cumulState;
     public PlayerState playerState;
 
+    public bool debugVisual = false;
     [SerializeField] private float absoluteMaxSpeed = 30;
 
     [NonSerialized]public int inputDir = 0;
