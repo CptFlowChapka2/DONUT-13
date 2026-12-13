@@ -74,6 +74,13 @@ public class Sliding : PlayerState
             default:
                 throw new ArgumentOutOfRangeException();
         }
+        player.meshFilter.mesh = ReadFrameState() switch
+        {
+            FrameState.Anticipation => stateDatas.debugAnticipationMesh,
+            FrameState.Exectution => stateDatas.debugExecutionMesh,
+            FrameState.Relachement => stateDatas.debugRelachementMesh,
+            _ => throw new ArgumentOutOfRangeException()
+        };
     }
 
     private float CheckTresholdValue(int t)

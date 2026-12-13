@@ -26,6 +26,7 @@ public abstract class PlayerState : MonoBehaviour
     public virtual void OnEnter()
     {
         debugmat.color = stateDatas.debugColor;
+        player.meshFilter.mesh=stateDatas.debugAnticipationMesh;
         orientationWhenEnteringState = player.rightOriented;
         incidenceVector = player.rb.linearVelocity;
         relativity = (stateDatas.xSpeedIsRelative, stateDatas.ySpeedIsRelative);
@@ -33,6 +34,13 @@ public abstract class PlayerState : MonoBehaviour
 
     public virtual void OnUpdate()
     {
+        player.meshFilter.mesh = ReadFrameState() switch
+        {
+            FrameState.Anticipation => stateDatas.debugAnticipationMesh,
+            FrameState.Exectution => stateDatas.debugExecutionMesh,
+            FrameState.Relachement => stateDatas.debugRelachementMesh,
+            _ => throw new ArgumentOutOfRangeException()
+        };
         float txSpeed = xSpeed;
         float tySpeed = ySpeed;
         

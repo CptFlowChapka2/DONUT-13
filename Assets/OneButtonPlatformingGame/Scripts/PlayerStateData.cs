@@ -21,6 +21,9 @@ public class PlayerStateData : ScriptableObject
     //possibilité d'ajouter les anims, les sons, etc.
 
     public Color debugColor;
+    public Mesh debugAnticipationMesh;
+    public Mesh debugExecutionMesh;
+    public Mesh debugRelachementMesh;
 }
 
 [Serializable]

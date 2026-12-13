@@ -42,6 +42,7 @@ public class FreeFall : PlayerState
 
     public override void OnUpdate()
     {
+        
         t += Time.fixedDeltaTime;
         localYSpeed = movementWhenEnteringState.y - gravitySpeed * t;
 

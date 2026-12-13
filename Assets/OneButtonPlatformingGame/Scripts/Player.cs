@@ -25,6 +25,7 @@ public class Player : MonoBehaviour
     
     [SerializeField] public Rigidbody rb;
     [SerializeField] public MeshRenderer meshRenderer;
+    [SerializeField] public MeshFilter meshFilter;
     
     public Vector3 currentMovementVector;
     [SerializeField] private TMP_Text debugText;  
