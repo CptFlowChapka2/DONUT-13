@@ -45,5 +45,6 @@ public class CollisionHandler : MonoBehaviour
     {
         Player.instance.cumulState.isGrounded = false;
         Player.instance.cumulState.isOnWall = false; 
+        StateMachine.instance.CheckForChange();
     }
 }
