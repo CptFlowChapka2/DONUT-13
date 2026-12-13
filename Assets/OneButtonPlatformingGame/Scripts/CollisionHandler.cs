@@ -7,6 +7,11 @@ public class CollisionHandler : MonoBehaviour
     [SerializeField] private float maxAngleToBeWall=45;
     private void OnCollisionStay(Collision collision)
     {
+        CheckForSuitableCollisition(collision);
+    }
+
+    private void CheckForSuitableCollisition(Collision collision)
+    {
         if (Vector3.Angle(collision.GetContact(0).normal, Vector3.up) <= maxAngleToBeGround)
         {
             Player.instance.cumulState.isGrounded = true;
@@ -16,24 +21,12 @@ public class CollisionHandler : MonoBehaviour
         {
             Player.instance.cumulState.isOnWall = true; 
         }
+        StateMachine.instance.CheckForChange();
     }
+
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Death"))
-        {
-            Player.instance.transform.position = Vector3.zero;
-        }
-        
-        
-        if (Vector3.Angle(collision.GetContact(0).normal, Vector3.up) <= maxAngleToBeGround)
-        {
-            Player.instance.cumulState.isGrounded = true;
-        }
-        else if (Vector3.Angle(collision.GetContact(0).normal, Vector3.right ) <= maxAngleToBeGround 
-                 ||Vector3.Angle(collision.GetContact(0).normal, Vector3.left ) <= maxAngleToBeGround )
-        {
-            Player.instance.cumulState.isOnWall = true; 
-        }
+        CheckForSuitableCollisition(collision);
     }
 
     private void OnCollisionExit(Collision collision)

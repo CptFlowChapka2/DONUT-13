@@ -9,16 +9,22 @@ public class InputManager : MonoBehaviour
     private Player player;
     private InputAction changeDirectionAction;
     private InputAction almightyButtonAction;
+    private InputAction resetButtonAction;
 
     private void Start()
     {
         changeDirectionAction = InputSystem.actions["Move"];
         almightyButtonAction = InputSystem.actions["AlmightyButton"];
+        resetButtonAction = InputSystem.actions["Reset"];
         player = Player.instance;
     }
 
     private void FixedUpdate()
     {
+        if (resetButtonAction.WasPerformedThisFrame())
+        {
+            Player.instance.ResetPosition();
+        }
         if (runnerMode)
         {
             if (changeDirectionAction.WasPressedThisFrame())

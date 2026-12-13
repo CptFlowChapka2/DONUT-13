@@ -32,5 +32,6 @@ public class AlmightyButton : MonoBehaviour
     {
         player.cumulState.currentAction =
             actionsToPerformDependingOnPlayerState[player.playerState][player.playerState.ReadFrameState()];
+        StateMachine.instance.CheckForChange();
     }
 }

@@ -61,6 +61,14 @@ public class Player : MonoBehaviour
     {
         rb.linearVelocity = currentMovementVector.normalized * Mathf.Clamp(currentMovementVector.magnitude, -absoluteMaxSpeed, absoluteMaxSpeed);
     }
+
+    public void ResetPosition()
+    {
+        transform.position = new Vector3(0,0,transform.position.z);
+        rb.linearVelocity = Vector3.zero;
+        cumulState = new CumulState();
+        StateMachine.instance.CheckForChange();
+    }
 }
 
 [Serializable]
@@ -70,7 +78,7 @@ public struct CumulState
     public bool isGrounded;
     public bool isOnWall;
 
-    public CumulState(bool a, bool b, ActionState c)
+    public CumulState(bool a=false, bool b=false, ActionState c=ActionState.None)
     {
         isGrounded = a;
         isOnWall = b;
@@ -87,6 +95,7 @@ public struct CumulState
             return false;
         }
     }
+    
 }
 
 public enum ActionState

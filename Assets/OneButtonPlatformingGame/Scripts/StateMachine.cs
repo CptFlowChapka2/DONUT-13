@@ -47,6 +47,11 @@ public class StateMachine : MonoBehaviour
         ActionTimer();   
         player.playerState.OnUpdate();
         player.ApplyVelocityChange();
+        CheckForChange();
+    }
+
+    public void CheckForChange()
+    {
         if (!player.cumulState.Equals(currentCumulState))//detection de changement de context 
         {
             if ( allStates[player.cumulState] is not null
