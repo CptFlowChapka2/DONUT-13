@@ -7,22 +7,22 @@ public class Idle : PlayerState
 
     private void Awake()
     {
-        stateTimeFrame.execution = Int32.MaxValue;
     }
 
     public override void OnEnter()
     {
-        player.meshRenderer.material.color = stateColor;
+        base.OnEnter();
+        player.cumulState.currentAction = ActionState.None;
     }
 
     public override void OnExit()
     {
+       base.OnExit();
         
     }
 
     public override void OnUpdate()
     {
-        player.currentDirection = new Vector3(player.orientation, 0, 0).normalized;
-        player.currentSpeed = walkingSpeed;
+        player.currentMovementVector = new Vector3(player.inputDir * walkingSpeed, 0, 0);
     }
 }

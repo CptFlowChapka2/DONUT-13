@@ -3,43 +3,44 @@ using UnityEngine;
 
 public class Diving : PlayerState
 {
-    [SerializeField] private float speed; 
-    [SerializeField] private float angle; 
-    private Vector3 inDir;
+    [SerializeField] private float minimalSpeed;
     public override void OnEnter()
     {
-        inDir = player.currentDirection;
-        player.meshRenderer.material.color = stateColor;
-
-        Vector3 dir = player.orientation switch {
-            1=>Vector3.right,
-            -1=>Vector3.left,
-            0=>Vector3.right*Mathf.Sign(inDir.x),
-            _ => throw new ArgumentOutOfRangeException()
-        };
-        dir = (Quaternion.AngleAxis(angle, Vector3.forward) * dir).normalized;
-
-        player.currentDirection = dir;
-
-        player.currentSpeed = (Mathf.Approximately(player.orientation, Mathf.Sign(inDir.x))) switch {
-            true => Mathf.Max(speed,inDir.x),
-            false => speed
-        };
+        base.OnEnter();
         
-
-
     }
 
     public override void OnExit()
     {
-        
-        
+       base.OnExit();
+       
     }
 
     public override void OnUpdate()
     {
-        
-        
+        switch (ReadFrameState())
+        {
+            case FrameState.Anticipation:
+                relativity.x = false;
+                xSpeed = 0;
+                base.OnUpdate();
+                break;
+            case FrameState.Exectution:
+                xSpeed = minimalSpeed;
+                relativity.x = !((int)Mathf.Sign(incidenceVector.x)!=player.rightOriented
+                                 ||Mathf.Abs(incidenceVector.x) < minimalSpeed);
+                base.OnUpdate();
+                break;
+            case FrameState.Relachement:
+                xSpeed = minimalSpeed;
+                relativity.x = !((int)Mathf.Sign(incidenceVector.x)!=player.rightOriented
+                                 ||Mathf.Abs(incidenceVector.x) < minimalSpeed);
+                base.OnUpdate();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException();
+        }
         
     }
+    
 }

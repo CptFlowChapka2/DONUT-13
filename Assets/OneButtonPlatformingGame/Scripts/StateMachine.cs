@@ -19,8 +19,8 @@ public class StateMachine : MonoBehaviour
     [SerializeField] private Dictionary<CumulState, PlayerState> allStates = new Dictionary<CumulState, PlayerState>();
     private Player player;
     private CumulState currentCumulState = new CumulState();
-    
-    private float t;
+
+    [NonSerialized] public int t;
 
     private void Start()
     {
@@ -34,9 +34,9 @@ public class StateMachine : MonoBehaviour
 
     private void ActionTimer()
     {
-        if (player.cumulState.currentAction == ActionState.None) return;
+        if (player.cumulState.currentAction == ActionState.None || player.playerState.stateDatas.framesDatas.execution==-1) return;
         t += 1;
-        if (t >= player.playerState.stateTimeFrame.TotalTime())
+        if (t >= player.playerState.stateDatas.framesDatas.TotalTime())
         {
             player.cumulState.currentAction = ActionState.None;
         }
@@ -47,9 +47,15 @@ public class StateMachine : MonoBehaviour
         ActionTimer();   
         player.playerState.OnUpdate();
         player.ApplyVelocityChange();
-        if (!player.cumulState.Equals(currentCumulState))
+        CheckForChange();
+    }
+
+    public void CheckForChange()
+    {
+        if (!player.cumulState.Equals(currentCumulState))//detection de changement de context 
         {
-            if (player.playerState != allStates[player.cumulState])
+            if ( allStates[player.cumulState] is not null
+                 &&player.playerState != allStates[player.cumulState])//Si l'action actuel est la même que l'action visé acune changement est opéré
             {
                 ChangePlayerStateTo(allStates[player.cumulState]);
             }
@@ -59,7 +65,6 @@ public class StateMachine : MonoBehaviour
 
     public void ChangePlayerStateTo(PlayerState state)
     {
-        //if(state is null)return;
         player.playerState.OnExit();
         player.playerState = state;
         t = 0;

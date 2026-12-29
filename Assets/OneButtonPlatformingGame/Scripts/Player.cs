@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -17,14 +18,20 @@ public class Player : MonoBehaviour
     public CumulState cumulState;
     public PlayerState playerState;
 
-    public float orientation = 0;
-    private bool rightOriented = true;
+    public bool debugVisual = false;
+    [SerializeField] private float absoluteMaxSpeed = 30;
+
+    [NonSerialized]public int inputDir = 0;
+    [NonSerialized] public int rightOriented = 1;
     
     [SerializeField] public Rigidbody rb;
     [SerializeField] public MeshRenderer meshRenderer;
-
-    public float currentSpeed;
-    public Vector3 currentDirection;
+    [SerializeField] public MeshFilter meshFilter;
+    
+    public Vector3 currentMovementVector;
+    [SerializeField] private TMP_Text debugText;  
+    public TextMeshPro onSceneDebugText;
+    public bool showDebugOnScene = false;
     
     private void Start()
     {
@@ -35,26 +42,36 @@ public class Player : MonoBehaviour
     private void Update()
     {
         VerifyOrientation();
+        debugText.text = playerState.name;
     }
 
     private void VerifyOrientation()
     {
-        if (orientation > 0)
+        if (inputDir > 0)
         {
             meshRenderer.gameObject.transform.forward = Vector3.right;
-            rightOriented = true;
+            rightOriented = 1;
         }
-        else if (orientation < 0)
+        else if (inputDir < 0)
         {
             meshRenderer.gameObject.transform.forward = Vector3.left;
-            rightOriented = false;
+            rightOriented = -1;
         }
+       
     }
 
 
     public void ApplyVelocityChange()
     {
-        rb.linearVelocity = currentDirection * currentSpeed;
+        rb.linearVelocity = currentMovementVector.normalized * Mathf.Clamp(currentMovementVector.magnitude, -absoluteMaxSpeed, absoluteMaxSpeed);
+    }
+
+    public void ResetPosition()
+    {
+        transform.position = new Vector3(0,0,transform.position.z);
+        rb.linearVelocity = Vector3.zero;
+        cumulState = new CumulState();
+        StateMachine.instance.CheckForChange();
     }
 }
 
@@ -82,6 +99,7 @@ public struct CumulState
             return false;
         }
     }
+    
 }
 
 public enum ActionState
