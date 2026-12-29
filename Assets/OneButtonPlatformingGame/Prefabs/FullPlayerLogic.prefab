@@ -560,6 +560,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sliding
   stateDatas: {fileID: 11400000, guid: 90bb7f70bd7c7e94f8a9bd71cdbe4ea4, type: 2}
   debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
+  playerHeightWhileSliding: 0
   absoluteValueForStopping: 4
   nbrOfAnticipationFrame: 3
   nbrOfRelachementFrame: 3
@@ -1102,6 +1103,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: boxCollider
+      value: 
+      objectReference: {fileID: 5996315007080457715}
+    - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: playerState
       value: 
       objectReference: {fileID: 3435967868070088758}
@@ -1117,7 +1122,8 @@ PrefabInstance:
       propertyPath: cumulState.isGrounded
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4367540881743448248, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
@@ -1130,6 +1136,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5496453289288471825, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6341970234775634226}
+    - targetCorrespondingSourceObject: {fileID: 4233532947741768718, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5996315007080457715}
   m_SourcePrefab: {fileID: 100100000, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
 --- !u!1 &2349864633752269641 stripped
 GameObject:
@@ -1150,6 +1159,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
   maxAngleToBeGround: 45
   maxAngleToBeWall: 45
+--- !u!1 &6204748088411740758 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4233532947741768718, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+  m_PrefabInstance: {fileID: 7843922867545679448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &5996315007080457715
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6204748088411740758}
+  m_Material: {fileID: 13400000, guid: bb4d39ffb5b78db4aa94b01a67a4220e, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 2, z: 1}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!4 &7025255783722305222 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 983348928417718430, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}

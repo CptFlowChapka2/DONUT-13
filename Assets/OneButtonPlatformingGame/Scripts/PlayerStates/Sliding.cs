@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class Sliding : PlayerState
 {
-    [SerializeField] private float playerHeightWhileSliding = 0;
+    [SerializeField] private float playerHeightWhileSliding = 2;
     
     [SerializeField] private float absoluteValueForStopping = 0;
     [SerializeField] private int nbrOfAnticipationFrame = 3;
@@ -24,11 +24,30 @@ public class Sliding : PlayerState
             new Vector3(incidenceVector.x+ 
                         ((Mathf.Abs(incidenceVector.y))*Mathf.Sign(incidenceVector.x))
                 , 0, 0);
+        player.boxCollider.size = new Vector3(1,playerHeightWhileSliding,1);
+        player.boxCollider.center = new Vector3(0, playerHeightWhileSliding/2, 0);
+        player.bufferGrounded = true;
+        player.cumulState.isGrounded=true;
+
+        player.meshRenderer.gameObject.transform.localScale = new Vector3(
+            player.meshRenderer.gameObject.transform.localScale.x,
+            playerHeightWhileSliding / 2,
+            player.meshRenderer.gameObject.transform.localScale.z);
+        player.meshRenderer.gameObject.transform.localPosition = new Vector3(0, 1-playerHeightWhileSliding/2, 0);
     }
 
     public override void OnExit()
     {
         base.OnExit();
+        Player.instance.boxCollider.size = Player.instance.yColiderHeight;
+        player.meshRenderer.gameObject.transform.localScale = Vector3.one;
+        Player.instance.boxCollider.center = Player.instance.yColiderCenter;
+        player.meshRenderer.gameObject.transform.localPosition = new Vector3(0,1,0);
+        
+        if (Physics.Raycast(player.transform.position, Vector3.up, 2))
+        {
+            player.KillPlayer();
+        }
     }
 
     public override FrameState ReadFrameState()
@@ -47,6 +66,7 @@ public class Sliding : PlayerState
     public override void OnUpdate()
     {
         t++;
+        if(t==2)Player.instance.bufferGrounded = false;
         switch (ReadFrameState())
         {
             case FrameState.Anticipation:

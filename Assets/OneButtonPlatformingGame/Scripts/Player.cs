@@ -16,7 +16,10 @@ public class Player : MonoBehaviour
     #endregion
 
     public CumulState cumulState;
+    [NonSerialized]public bool bufferGrounded;
+    [NonSerialized]public bool bufferWalled;
     public PlayerState playerState;
+    public bool playerDead=false;
 
     public bool debugVisual = false;
     [SerializeField] private float absoluteMaxSpeed = 30;
@@ -27,6 +30,13 @@ public class Player : MonoBehaviour
     [SerializeField] public Rigidbody rb;
     [SerializeField] public MeshRenderer meshRenderer;
     [SerializeField] public MeshFilter meshFilter;
+    [SerializeField] public BoxCollider boxCollider;
+    [SerializeField] public Animator animator;
+    
+
+    [NonSerialized] public Vector3 yColiderCenter;
+    [NonSerialized] public Vector3 yColiderHeight;
+    
     
     public Vector3 currentMovementVector;
     [SerializeField] private TMP_Text debugText;  
@@ -37,10 +47,23 @@ public class Player : MonoBehaviour
     {
         cumulState = new CumulState(false, false, ActionState.None);
         rb.linearVelocity = new Vector3(0.1f, 0.1f, 0);
+        yColiderCenter = boxCollider.center;
+        yColiderHeight = boxCollider.size;
     }
-    
+
+    private float deathTimer;
+    [SerializeField]private float deathDuration;
     private void Update()
     {
+        if (playerDead)
+        {
+            deathTimer += Time.deltaTime;
+            if(deathTimer>=deathDuration)
+            {
+                deathTimer = 0;
+                ResetPosition();
+            }
+        }
         VerifyOrientation();
         debugText.text = playerState.name;
     }
@@ -71,7 +94,43 @@ public class Player : MonoBehaviour
         transform.position = new Vector3(0,0,transform.position.z);
         rb.linearVelocity = Vector3.zero;
         cumulState = new CumulState();
+        playerDead = false;
+        meshRenderer.enabled = true;
+        
         StateMachine.instance.CheckForChange();
+    }
+
+    public void KillPlayer()
+    {
+        playerDead = true;
+        meshRenderer.enabled = false;
+    }
+
+    public void ChangeEnvironementState(int grounded, int walled)
+    {
+        if (bufferGrounded)
+        {
+            bufferGrounded = false;
+        }
+        else
+        {
+            cumulState.isGrounded = grounded switch
+            {
+                0=>cumulState.isGrounded,
+                1=>true,
+                -1=>false
+            };
+        }
+        if (bufferWalled) bufferWalled = false;
+        else
+        {
+            cumulState.isOnWall = walled switch
+            {
+                0=>cumulState.isOnWall,
+                1=>true,
+                -1=>false
+            };
+        }
     }
 }
 

@@ -18,6 +18,7 @@ public class CollisionHandler : MonoBehaviour
     [NonSerialized] public float lastDepenetrationSpeed;
     private void OnCollisionStay(Collision collision)
     {
+        
         CheckForSuitableCollisition(collision);
     }
 
@@ -37,14 +38,15 @@ public class CollisionHandler : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+       
         CheckForSuitableCollisition(collision);
         lastDepenetrationSpeed = collision.impulse.magnitude / Time.fixedDeltaTime;
     }
 
     private void OnCollisionExit(Collision collision)
     {
-        Player.instance.cumulState.isGrounded = false;
-        Player.instance.cumulState.isOnWall = false; 
+        
+        Player.instance.ChangeEnvironementState(-1,-1);
         StateMachine.instance.CheckForChange();
     }
 }
