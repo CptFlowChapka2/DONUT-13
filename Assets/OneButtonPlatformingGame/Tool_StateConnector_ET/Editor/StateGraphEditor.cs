@@ -14,6 +14,7 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET.Editor
     [Serializable]
     class StateGraphEditor : Graph
     {
+        
         public const string AssetExtension = "stateg";
 
         [MenuItem("Assets/Create/StateGraphEditor/StateGraphEditor", false)]
