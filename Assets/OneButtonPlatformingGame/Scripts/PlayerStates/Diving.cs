@@ -13,7 +13,8 @@ public class Diving : PlayerState
     public override void OnExit()
     {
        base.OnExit();
-       
+       player.rightOriented = orientationWhenEnteringState;
+
     }
 
     public override void OnUpdate()

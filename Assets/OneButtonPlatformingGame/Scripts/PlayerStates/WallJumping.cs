@@ -8,7 +8,8 @@ public class WallJumping : PlayerState
 
     public override void OnEnter()
     {
-
+        
+        
         base.OnEnter();
         player.rightOriented = -player.rightOriented;
         player.meshRenderer.gameObject.transform.forward = player.rightOriented switch
@@ -16,7 +17,8 @@ public class WallJumping : PlayerState
             1 => Vector3.right,
             -1 => Vector3.left
         };
-        orientationWhenEnteringState = -(Math.Sign(incidenceVector.x));
+        orientationWhenEnteringState = -orientationWhenEnteringState;
+        Debug.Log(orientationWhenEnteringState);
         player.cumulState.currentAction = ActionState.WallJump;
         first = true;
     }
