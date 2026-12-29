@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class Sliding : PlayerState
 {
+    [SerializeField] private float playerHeightWhileSliding = 0;
+    
     [SerializeField] private float absoluteValueForStopping = 0;
     [SerializeField] private int nbrOfAnticipationFrame = 3;
     [SerializeField] private int nbrOfRelachementFrame = 3;
