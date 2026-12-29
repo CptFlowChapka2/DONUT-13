@@ -314,7 +314,7 @@ MonoBehaviour:
       Value:
         _serializedList:
         - Key: 0
-          Value: 2
+          Value: 4
         - Key: 1
           Value: 2
         - Key: 2
@@ -560,7 +560,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sliding
   stateDatas: {fileID: 11400000, guid: 90bb7f70bd7c7e94f8a9bd71cdbe4ea4, type: 2}
   debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
-  playerHeightWhileSliding: 0
+  playerHeightWhileSliding: 1
   absoluteValueForStopping: 4
   nbrOfAnticipationFrame: 3
   nbrOfRelachementFrame: 3
@@ -1070,6 +1070,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4233532947741768718, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 4367540881743448248, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: m_Material
       value: 
@@ -1110,6 +1114,10 @@ PrefabInstance:
       propertyPath: playerState
       value: 
       objectReference: {fileID: 3435967868070088758}
+    - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
+      propertyPath: deathDuration
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7984917324969059783, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
       propertyPath: onSceneDebugText
       value: 
