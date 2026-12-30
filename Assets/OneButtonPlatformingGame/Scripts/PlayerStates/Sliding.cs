@@ -19,13 +19,16 @@ public class Sliding : PlayerState
     {
         base.OnEnter();
         t = 0;
+        
         player.cumulState.currentAction = ActionState.Slide;
         CollisionHandler.instance.ReverifyCumulState(out var hits);
         StateMachine.instance.CheckForChange();
+        
         player.currentMovementVector = 
             new Vector3(incidenceVector.x+ 
                         ((Mathf.Abs(incidenceVector.y))*Mathf.Sign(incidenceVector.x))
                 , 0, 0);
+        
         player.boxCollider.size = new Vector3(1,playerHeightWhileSliding,1);
         player.boxCollider.center = new Vector3(0, playerHeightWhileSliding/2, 0);
         player.meshRenderer.gameObject.transform.localScale = new Vector3(
@@ -38,6 +41,11 @@ public class Sliding : PlayerState
     public override void OnExit()
     {
         base.OnExit();
+        if (Physics.Raycast(player.transform.position, Vector3.up, out var hit,player.yColiderHeight.y)&&!hit.transform.gameObject.CompareTag(Player.PlayerTag))
+        {
+            player.KillPlayer();
+        }
+        
         Player.instance.boxCollider.size = Player.instance.yColiderHeight;
         player.meshRenderer.gameObject.transform.localScale = Vector3.one;
         Player.instance.boxCollider.center = Player.instance.yColiderCenter;
