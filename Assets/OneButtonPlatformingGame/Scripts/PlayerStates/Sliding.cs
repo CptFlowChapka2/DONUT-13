@@ -28,7 +28,9 @@ public class Sliding : PlayerState
             new Vector3(incidenceVector.x+ 
                         ((Mathf.Abs(incidenceVector.y))*Mathf.Sign(incidenceVector.x))
                 , 0, 0);
-        
+
+        #region Changement du collider et visuel
+
         player.boxCollider.size = new Vector3(1,playerHeightWhileSliding,1);
         player.boxCollider.center = new Vector3(0, playerHeightWhileSliding/2, 0);
         player.meshRenderer.gameObject.transform.localScale = new Vector3(
@@ -36,10 +38,14 @@ public class Sliding : PlayerState
             playerHeightWhileSliding / 2,
             player.meshRenderer.gameObject.transform.localScale.z);
         player.meshRenderer.gameObject.transform.localPosition = new Vector3(0, 1-playerHeightWhileSliding/2, 0);
+
+        #endregion
+        
+        
+        //On Tp le joueur SUR la surface ,car le mouvement à un facheuse tendance à le mettre DANS se qui est fait des truc chelou
         if (player.boxCollider.Raycast(new Ray(player.boxCollider.bounds.center, Vector3.down), out var hit, player.yColiderHeight.y) &&
             !hit.transform.gameObject.CompareTag(Player.PlayerTag))
         {
-            Debug.Log("oi");
             player.transform.position=new Vector3(player.transform.position.x,hit.point.z,player.transform.position.z);
         }
     }
@@ -51,11 +57,15 @@ public class Sliding : PlayerState
         {
             player.KillPlayer();
         }
-        
+
+        #region Update les visuel et le collider
+
         Player.instance.boxCollider.size = Player.instance.yColiderHeight;
         player.meshRenderer.gameObject.transform.localScale = Vector3.one;
         Player.instance.boxCollider.center = Player.instance.yColiderCenter;
         player.meshRenderer.gameObject.transform.localPosition = new Vector3(0,1,0);
+
+        #endregion
         
     }
 
@@ -88,7 +98,6 @@ public class Sliding : PlayerState
             case FrameState.Exectution:
                 if (player.currentMovementVector.magnitude<=absoluteValueForStopping)
                 {
-                    Debug.Log("sortit de slide car lent");
                     t = -nbrOfRelachementFrame-1;
                     player.currentMovementVector = Vector3.zero;
                     break;
@@ -105,6 +114,8 @@ public class Sliding : PlayerState
             default:
                 throw new ArgumentOutOfRangeException();
         }
+        
+        
         if(!player.debugVisual)
         { player.meshFilter.mesh = ReadFrameState() switch
             {

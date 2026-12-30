@@ -26,13 +26,10 @@ public class Diving : PlayerState
                 xSpeed = 0;
                 base.OnUpdate();
                 break;
+            
             case FrameState.Exectution:
-                xSpeed = minimalSpeed;
-                relativity.x = !((int)Mathf.Sign(incidenceVector.x)!=player.rightOriented
-                                 ||Mathf.Abs(incidenceVector.x) < minimalSpeed);
-                base.OnUpdate();
-                break;
             case FrameState.Relachement:
+                //Le dive conserve la vitesse si on vas dans la direction d'incidence sinon vitesse flat
                 xSpeed = minimalSpeed;
                 relativity.x = !((int)Mathf.Sign(incidenceVector.x)!=player.rightOriented
                                  ||Mathf.Abs(incidenceVector.x) < minimalSpeed);

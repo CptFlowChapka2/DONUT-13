@@ -15,18 +15,22 @@ public class CollisionHandler : MonoBehaviour
     }
 
     #endregion
+    [Serializable]
+    public struct CategorGroupePair
+    {
+        public Transform[] group;
+        public bool groundOrWall;
+        public Vector3 dirToCheck;
 
-    
-    [SerializeField] private Transform[] groundCheckPos = new Transform[]{};
+    }
+    //Manifesto plus bas
+
+    [SerializeField] private CategorGroupePair[] groups = new CategorGroupePair[]{};
     [SerializeField] private int valideHitForGround;
-    
-    [SerializeField] private Transform[] leftWallCheckPos = new Transform[]{};
-    
-    [SerializeField] private Transform[] rightWallCheckPos = new Transform[]{};
     [SerializeField] private int valideHitForWall;
 
-    [Tooltip("puttin this value to 0 will make the value Epsilon")]
-    [SerializeField] private float distToCheck = 0;
+    [Tooltip("puttin this value to 0 will make the value Epsilon")] [SerializeField]
+    private float distToCheck = 0;
 
 
     private void OnCollisionEnter()
@@ -35,50 +39,62 @@ public class CollisionHandler : MonoBehaviour
         StateMachine.instance.CheckForChange();
     }
 
-    public void ReverifyCumulState(out (RaycastHit hit,bool hasValue)[][] hits)
+    public void ReverifyCumulState(out (RaycastHit hit, bool hasValue)[][] hits)//export 2 valeurs optionel,aurait put être un simple returnType
     {
+        //initialisation pour le check
         Player.instance.cumulState.isGrounded = false;
         Player.instance.cumulState.isOnWall = false;
-        hits = new (RaycastHit hit,bool hasValue)[3][];
-        hits[0] = new (RaycastHit hit,bool hasValue)[groundCheckPos.Length];
-        hits[1] = new (RaycastHit hit,bool hasValue)[leftWallCheckPos.Length];
-        hits[2] = new (RaycastHit hit,bool hasValue)[rightWallCheckPos.Length];
-        if (distToCheck == 0) distToCheck = Mathf.Epsilon;
-        
-        (int grounded, int wall) validpoint=(0,0);
-        for (int i = 0; i < groundCheckPos.Length; i++)
-        {
+        if (distToCheck == 0) distToCheck = Mathf.Epsilon;//complétement useless btw
 
-            hits[0][i].hit = new RaycastHit();
-            hits[0][i].hasValue = false;
-            if (!Physics.Raycast(groundCheckPos[i].position, Vector3.down, out var hit, distToCheck)) continue;
-            validpoint.grounded++;
-            hits[0][i].hit = hit;
-            hits[0][i].hasValue = true;
-        }
-        for (int i = 0; i < rightWallCheckPos.Length; i++)
+        (int grounded, int wall) validpoint = (0, 0);
+        hits = new (RaycastHit hit, bool hasValue)[groups.Length][];
+        //
+        
+        //La boucle de Check
+       
+        for (var i = 0; i < groups.Length; i++)
         {
-            hits[2][i].hit = new RaycastHit();
-            hits[2][i].hasValue = false;
-            if (!Physics.Raycast(rightWallCheckPos[i].position, Vector3.right, out var hit, distToCheck)) continue;
-            validpoint.wall++;
-            hits[2][i].hit = hit;
-            hits[2][i].hasValue = true;
-        }
-        for (int i = 0; i < leftWallCheckPos.Length; i++)
-        {
-            hits[1][i].hit = new RaycastHit();
-            hits[1][i].hasValue = false;
-            if (!Physics.Raycast(leftWallCheckPos[i].position, Vector3.left, out var hit, distToCheck)) continue;
-            validpoint.wall++;
-            hits[1][i].hit = hit;
-            hits[1][i].hasValue = true;
+            //Pour chaque groupe dans groupe on initalise le bloc de retour
+            //C'est un array d'un structAnonyme (tuple) représentant chaque point de check : si il ont touché et quoi et comment.
+            hits[i] = new (RaycastHit hit, bool hasValue)[groups[i].group.Length];
+            
+            //La Methode pour vérifié un groupe entié (théoriquement paralalisable en multi-core et tout mais c'est deja largement overkill comme ça
+            ref var cache = ref (groups[i].groundOrWall ? ref validpoint.grounded : ref validpoint.wall);
+            //la méthode attend une ref, hors l'information de quoi lui envoé est dans le groupe, ptit ternaire qui renvoi la bonne valeur
+            //On utilise le ternaire car ça permet de mettre une condition simple(qui supporte les ref) de manniére rapide
+            
+            //check combien de point de source de raycast sont positif ...
+            CheckGroup(groups[i].group, i, ref cache,groups[i].dirToCheck, hits);
         }
         
-        
+        //...pour au final determiné si on est effectivement au sol ou au wall
         if (validpoint.grounded >= valideHitForGround) Player.instance.cumulState.isGrounded = true;
         if (validpoint.wall >= valideHitForWall) Player.instance.cumulState.isOnWall = true;
     }
+
     
-    
+    private void CheckGroup(Transform[] group, int associatedIndex, ref int categorie,Vector3 dir,
+        (RaycastHit hit, bool hasValue)[][] hits)
+    {
+        for (int i = 0; i < group.Length; i++)
+        {
+            //initialisation du bloc de retour n°3
+            hits[associatedIndex][i].hit = new RaycastHit();
+            hits[associatedIndex][i].hasValue = false;
+            //
+            if (!Physics.Raycast(group[i].position, dir, out var hit, distToCheck)) continue;
+            categorie++;//c'est par ref ducoups on modifie directment la valeur sans avoir à la retourné
+            hits[associatedIndex][i].hit = hit;
+            hits[associatedIndex][i].hasValue = true;
+        }
+    }
 }
+
+
+//J'ai tout écris mains (les fautes attestent) ,
+//pk un ternaire ?
+//pk par ref ,
+//pk un out et pas un simple return ? 
+//pk diable un systéme pratiquement prés à étre opti sur la ptn de lune pour un check de collision occurant chaque frame (voir plus)?
+//aucune idée ,j'ai ut la vision je suppose (je procrastine mon tool).
+//Je crois que je deviens fluent en C# c'est terrible

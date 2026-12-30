@@ -25,7 +25,7 @@ public class WallJumping : PlayerState
         {
             if (valueTuple.hasValue) answer.right++;
         }
-        Debug.Log(answer.right-answer.left);
+        
         orientationWhenEnteringState = (answer.right-answer.left) switch
         {
             0=>-orientationWhenEnteringState,
@@ -65,7 +65,6 @@ public class WallJumping : PlayerState
             }
 
             stateDatas = PossibleStateDatas[entrance];
-            Debug.Log(player.inputDir+" "+stateDatas.name);
         }
 
         base.OnUpdate();
