@@ -27,8 +27,13 @@ public class CollisionHandler : MonoBehaviour
 
     [Tooltip("puttin this value to 0 will make the value Epsilon")]
     [SerializeField] private float distToCheck = 0;
-    
-    
+
+
+    private void OnCollisionEnter()
+    {
+        StateMachine.instance.CheckForChange();
+    }
+
     public void ReverifyCumulState(out (RaycastHit hit,bool hasValue)[][] hits)
     {
         Player.instance.cumulState.isGrounded = false;

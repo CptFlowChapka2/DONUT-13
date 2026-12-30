@@ -20,6 +20,7 @@ public class Sliding : PlayerState
         base.OnEnter();
         t = 0;
         player.cumulState.currentAction = ActionState.Slide;
+        StateMachine.instance.CheckForChange();
         player.currentMovementVector = 
             new Vector3(incidenceVector.x+ 
                         ((Mathf.Abs(incidenceVector.y))*Mathf.Sign(incidenceVector.x))

@@ -14,6 +14,7 @@ public class WallJumping : PlayerState
         
         base.OnEnter();
         CollisionHandler.instance.ReverifyCumulState(out var hits);
+        StateMachine.instance.CheckForChange();
 
         (int left, int right) answer=(0,0);
         foreach (var valueTuple in hits[1])

@@ -31,6 +31,7 @@ public class FreeFall : PlayerState
         localYSpeed = movementWhenEnteringState.y;
 
         player.cumulState.currentAction = ActionState.None;
+        StateMachine.instance.CheckForChange();
         t = 0;
     }
 
