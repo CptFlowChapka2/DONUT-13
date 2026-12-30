@@ -31,7 +31,6 @@ public abstract class PlayerState : MonoBehaviour
         orientationWhenEnteringState = player.rightOriented;
         incidenceVector = player.rb.linearVelocity;
         relativity = (stateDatas.xSpeedIsRelative, stateDatas.ySpeedIsRelative);
-        
         spawnDebugStateOnScene();
     }
 
@@ -39,8 +38,9 @@ public abstract class PlayerState : MonoBehaviour
     {
         if (player.showDebugOnScene)
         {
-            TextMeshPro debugText = Instantiate(player.onSceneDebugText, player.transform.position + new Vector3(0, 0, -1f), transform.rotation);
-            debugText.text = name;
+            Debug.Log($"action{player.cumulState.currentAction}\ngrounded{player.cumulState.isGrounded}\nonWall{player.cumulState.isOnWall}");
+            //TextMeshPro debugText = Instantiate(player.onSceneDebugText, player.transform.position + new Vector3(0, 0, -1f), transform.rotation);
+            //debugText.text = name;
         }
     }
 

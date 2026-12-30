@@ -69,7 +69,7 @@ public class CollisionHandler : MonoBehaviour
             hits[1][i].hasValue = true;
         }
         
-
+        
         if (validpoint.grounded >= valideHitForGround) Player.instance.cumulState.isGrounded = true;
         if (validpoint.wall >= valideHitForWall) Player.instance.cumulState.isOnWall = true;
     }
