@@ -55,7 +55,7 @@ public class WallJumping : PlayerState
         {
             first = false;
             int entrance = player.inputDir;
-            if (player.inputDir != 0 && player.inputDir == (int)Mathf.Sign(incidenceVector.x))
+            if (player.inputDir != 0 && player.inputDir == -orientationWhenEnteringState)
             {
                 entrance = 1;
             }
