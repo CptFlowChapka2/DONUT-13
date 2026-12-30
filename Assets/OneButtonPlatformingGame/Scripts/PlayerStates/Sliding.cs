@@ -36,6 +36,12 @@ public class Sliding : PlayerState
             playerHeightWhileSliding / 2,
             player.meshRenderer.gameObject.transform.localScale.z);
         player.meshRenderer.gameObject.transform.localPosition = new Vector3(0, 1-playerHeightWhileSliding/2, 0);
+        if (player.boxCollider.Raycast(new Ray(player.boxCollider.bounds.center, Vector3.down), out var hit, player.yColiderHeight.y) &&
+            !hit.transform.gameObject.CompareTag(Player.PlayerTag))
+        {
+            Debug.Log("oi");
+            player.transform.position=new Vector3(player.transform.position.x,hit.point.z,player.transform.position.z);
+        }
     }
 
     public override void OnExit()
