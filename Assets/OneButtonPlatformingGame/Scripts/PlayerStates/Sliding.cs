@@ -20,6 +20,7 @@ public class Sliding : PlayerState
         base.OnEnter();
         t = 0;
         player.cumulState.currentAction = ActionState.Slide;
+        CollisionHandler.instance.ReverifyCumulState(out var hits);
         StateMachine.instance.CheckForChange();
         player.currentMovementVector = 
             new Vector3(incidenceVector.x+ 
