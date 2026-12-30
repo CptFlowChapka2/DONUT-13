@@ -11,6 +11,7 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        playerTag=TagHandle.GetExistingTag("Player");
     }
 
     #endregion
@@ -20,6 +21,9 @@ public class Player : MonoBehaviour
     [NonSerialized]public bool bufferWalled;
     public PlayerState playerState;
     public bool playerDead=false;
+    [NonSerialized]public TagHandle playerTag;
+
+    public static TagHandle PlayerTag => instance.playerTag;
 
     public bool debugVisual = false;
     [SerializeField] private float absoluteMaxSpeed = 30;

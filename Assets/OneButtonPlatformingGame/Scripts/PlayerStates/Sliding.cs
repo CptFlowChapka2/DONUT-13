@@ -39,15 +39,16 @@ public class Sliding : PlayerState
     public override void OnExit()
     {
         base.OnExit();
+        if (Physics.Raycast(player.transform.position, Vector3.up, out var hit,player.yColiderHeight.y)&&!hit.transform.gameObject.CompareTag(Player.PlayerTag))
+        {
+            Debug.DrawLine(player.transform.position,player.transform.position+ Vector3.up* player.yColiderHeight.y,Color.darkRed,50);
+            player.KillPlayer();
+        }
         Player.instance.boxCollider.size = Player.instance.yColiderHeight;
         player.meshRenderer.gameObject.transform.localScale = Vector3.one;
         Player.instance.boxCollider.center = Player.instance.yColiderCenter;
         player.meshRenderer.gameObject.transform.localPosition = new Vector3(0,1,0);
         
-        if (Physics.Raycast(player.transform.position, Vector3.up, 2))
-        {
-            player.KillPlayer();
-        }
     }
 
     public override FrameState ReadFrameState()

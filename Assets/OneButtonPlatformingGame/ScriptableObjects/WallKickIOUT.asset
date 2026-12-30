@@ -17,7 +17,7 @@ MonoBehaviour:
     anticipation: 3
     execution: 10
     recovery: 3
-  maxHeightThreshold: 500
+  maxHeightThreshold: 300
   maxXSpeedThreshold: 0
   maxYSpeedThreshold: 0
   xSpeedEachFrame:
@@ -25,7 +25,7 @@ MonoBehaviour:
   - 0
   - 0
   - 500
-  - 50
+  - 70
   - 50
   - 50
   - 50
@@ -42,19 +42,19 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 111
-  - 44.5
-  - 37.5
-  - 13.5
-  - 0
-  - -39.5
-  - -44
-  - -59.500004
-  - -62
+  - 138.66
+  - 49.39
+  - 25.53
+  - 20.03
+  - 26.89
+  - 26.86
+  - 12.89
   - 0
   - 0
-  - 0
-  - 0
+  - -24.63
+  - -27.83
+  - -34.59
+  - -33.13
   ySpeedIsRelative: 0
   debugColor: {r: 0.87169814, g: 0.8433165, b: 0, a: 1}
   debugAnticipationMesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}

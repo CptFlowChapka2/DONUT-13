@@ -4993,6 +4993,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FullPlayerLogic
       objectReference: {fileID: 0}
+    - target: {fileID: 2349864633752269641, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 7213095150344101065, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

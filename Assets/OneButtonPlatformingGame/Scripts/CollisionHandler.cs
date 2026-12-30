@@ -31,7 +31,6 @@ public class CollisionHandler : MonoBehaviour
         else if (Vector3.Angle(collision.GetContact(0).normal, Vector3.right ) <= maxAngleToBeGround 
                  ||Vector3.Angle(collision.GetContact(0).normal, Vector3.left ) <= maxAngleToBeGround )
         {
-            Debug.Log("walled");
             Player.instance.cumulState.isOnWall = true; 
         }
         StateMachine.instance.CheckForChange();
