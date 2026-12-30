@@ -65,7 +65,7 @@ public class WallJumping : PlayerState
             }
 
             stateDatas = PossibleStateDatas[entrance];
-            Debug.Log(orientationWhenEnteringState+" "+stateDatas.name);
+            Debug.Log(player.inputDir+" "+stateDatas.name);
         }
 
         base.OnUpdate();
