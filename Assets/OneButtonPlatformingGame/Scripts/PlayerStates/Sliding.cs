@@ -26,9 +26,6 @@ public class Sliding : PlayerState
                 , 0, 0);
         player.boxCollider.size = new Vector3(1,playerHeightWhileSliding,1);
         player.boxCollider.center = new Vector3(0, playerHeightWhileSliding/2, 0);
-        player.bufferGrounded = true;
-        player.cumulState.isGrounded=true;
-
         player.meshRenderer.gameObject.transform.localScale = new Vector3(
             player.meshRenderer.gameObject.transform.localScale.x,
             playerHeightWhileSliding / 2,
@@ -39,11 +36,6 @@ public class Sliding : PlayerState
     public override void OnExit()
     {
         base.OnExit();
-        if (Physics.Raycast(player.transform.position, Vector3.up, out var hit,player.yColiderHeight.y)&&!hit.transform.gameObject.CompareTag(Player.PlayerTag))
-        {
-            Debug.DrawLine(player.transform.position,player.transform.position+ Vector3.up* player.yColiderHeight.y,Color.darkRed,50);
-            player.KillPlayer();
-        }
         Player.instance.boxCollider.size = Player.instance.yColiderHeight;
         player.meshRenderer.gameObject.transform.localScale = Vector3.one;
         Player.instance.boxCollider.center = Player.instance.yColiderCenter;
@@ -67,7 +59,6 @@ public class Sliding : PlayerState
     public override void OnUpdate()
     {
         t++;
-        if(t==2)Player.instance.bufferGrounded = false;
         switch (ReadFrameState())
         {
             case FrameState.Anticipation:

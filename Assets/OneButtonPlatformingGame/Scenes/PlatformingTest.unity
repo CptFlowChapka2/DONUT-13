@@ -4953,49 +4953,9 @@ PrefabInstance:
       propertyPath: debugText
       value: 
       objectReference: {fileID: 822502695}
-    - target: {fileID: 1460343851376771584, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: PossibleStateDatas.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1460343851376771584, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: PossibleStateDatas.Array.data[1].key
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1460343851376771584, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: PossibleStateDatas.Array.data[2].key
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1460343851376771584, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: PossibleStateDatas.Array.data[0].value
-      value: 
-      objectReference: {fileID: 11400000, guid: 727eff5bd4b56be4580f0fc4d3130c6c, type: 2}
-    - target: {fileID: 1460343851376771584, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: PossibleStateDatas.Array.data[1].value
-      value: 
-      objectReference: {fileID: 11400000, guid: e0f0775a04d8c2d4c8fc5d33bd134456, type: 2}
-    - target: {fileID: 1460343851376771584, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: PossibleStateDatas.Array.data[2].value
-      value: 
-      objectReference: {fileID: 11400000, guid: 1f09f68621ef2204d9552c5894fad463, type: 2}
-    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[1].Value._serializedList.Array.data[0].Value
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[1].Value._serializedList.Array.data[1].Value
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[1].Value._serializedList.Array.data[2].Value
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 2286076615764769368, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: m_Name
       value: FullPlayerLogic
-      objectReference: {fileID: 0}
-    - target: {fileID: 2349864633752269641, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
-      propertyPath: m_TagString
-      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 7213095150344101065, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: m_LocalPosition.x

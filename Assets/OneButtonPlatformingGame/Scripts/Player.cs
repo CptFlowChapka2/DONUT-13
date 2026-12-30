@@ -17,8 +17,6 @@ public class Player : MonoBehaviour
     #endregion
 
     public CumulState cumulState;
-    [NonSerialized]public bool bufferGrounded;
-    [NonSerialized]public bool bufferWalled;
     public PlayerState playerState;
     public bool playerDead=false;
     [NonSerialized]public TagHandle playerTag;
@@ -109,33 +107,7 @@ public class Player : MonoBehaviour
         playerDead = true;
         meshRenderer.enabled = false;
     }
-
-    public void ChangeEnvironementState(int grounded, int walled)
-    {
-        if (bufferGrounded)
-        {
-            bufferGrounded = false;
-        }
-        else
-        {
-            cumulState.isGrounded = grounded switch
-            {
-                0=>cumulState.isGrounded,
-                1=>true,
-                -1=>false
-            };
-        }
-        if (bufferWalled) bufferWalled = false;
-        else
-        {
-            cumulState.isOnWall = walled switch
-            {
-                0=>cumulState.isOnWall,
-                1=>true,
-                -1=>false
-            };
-        }
-    }
+    
 }
 
 [Serializable]

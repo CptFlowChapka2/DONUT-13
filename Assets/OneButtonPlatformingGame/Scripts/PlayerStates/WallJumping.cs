@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class WallJumping : PlayerState
@@ -11,14 +13,30 @@ public class WallJumping : PlayerState
         
         
         base.OnEnter();
-        player.rightOriented = -player.rightOriented;
+        CollisionHandler.instance.ReverifyCumulState(out var hits);
+
+        (int left, int right) answer=(0,0);
+        foreach (var valueTuple in hits[1])
+        {
+            if (valueTuple.hasValue) answer.left++;
+        }
+        foreach (var valueTuple in hits[2])
+        {
+            if (valueTuple.hasValue) answer.right++;
+        }
+        Debug.Log(answer.right-answer.left);
+        orientationWhenEnteringState = (answer.right-answer.left) switch
+        {
+            0=>-orientationWhenEnteringState,
+            >=1=>-1,
+            <=-1=>1
+        } ;
+        player.rightOriented =orientationWhenEnteringState ;
         player.meshRenderer.gameObject.transform.forward = player.rightOriented switch
         {
-            1 => Vector3.right,
-            -1 => Vector3.left
+            >=1 => Vector3.right,
+            <=-1 => Vector3.left
         };
-        orientationWhenEnteringState = -orientationWhenEnteringState;
-        Debug.Log(orientationWhenEnteringState);
         player.cumulState.currentAction = ActionState.WallJump;
         first = true;
     }
@@ -46,7 +64,7 @@ public class WallJumping : PlayerState
             }
 
             stateDatas = PossibleStateDatas[entrance];
-            Debug.Log(player.inputDir+" "+stateDatas.name);
+            Debug.Log(orientationWhenEnteringState+" "+stateDatas.name);
         }
 
         base.OnUpdate();
