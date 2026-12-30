@@ -4957,6 +4957,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FullPlayerLogic
       objectReference: {fileID: 0}
+    - target: {fileID: 3435967868070088758, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: speedLimitBeforeNotAdding
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 6341970234775634226, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: groundCheckPos.Array.size
       value: 3

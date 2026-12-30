@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateData
   displayNameInEditor: WallKick
   framesDatas:
-    anticipation: 3
+    anticipation: 1
     execution: 10
     recovery: 3
   maxHeightThreshold: 300
@@ -24,37 +24,33 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  - 500
-  - 70
-  - 50
-  - 50
-  - 50
-  - 50
-  - 50
-  - 50
-  - 50
-  - 50
-  - 5
-  - 5
-  - 0
+  - 25
+  - 22
+  - 20
+  - 20
+  - 20
+  - 20
+  - 19
+  - 18
+  - 17
+  - 15
+  - 13
   xSpeedIsRelative: 0
   ySpeedEachFrame:
   - 0
   - 0
   - 0
-  - 138.66
-  - 49.39
-  - 25.53
-  - 20.03
-  - 26.89
-  - 26.86
-  - 12.89
-  - 0
-  - 0
-  - -24.63
-  - -27.83
-  - -34.59
-  - -33.13
+  - 30
+  - 28
+  - 25
+  - 21
+  - 20
+  - 16
+  - 12
+  - 9
+  - 7
+  - 6
+  - 4
   ySpeedIsRelative: 0
   debugColor: {r: 0.87169814, g: 0.8433165, b: 0, a: 1}
   debugAnticipationMesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
