@@ -72,6 +72,7 @@ public class Sliding : PlayerState
             case FrameState.Exectution:
                 if (player.currentMovementVector.magnitude<=absoluteValueForStopping)
                 {
+                    Debug.Log("sortit de slide car lent");
                     t = -nbrOfRelachementFrame-1;
                     player.currentMovementVector = Vector3.zero;
                     break;
