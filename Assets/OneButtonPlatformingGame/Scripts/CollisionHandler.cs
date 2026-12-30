@@ -31,6 +31,7 @@ public class CollisionHandler : MonoBehaviour
 
     private void OnCollisionEnter()
     {
+        ReverifyCumulState(out var hits);
         StateMachine.instance.CheckForChange();
     }
 
