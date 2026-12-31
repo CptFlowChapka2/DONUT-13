@@ -16,6 +16,7 @@ public class GroundPound : PlayerState
     public override void OnEnter()
     {
         base.OnEnter();
+        t = 0;
         posAtEntry = player.transform.position;
 
     }

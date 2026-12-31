@@ -66,12 +66,14 @@ public class Player : MonoBehaviour
                 ResetPosition();
             }
         }
-        VerifyOrientation();
+        if(cumulState.currentAction==ActionState.None)VerifyOrientation();
         debugText.text = playerState.name;
     }
 
-    private void VerifyOrientation()
+    public void VerifyOrientation()
     {
+        
+        
         if (inputDir > 0)
         {
             meshRenderer.gameObject.transform.forward = Vector3.right;

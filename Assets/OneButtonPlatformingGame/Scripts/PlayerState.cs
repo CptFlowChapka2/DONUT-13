@@ -10,6 +10,7 @@ public abstract class PlayerState : MonoBehaviour
     #region UniversalDrift
 
     [SerializeField] public bool canDrift;
+    [SerializeField] public bool canSwitchDirectionAtEnter=false;
 
     [Serializable]
     public struct DriftValue
@@ -55,6 +56,11 @@ public abstract class PlayerState : MonoBehaviour
         orientationWhenEnteringState = player.rightOriented;
         incidenceVector = player.rb.linearVelocity;
         relativity = (stateDatas.xSpeedIsRelative, stateDatas.ySpeedIsRelative);
+        if (canSwitchDirectionAtEnter)
+        {
+            player.VerifyOrientation();
+            orientationWhenEnteringState = player.inputDir;
+        }
         //only if debug
         spawnDebugStateOnScene();
     }
