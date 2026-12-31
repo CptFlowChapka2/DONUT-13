@@ -19,15 +19,25 @@ public class CollisionHandler : MonoBehaviour
     public struct CategorGroupePair
     {
         public Transform[] group;
+        [SerializeField]public Dictionary<ActionState, int[]> mask;
         public bool groundOrWall;
         public Vector3 dirToCheck;
+
+    }
+    [Serializable]
+    public struct ValidNbr
+    {
+        public int grounded;
+        public int walled;
 
     }
     //Manifesto plus bas
 
     [SerializeField] private CategorGroupePair[] groups = new CategorGroupePair[]{};
-    [SerializeField] private int valideHitForGround;
-    [SerializeField] private int valideHitForWall;
+    [SerializeField] private int defaultValideForGround = 2;
+    [SerializeField] private int defaultValideForWall = 2;
+    [SerializeField] private Dictionary<ActionState, ValidNbr> _validNbrsOverride;
+    
 
     [Tooltip("puttin this value to 0 will make the value Epsilon")] [SerializeField]
     private float distToCheck = 0;
@@ -64,25 +74,31 @@ public class CollisionHandler : MonoBehaviour
             //On utilise le ternaire car ça permet de mettre une condition simple(qui supporte les ref) de manniére rapide
             
             //check combien de point de source de raycast sont positif ...
-            CheckGroup(groups[i].group, i, ref cache,groups[i].dirToCheck, hits);
+            CheckGroup(groups[i], i, ref cache, hits);
         }
         
         //...pour au final determiné si on est effectivement au sol ou au wall
-        if (validpoint.grounded >= valideHitForGround) Player.instance.cumulState.isGrounded = true;
-        if (validpoint.wall >= valideHitForWall) Player.instance.cumulState.isOnWall = true;
+        if (validpoint.grounded >= (_validNbrsOverride.TryGetValue(Player.instance.cumulState.currentAction, out var value1) ?
+            value1.grounded : defaultValideForGround))
+            Player.instance.cumulState.isGrounded = true;
+        if (validpoint.wall >= (_validNbrsOverride.TryGetValue(Player.instance.cumulState.currentAction, out var value) ?
+                value.grounded : defaultValideForGround))
+            Player.instance.cumulState.isOnWall = true;
     }
 
     
-    private void CheckGroup(Transform[] group, int associatedIndex, ref int categorie,Vector3 dir,
+    private void CheckGroup(CategorGroupePair group, int associatedIndex,ref int categorie ,
         (RaycastHit hit, bool hasValue)[][] hits)
     {
-        for (int i = 0; i < group.Length; i++)
+        for (int i = 0; i < group.group.Length; i++)
         {
+            
             //initialisation du bloc de retour n°3
             hits[associatedIndex][i].hit = new RaycastHit();
             hits[associatedIndex][i].hasValue = false;
             //
-            if (!Physics.Raycast(group[i].position, dir, out var hit, distToCheck)) continue;
+            if(group.mask[Player.instance.cumulState.currentAction].Contains(i)) continue;
+            if (!Physics.Raycast(group.group[i].position, group.dirToCheck, out var hit, distToCheck)) continue;
             categorie++;//c'est par ref ducoups on modifie directment la valeur sans avoir à la retourné
             hits[associatedIndex][i].hit = hit;
             hits[associatedIndex][i].hasValue = true;
