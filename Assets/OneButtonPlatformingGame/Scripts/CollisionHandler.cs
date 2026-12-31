@@ -82,7 +82,7 @@ public class CollisionHandler : MonoBehaviour
             value1.grounded : defaultValideForGround))
             Player.instance.cumulState.isGrounded = true;
         if (validpoint.wall >= (_validNbrsOverride.TryGetValue(Player.instance.cumulState.currentAction, out var value) ?
-                value.grounded : defaultValideForGround))
+                value.walled : defaultValideForWall))
             Player.instance.cumulState.isOnWall = true;
     }
 
