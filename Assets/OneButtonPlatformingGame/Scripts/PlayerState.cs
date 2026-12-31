@@ -15,7 +15,6 @@ public abstract class PlayerState : MonoBehaviour
     public struct DriftValue
     {
         [SerializeField] public float airAccel;
-        [SerializeField] public float gravitySpeed;
         [SerializeField] public float speedLimitBeforeNotAdding;
         [Range(0, 1)] [SerializeField] public float weightBrutality;
     }
@@ -123,28 +122,28 @@ public abstract class PlayerState : MonoBehaviour
     {
         float outpout = player.currentMovementVector.x;
         //gestion en x
-        if (player.inputDir != 0)
+        if (player.inputDir == 0) return outpout;
+        
+        //cas dans le même sens
+        if ((outpout==0||Math.Sign(player.inputDir) == Math.Sign(outpout) )&&
+            Mathf.Abs(outpout) < drift.speedLimitBeforeNotAdding)
         {
-            //cas dans le même sens
-            if ((outpout == 0 || (int)Mathf.Sign(player.inputDir) == (int)Mathf.Sign(outpout)) &&
-                Mathf.Abs(outpout) < drift.speedLimitBeforeNotAdding)
-            {
-                outpout = Mathf.MoveTowards(
-                    outpout,
-                    player.inputDir * drift.speedLimitBeforeNotAdding,
-                    drift.airAccel * Time.fixedDeltaTime
-                );
-            }
-            //cas dans le sens inverse
-            else if ((int)Mathf.Sign(player.inputDir) != (int)Mathf.Sign(outpout))
-            {
-                //absolute oeuvre d'art
-                float weight =
-                    Mathf.Clamp(
-                        -(Mathf.Abs((drift.speedLimitBeforeNotAdding * player.inputDir) * Time.fixedDeltaTime -
-                                    outpout)) * drift.weightBrutality + 2, 1, Mathf.Infinity);
-                outpout += drift.airAccel * weight * player.inputDir * Time.fixedDeltaTime;
-            }
+            
+            outpout = Mathf.MoveTowards(
+                outpout,
+                player.inputDir * drift.speedLimitBeforeNotAdding,
+                drift.airAccel * Time.fixedDeltaTime
+            );
+        }
+        //cas dans le sens inverse
+        else if ((int)Mathf.Sign(player.inputDir) != (int)Mathf.Sign(outpout))
+        {
+            //absolute oeuvre d'art
+            float weight =
+                Mathf.Clamp(
+                    -(Mathf.Abs((drift.speedLimitBeforeNotAdding * player.inputDir) * Time.fixedDeltaTime -
+                                outpout)) * drift.weightBrutality + 2, 1, Mathf.Infinity);
+            outpout += drift.airAccel * weight * player.inputDir * Time.fixedDeltaTime;
         }
 
         return outpout;

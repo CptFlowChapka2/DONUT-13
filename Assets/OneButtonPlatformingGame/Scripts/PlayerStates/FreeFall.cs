@@ -4,10 +4,7 @@ using UnityEngine;
 
 public class FreeFall : PlayerState
 {
-    [SerializeField] private float airAccel;
     [SerializeField] private float gravitySpeed;
-    [SerializeField] private float speedLimitBeforeNotAdding;
-    [Range(0, 1)] [SerializeField] private float weightBrutality;
 
     private Vector3 movementWhenEnteringState;
     private float yPositionWhenEnteringState;
