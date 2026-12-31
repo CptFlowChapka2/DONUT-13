@@ -104,7 +104,28 @@ public class CollisionHandler : MonoBehaviour
             hits[associatedIndex][i].hasValue = true;
         }
     }
+    
+#if UNITY_EDITOR
+    
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color=Color.red;
+        foreach (var categorGroupePair in groups)
+        {
+            foreach (var transform1 in categorGroupePair.group)
+            {
+                Gizmos.DrawCube(transform1.position,new Vector3(0.01f,0.01f,0.6f));
+                Gizmos.DrawLine(transform1.position,transform1.position+categorGroupePair.dirToCheck*distToCheck);
+                
+            }
+        }
+    }
+
+
+#endif
+
 }
+
 
 
 //J'ai tout écris mains (les fautes attestent) ,

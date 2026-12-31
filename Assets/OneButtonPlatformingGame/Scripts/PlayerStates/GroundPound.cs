@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
 public class GroundPound : PlayerState
@@ -66,5 +67,6 @@ public class GroundPound : PlayerState
         public int from;
         public float speed;
     }
+    
 }
 

@@ -59,7 +59,7 @@ public abstract class PlayerState : MonoBehaviour
         if (canSwitchDirectionAtEnter)
         {
             player.VerifyOrientation();
-            orientationWhenEnteringState = player.inputDir;
+            orientationWhenEnteringState = player.inputDir==0 ?orientationWhenEnteringState :player.inputDir;
         }
         //only if debug
         spawnDebugStateOnScene();
