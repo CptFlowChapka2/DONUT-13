@@ -144,5 +144,8 @@ public enum ActionState
     Dive,
     Slide,
     GroundPound,
-    WallJump
+    WallJump,
+    SuperGroundPound,
+    SUpperCut,
+    SuperUpperCutReady
 }
