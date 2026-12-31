@@ -147,5 +147,6 @@ public enum ActionState
     WallJump,
     SuperGroundPound,
     SUpperCut,
-    SuperUpperCutReady
+    SuperUpperCutReady,
+    SlideWallBonk
 }

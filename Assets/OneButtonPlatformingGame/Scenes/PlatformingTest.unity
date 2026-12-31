@@ -3143,6 +3143,57 @@ MonoBehaviour:
     speedLimitBeforeNotAdding: 0
     weightBrutality: 0
   debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
+--- !u!1 &1155822250
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1155822251}
+  - component: {fileID: 1155822252}
+  m_Layer: 0
+  m_Name: SlideWallBonk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1155822251
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155822250}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.5597098, y: 5.656039, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1504871319002701029}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1155822252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155822250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c35b834c9b04797add9455e6c37e29d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneButtonPlatformingGame.Scripts.PlayerStates.SlideWallBonk
+  stateDatas: {fileID: 11400000, guid: ca7086bf312c96c4bbe3301eb098a8cc, type: 2}
+  canDrift: 0
+  drift:
+    airAccel: 0
+    speedLimitBeforeNotAdding: 0
+    weightBrutality: 0
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &1159629884
 GameObject:
   m_ObjectHideFlags: 0
@@ -5057,7 +5108,7 @@ PrefabInstance:
       objectReference: {fileID: 822502695}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.size
-      value: 9
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[5].Key
@@ -5070,9 +5121,13 @@ PrefabInstance:
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[7].Key
       value: 
-      objectReference: {fileID: 1504871319002701030}
+      objectReference: {fileID: 1155822252}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[8].Key
+      value: 
+      objectReference: {fileID: 1504871319002701030}
+    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[9].Key
       value: 
       objectReference: {fileID: 1504871319002701031}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
@@ -5081,6 +5136,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[8].Value._serializedList.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[9].Value._serializedList.Array.size
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
@@ -5097,6 +5156,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[8].Value._serializedList.Array.data[2].Key
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[9].Value._serializedList.Array.data[1].Key
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[9].Value._serializedList.Array.data[2].Key
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
@@ -5117,19 +5184,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[7].Value._serializedList.Array.data[0].Value
-      value: 4
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[7].Value._serializedList.Array.data[1].Value
-      value: 2
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[7].Value._serializedList.Array.data[2].Value
-      value: 2
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[8].Value._serializedList.Array.data[0].Value
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[8].Value._serializedList.Array.data[1].Value
@@ -5139,10 +5206,26 @@ PrefabInstance:
       propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[8].Value._serializedList.Array.data[2].Value
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[9].Value._serializedList.Array.data[0].Value
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[9].Value._serializedList.Array.data[1].Value
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1552288639710485823, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: actionsToPerformDependingOnPlayerState._serializedList.Array.data[9].Value._serializedList.Array.data[2].Value
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: allStates.Array.size
-      value: 35
+      value: 39
       objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[18].value
+      value: 
+      objectReference: {fileID: 1155822252}
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: allStates.Array.data[23].value
       value: 
@@ -5180,6 +5263,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 347962961}
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[35].value
+      value: 
+      objectReference: {fileID: 1155822252}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[36].value
+      value: 
+      objectReference: {fileID: 1155822252}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[37].value
+      value: 
+      objectReference: {fileID: 1155822252}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[38].value
+      value: 
+      objectReference: {fileID: 1155822252}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: allStates.Array.data[23].key.isOnWall
       value: 1
       objectReference: {fileID: 0}
@@ -5210,6 +5309,22 @@ PrefabInstance:
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: allStates.Array.data[34].key.isOnWall
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[35].key.isOnWall
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[36].key.isOnWall
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[37].key.isOnWall
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[38].key.isOnWall
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: allStates.Array.data[23].key.isGrounded
@@ -5253,6 +5368,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: allStates.Array.data[34].key.isGrounded
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[35].key.isGrounded
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[36].key.isGrounded
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[37].key.isGrounded
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[38].key.isGrounded
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
@@ -5302,6 +5433,22 @@ PrefabInstance:
     - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: allStates.Array.data[34].key.currentAction
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[35].key.currentAction
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[36].key.currentAction
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[37].key.currentAction
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1554379144418669206, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: allStates.Array.data[38].key.currentAction
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 2286076615764769368, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: m_Name
@@ -5424,6 +5571,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5228071171204924300, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 347962960}
+    - targetCorrespondingSourceObject: {fileID: 5228071171204924300, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1155822251}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
 --- !u!4 &1504871319002701029 stripped
