@@ -97,7 +97,7 @@ public class CollisionHandler : MonoBehaviour
             hits[associatedIndex][i].hit = new RaycastHit();
             hits[associatedIndex][i].hasValue = false;
             //
-            if(group.mask[Player.instance.cumulState.currentAction].Contains(i)) continue;
+            if(group.mask.ContainsKey(Player.instance.cumulState.currentAction)&&group.mask[Player.instance.cumulState.currentAction].Contains(i)) continue;
             if (!Physics.Raycast(group.group[i].position, group.dirToCheck, out var hit, distToCheck)) continue;
             categorie++;//c'est par ref ducoups on modifie directment la valeur sans avoir à la retourné
             hits[associatedIndex][i].hit = hit;
