@@ -50,6 +50,7 @@ public class CollisionHandler : MonoBehaviour
     }
 
     public void ReverifyCumulState(out (RaycastHit hit, bool hasValue)[][] hits)//export 2 valeurs optionel,aurait put être un simple returnType
+    //todo faire une copie de cette fonction qui retourne rien pour évité des opération inutile
     {
         //initialisation pour le check
         Player.instance.cumulState.isGrounded = false;
@@ -130,8 +131,8 @@ public class CollisionHandler : MonoBehaviour
 
 //J'ai tout écris mains (les fautes attestent) ,
 //pk un ternaire ?
-//pk par ref ,
+//pk par ref ?
 //pk un out et pas un simple return ? 
-//pk diable un systéme pratiquement prés à étre opti sur la ptn de lune pour un check de collision occurant chaque frame (voir plus)?
-//aucune idée ,j'ai ut la vision je suppose (je procrastine mon tool).
+//pk diable un systéme pratiquement prés à étre opti sur la lune pour un check de collision occurant chaque frame (voir plus)?
+//aucune idée ,j'ai ut la vision je suppose .
 //Je crois que je deviens fluent en C# c'est terrible
