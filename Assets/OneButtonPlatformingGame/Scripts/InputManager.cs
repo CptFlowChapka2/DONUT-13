@@ -21,6 +21,7 @@ public class InputManager : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if(player.playerDead)return;
         if (resetButtonAction.WasPerformedThisFrame())
         {
             Player.instance.ResetPosition();

@@ -13,6 +13,7 @@ public class Idle : PlayerState
     {
         base.OnEnter();
         player.cumulState.currentAction = ActionState.None;
+        StateMachine.instance.CheckForChange();
     }
 
     public override void OnExit()

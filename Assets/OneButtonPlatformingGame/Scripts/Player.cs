@@ -11,12 +11,17 @@ public class Player : MonoBehaviour
     private void Awake()
     {
         instance = this;
+        playerTag=TagHandle.GetExistingTag("Player");
     }
 
     #endregion
 
     public CumulState cumulState;
     public PlayerState playerState;
+    public bool playerDead=false;
+    [NonSerialized]public TagHandle playerTag;
+
+    public static TagHandle PlayerTag => instance.playerTag;
 
     public bool debugVisual = false;
     [SerializeField] private float absoluteMaxSpeed = 30;
@@ -27,6 +32,13 @@ public class Player : MonoBehaviour
     [SerializeField] public Rigidbody rb;
     [SerializeField] public MeshRenderer meshRenderer;
     [SerializeField] public MeshFilter meshFilter;
+    [SerializeField] public BoxCollider boxCollider;
+    [SerializeField] public Animator animator;
+    
+
+    [NonSerialized] public Vector3 yColiderCenter;
+    [NonSerialized] public Vector3 yColiderHeight;
+    
     
     public Vector3 currentMovementVector;
     [SerializeField] private TMP_Text debugText;  
@@ -37,16 +49,31 @@ public class Player : MonoBehaviour
     {
         cumulState = new CumulState(false, false, ActionState.None);
         rb.linearVelocity = new Vector3(0.1f, 0.1f, 0);
+        yColiderCenter = boxCollider.center;
+        yColiderHeight = boxCollider.size;
     }
-    
+
+    private float deathTimer;
+    [SerializeField]private float deathDuration;
     private void Update()
     {
-        VerifyOrientation();
+        if (playerDead)
+        {
+            deathTimer += Time.deltaTime;
+            if(deathTimer>=deathDuration)
+            {
+                deathTimer = 0;
+                ResetPosition();
+            }
+        }
+        if(cumulState.currentAction==ActionState.None)VerifyOrientation();
         debugText.text = playerState.name;
     }
 
-    private void VerifyOrientation()
+    public void VerifyOrientation()
     {
+        
+        
         if (inputDir > 0)
         {
             meshRenderer.gameObject.transform.forward = Vector3.right;
@@ -71,8 +98,18 @@ public class Player : MonoBehaviour
         transform.position = new Vector3(0,0,transform.position.z);
         rb.linearVelocity = Vector3.zero;
         cumulState = new CumulState();
+        playerDead = false;
+        meshRenderer.enabled = true;
+        
         StateMachine.instance.CheckForChange();
     }
+
+    public void KillPlayer()
+    {
+        playerDead = true;
+        meshRenderer.enabled = false;
+    }
+    
 }
 
 [Serializable]
@@ -109,5 +146,9 @@ public enum ActionState
     Dive,
     Slide,
     GroundPound,
-    WallJump
+    WallJump,
+    SuperGroundPound,
+    SUpperCut,
+    SuperUpperCutReady,
+    SlideWallBonk
 }

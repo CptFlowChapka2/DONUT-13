@@ -45,10 +45,11 @@ public class StateMachine : MonoBehaviour
 
     private void FixedUpdate()
     {
-        ActionTimer();   
+        CollisionHandler.instance.ReverifyCumulState(out var hit);
+        CheckForChange();
+        ActionTimer();
         player.playerState.OnUpdate();
         player.ApplyVelocityChange();
-        CheckForChange();
     }
 
     public void CheckForChange()
