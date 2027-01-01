@@ -106,24 +106,7 @@ public class CollisionHandler : MonoBehaviour
         }
     }
     
-#if UNITY_EDITOR
-    
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color=Color.red;
-        foreach (var categorGroupePair in groups)       
-        {
-            foreach (var transform1 in categorGroupePair.group)
-            {
-                Gizmos.DrawCube(transform1+transform.position,new Vector3(0.01f,0.01f,0.6f));
-                Gizmos.DrawLine(transform1+transform.position,transform.position+transform1+categorGroupePair.dirToCheck*distToCheck);
-                
-            }
-        }
-    }
 
-
-#endif
 
 }
 

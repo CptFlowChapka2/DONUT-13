@@ -30,7 +30,8 @@ public class CollisionHandlerTool : EditorTool
         var t = target as CollisionHandler;
         
         EditorGUI.BeginChangeCheck();
-       
+
+        Handles.color = Color.rebeccaPurple;
         Matrix4x4 matrix = Matrix4x4.TRS(t.transform.position, t.transform.rotation, Vector3.one);
         var toUpdateLater = new List<UpdateInfo>();
         using (new Handles.DrawingScope(matrix))
