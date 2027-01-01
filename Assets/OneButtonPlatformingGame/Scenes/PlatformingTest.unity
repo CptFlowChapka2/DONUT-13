@@ -5458,6 +5458,10 @@ PrefabInstance:
       value: FullPlayerLogic
       objectReference: {fileID: 0}
     - target: {fileID: 6341970234775634226, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
+      propertyPath: defaultValideForWall
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6341970234775634226, guid: 645b00c3f26e83347b3ff52efbf5d26c, type: 3}
       propertyPath: _validNbrs.Array.size
       value: 1
       objectReference: {fileID: 0}

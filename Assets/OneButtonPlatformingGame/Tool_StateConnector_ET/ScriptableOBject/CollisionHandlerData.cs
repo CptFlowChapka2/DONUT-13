@@ -19,7 +19,8 @@ namespace OneButtonPlatformingGame.Tool_StateConnector_ET.ScriptableOBject
             Dictionary<ActionState, CollisionHandler.ValidNbr> _vNBRover,
             float dtc)
         {
-            groups = gs;
+            groups = new CollisionHandler.CategorGroupePair[gs.Length];
+            gs.CopyTo(groups,0);
             defaultValideForGround = dVFG;
             defaultValideForWall = dVFW;
             _validNbrsOverride = new Dictionary<ActionState, CollisionHandler.ValidNbr>(_vNBRover);
