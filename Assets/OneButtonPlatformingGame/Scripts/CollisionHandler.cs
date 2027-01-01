@@ -18,7 +18,7 @@ public class CollisionHandler : MonoBehaviour
     [Serializable]
     public struct CategorGroupePair
     {
-        public Transform[] group;
+        public Vector3[] group;
         [SerializeField]public Dictionary<ActionState, int[]> mask;
         public bool groundOrWall;
         public Vector3 dirToCheck;
@@ -98,7 +98,7 @@ public class CollisionHandler : MonoBehaviour
             hits[associatedIndex][i].hasValue = false;
             //
             if(group.mask.ContainsKey(Player.instance.cumulState.currentAction)&&group.mask[Player.instance.cumulState.currentAction].Contains(i)) continue;
-            if (!Physics.Raycast(group.group[i].position, group.dirToCheck, out var hit, distToCheck)) continue;
+            if (!Physics.Raycast(group.group[i]+transform.position, group.dirToCheck, out var hit, distToCheck)) continue;
             categorie++;//c'est par ref ducoups on modifie directment la valeur sans avoir à la retourné
             hits[associatedIndex][i].hit = hit;
             hits[associatedIndex][i].hasValue = true;
@@ -110,12 +110,12 @@ public class CollisionHandler : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color=Color.red;
-        foreach (var categorGroupePair in groups)
+        foreach (var categorGroupePair in groups)       
         {
             foreach (var transform1 in categorGroupePair.group)
             {
-                Gizmos.DrawCube(transform1.position,new Vector3(0.01f,0.01f,0.6f));
-                Gizmos.DrawLine(transform1.position,transform1.position+categorGroupePair.dirToCheck*distToCheck);
+                Gizmos.DrawCube(transform1+transform.position,new Vector3(0.01f,0.01f,0.6f));
+                Gizmos.DrawLine(transform1+transform.position,transform.position+transform1+categorGroupePair.dirToCheck*distToCheck);
                 
             }
         }
