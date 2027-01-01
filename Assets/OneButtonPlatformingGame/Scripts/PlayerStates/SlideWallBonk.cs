@@ -11,10 +11,18 @@ namespace OneButtonPlatformingGame.Scripts.PlayerStates
             orientationWhenEnteringState = -orientationWhenEnteringState;
         }
 
+        public override void OnUpdate()
+        {
+            base.OnUpdate();
+            if (ReadFrameState() != FrameState.Relachement) return;
+            player.cumulState.currentAction = ActionState.None;
+            StateMachine.instance.CheckForChange();
+
+        }
+
         public override void OnExit()
         {
             base.OnExit();
-            StateMachine.instance.CheckForChange();
         }
     }
 }
