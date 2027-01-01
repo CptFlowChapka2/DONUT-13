@@ -17,13 +17,15 @@ public class WallJumping : PlayerState
         StateMachine.instance.CheckForChange();
 
         (int left, int right) answer=(0,0);
-        foreach (var valueTuple in hits[1])
+        
+        for (var i = 0; i < hits.Length; i++)
         {
-            if (valueTuple.hasValue) answer.left++;
-        }
-        foreach (var valueTuple in hits[2])
-        {
-            if (valueTuple.hasValue) answer.right++;
+            for (var i1 = 0; i1 < hits[i].Length; i1++)
+            {
+                if (!hits[i][i1].hasValue) continue;
+                if (CollisionHandler.instance.groups[i].dirToCheck == Vector3.left) answer.left++;
+                if (CollisionHandler.instance.groups[i].dirToCheck == Vector3.right) answer.right++;
+            }
         }
         
         orientationWhenEnteringState = (answer.right-answer.left) switch

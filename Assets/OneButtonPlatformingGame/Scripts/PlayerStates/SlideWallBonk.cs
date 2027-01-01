@@ -10,5 +10,11 @@ namespace OneButtonPlatformingGame.Scripts.PlayerStates
             player.cumulState.currentAction = ActionState.SlideWallBonk;
             orientationWhenEnteringState = -orientationWhenEnteringState;
         }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+            StateMachine.instance.CheckForChange();
+        }
     }
 }
