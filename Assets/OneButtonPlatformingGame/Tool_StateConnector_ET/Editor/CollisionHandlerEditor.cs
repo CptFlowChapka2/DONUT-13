@@ -28,27 +28,36 @@ public class CollisionHandlerEditor : Editor
         ObjectField so = new ObjectField();
         so.objectType = typeof(CollisionHandlerData);
         so.label = "select a save";
+        so.RegisterValueChangedCallback(evt =>
+        {
+            data = evt.newValue as CollisionHandlerData;
+        });
         group.Add(so);
-
-        data = so.value as CollisionHandlerData ;
-        
         var Load = new Button(LoadSO) { text = "Load" };
         group.Add(Load);
         var Save = new Button(SaveSO) { text = "Save" };
         group.Add(Save);
+        var SaveNew = new Button(SaveNewSO) { text = "Save as new" };
+        group.Add(SaveNew);
         
         root.Add(group);
         
-        root.Add(base.CreateInspectorGUI());
+        InspectorElement.FillDefaultInspector(root, serializedObject, this);
+        //ligne donné par l'inteligence artificel  , simplement add la base ne fonctionent pas.
+        //prombt : les element de base.CreateInspectorUi n'apparaise pas pouquoi ?
         
         return root;
     }
 
     private void LoadSO()
     {
-        Debug.Log("load");
+        Debug.Log(data.name);
     }
     private void SaveSO()
+    {
+        Debug.Log("Save");
+    }
+    private void SaveNewSO()
     {
         Debug.Log("Save");
     }
