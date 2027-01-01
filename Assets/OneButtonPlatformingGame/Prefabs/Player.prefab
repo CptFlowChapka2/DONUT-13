@@ -248,12 +248,19 @@ MonoBehaviour:
     isGrounded: 0
     isOnWall: 0
   playerState: {fileID: 0}
+  playerDead: 0
+  debugVisual: 0
   absoluteMaxSpeed: 30
   rb: {fileID: 5853862786912704322}
   meshRenderer: {fileID: 5086429511505572425}
   meshFilter: {fileID: 3543135647624423310}
+  boxCollider: {fileID: 0}
+  animator: {fileID: 0}
   currentMovementVector: {x: 0, y: 0, z: 0}
   debugText: {fileID: 0}
+  onSceneDebugText: {fileID: 0}
+  showDebugOnScene: 0
+  deathDuration: 0
 --- !u!1001 &5481596768498927557
 PrefabInstance:
   m_ObjectHideFlags: 0

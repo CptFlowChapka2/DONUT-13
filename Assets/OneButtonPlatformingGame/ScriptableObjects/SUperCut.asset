@@ -15,12 +15,30 @@ MonoBehaviour:
   displayNameInEditor: SUpperCut
   framesDatas:
     anticipation: 2
-    execution: 11
-    recovery: 3
-  maxHeightThreshold: 300
+    execution: 32
+    recovery: 0
+  maxHeightThreshold: 600
   maxXSpeedThreshold: 40
   maxYSpeedThreshold: 40
   xSpeedEachFrame:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   - 0
   - 0
   - 0
@@ -44,17 +62,35 @@ MonoBehaviour:
   - 30
   - 30
   - 30
-  - 30
-  - 30
-  - 30
-  - 30
-  - 25
-  - 20
-  - 15
-  - 10
-  - 10
-  - 5
-  - 5
+  - 27.33
+  - 24.33
+  - 26.06
+  - 27.26
+  - 26.93
+  - 23.93
+  - 26.46
+  - 21.4
+  - 21.26
+  - 16.53
+  - 15.46
+  - 13.8
+  - 15.4
+  - 8.39
+  - 10.19
+  - 4.93
+  - 5.73
+  - 3
+  - 2.66
+  - 5.59
+  - 2.86
+  - 3.13
+  - 5.46
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   ySpeedIsRelative: 0
   debugColor: {r: 0.8113208, g: 0, b: 0.14763169, a: 1}
   debugAnticipationMesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
