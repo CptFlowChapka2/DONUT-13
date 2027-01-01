@@ -14,7 +14,7 @@ namespace OneButtonPlatformingGame.Scripts.PlayerStates
         public override void OnUpdate()
         {
             base.OnUpdate();
-            if (ReadFrameState() != FrameState.Relachement) return;
+            if (StateMachine.instance.t == stateDatas.framesDatas.anticipation+stateDatas.framesDatas.execution+stateDatas.framesDatas.recovery) return;
             player.cumulState.currentAction = ActionState.None;
             StateMachine.instance.CheckForChange();
 
