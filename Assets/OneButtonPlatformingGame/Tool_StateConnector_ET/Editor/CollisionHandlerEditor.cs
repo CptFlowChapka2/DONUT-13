@@ -25,23 +25,29 @@ public class CollisionHandlerEditor : Editor
         group.style.flexDirection = FlexDirection.Row;
         group.style.paddingLeft = group.style.paddingRight = group.style.paddingTop = group.style.paddingBottom = 8;
 
+        //le field
         ObjectField so = new ObjectField();
         so.objectType = typeof(CollisionHandlerData);
         so.label = "select a save";
         so.RegisterValueChangedCallback(evt =>
         {
             data = evt.newValue as CollisionHandlerData;
-        });
+        });//fonctionne par event donc faut s'y conecté
         group.Add(so);
+        //
+        //el buton tm
         var Load = new Button(LoadSO) { text = "Load" };
         group.Add(Load);
         var Save = new Button(SaveSO) { text = "Save" };
         group.Add(Save);
         var SaveNew = new Button(SaveNewSO) { text = "Save as new" };
         group.Add(SaveNew);
+        //
         
+        //on ajoute le groupe complet
         root.Add(group);
         
+        //on remplit le reste de l'inspecteur comme normal
         InspectorElement.FillDefaultInspector(root, serializedObject, this);
         //ligne donné par l'inteligence artificel  , simplement add la base ne fonctionent pas.
         //prombt : les element de base.CreateInspectorUi n'apparaise pas pouquoi ?
