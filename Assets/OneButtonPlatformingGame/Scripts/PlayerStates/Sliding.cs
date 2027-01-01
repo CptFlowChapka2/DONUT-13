@@ -41,7 +41,7 @@ public class Sliding : PlayerState
             player.meshRenderer.gameObject.transform.localScale.x,
             playerHeightWhileSliding / 2,
             player.meshRenderer.gameObject.transform.localScale.z);
-        player.meshRenderer.gameObject.transform.localPosition = new Vector3(0, 1-playerHeightWhileSliding/2, 0);
+        player.meshRenderer.gameObject.transform.localPosition = new Vector3(0, playerHeightWhileSliding, 0);
 
         #endregion
         
