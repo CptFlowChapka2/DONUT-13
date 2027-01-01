@@ -18,7 +18,7 @@ public class CollisionHandler : MonoBehaviour
     [Serializable]
     public struct CategorGroupePair
     {
-        public Transform[] group;
+        public Vector3[] group;
         [SerializeField]public Dictionary<ActionState, int[]> mask;
         public bool groundOrWall;
         public Vector3 dirToCheck;
@@ -33,14 +33,14 @@ public class CollisionHandler : MonoBehaviour
     }
     //Manifesto plus bas
 
-    [SerializeField] private CategorGroupePair[] groups = new CategorGroupePair[]{};
+    [SerializeField] public CategorGroupePair[] groups = new CategorGroupePair[]{};
     [SerializeField] private int defaultValideForGround = 2;
     [SerializeField] private int defaultValideForWall = 2;
     [SerializeField] private Dictionary<ActionState, ValidNbr> _validNbrsOverride;
     
 
     [Tooltip("puttin this value to 0 will make the value Epsilon")] [SerializeField]
-    private float distToCheck = 0;
+    public float distToCheck = 0;
 
 
     private void OnCollisionEnter()
@@ -50,6 +50,7 @@ public class CollisionHandler : MonoBehaviour
     }
 
     public void ReverifyCumulState(out (RaycastHit hit, bool hasValue)[][] hits)//export 2 valeurs optionel,aurait put être un simple returnType
+    //todo faire une copie de cette fonction qui retourne rien pour évité des opération inutile
     {
         //initialisation pour le check
         Player.instance.cumulState.isGrounded = false;
@@ -98,31 +99,14 @@ public class CollisionHandler : MonoBehaviour
             hits[associatedIndex][i].hasValue = false;
             //
             if(group.mask.ContainsKey(Player.instance.cumulState.currentAction)&&group.mask[Player.instance.cumulState.currentAction].Contains(i)) continue;
-            if (!Physics.Raycast(group.group[i].position, group.dirToCheck, out var hit, distToCheck)) continue;
+            if (!Physics.Raycast(group.group[i]+transform.position, group.dirToCheck, out var hit, distToCheck)) continue;
             categorie++;//c'est par ref ducoups on modifie directment la valeur sans avoir à la retourné
             hits[associatedIndex][i].hit = hit;
             hits[associatedIndex][i].hasValue = true;
         }
     }
     
-#if UNITY_EDITOR
-    
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color=Color.red;
-        foreach (var categorGroupePair in groups)
-        {
-            foreach (var transform1 in categorGroupePair.group)
-            {
-                Gizmos.DrawCube(transform1.position,new Vector3(0.01f,0.01f,0.6f));
-                Gizmos.DrawLine(transform1.position,transform1.position+categorGroupePair.dirToCheck*distToCheck);
-                
-            }
-        }
-    }
 
-
-#endif
 
 }
 
@@ -130,8 +114,8 @@ public class CollisionHandler : MonoBehaviour
 
 //J'ai tout écris mains (les fautes attestent) ,
 //pk un ternaire ?
-//pk par ref ,
+//pk par ref ?
 //pk un out et pas un simple return ? 
-//pk diable un systéme pratiquement prés à étre opti sur la ptn de lune pour un check de collision occurant chaque frame (voir plus)?
-//aucune idée ,j'ai ut la vision je suppose (je procrastine mon tool).
+//pk diable un systéme pratiquement prés à étre opti sur la lune pour un check de collision occurant chaque frame (voir plus)?
+//aucune idée ,j'ai ut la vision je suppose .
 //Je crois que je deviens fluent en C# c'est terrible
