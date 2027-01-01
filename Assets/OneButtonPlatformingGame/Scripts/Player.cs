@@ -90,6 +90,27 @@ public class Player : MonoBehaviour
 
     public void ApplyVelocityChange()
     {
+        CollisionHandler.instance.ReverifyCumulState(out var hits);
+        StateMachine.instance.CheckForChange();
+        (int left, int right) answer=(0,0);
+        
+        for (var i = 0; i < hits.Length; i++)
+        {
+            for (var i1 = 0; i1 < hits[i].Length; i1++)
+            {
+                if (!hits[i][i1].hasValue) continue;
+                if (CollisionHandler.instance.groups[i].dirToCheck == Vector3.left) answer.left++;
+                if (CollisionHandler.instance.groups[i].dirToCheck == Vector3.right) answer.right++;
+            }
+        }
+        
+
+        
+        if(cumulState.isOnWall)currentMovementVector.x = (answer.left>=answer.right) switch {
+            true => Math.Sign(currentMovementVector.x)==-1 ? 0 : currentMovementVector.x ,
+            false => Math.Sign(currentMovementVector.x)==1 ? 0 : currentMovementVector.x
+        } ;
+        
         rb.linearVelocity = currentMovementVector.normalized * Mathf.Clamp(currentMovementVector.magnitude, -absoluteMaxSpeed, absoluteMaxSpeed);
     }
 
