@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f03b57fc16640b6bf5ba632ee0483fe, type: 3}
+  m_Name: DefaultPointsHitbox
+  m_EditorClassIdentifier: Assembly-CSharp::OneButtonPlatformingGame.Tool_StateConnector_ET.ScriptableOBject.CollisionHandlerData
+  groups:
+  - group:
+    - {x: 0, y: 1.4, z: 0}
+    - {x: 0, y: 0.8, z: 0}
+    - {x: 0, y: 0.2, z: 0}
+    mask:
+    - key: 2
+      value: 00000000i
+    groundOrWall: 0
+    dirToCheck: {x: -1, y: 0, z: 0}
+  - group:
+    - {x: 0, y: 1.4, z: 0}
+    - {x: 0, y: 0.8, z: 0}
+    - {x: 0, y: 0.2, z: 0}
+    mask:
+    - key: 2
+      value: 00000000i
+    groundOrWall: 0
+    dirToCheck: {x: 1, y: 0, z: 0}
+  - group:
+    - {x: -0.4, y: 0.549, z: 0}
+    - {x: 0, y: 0.549, z: 0}
+    - {x: 0.4, y: 0.549, z: 0}
+    mask: []
+    groundOrWall: 1
+    dirToCheck: {x: 0, y: -1, z: 0}
+  defaultValideForGround: 2
+  defaultValideForWall: 2
+  _validNbrsOverride:
+  - key: 2
+    value:
+      grounded: 2
+      walled: 1
+  distToCheck: 0.55

@@ -15,7 +15,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1988468656856929437
 Transform:
   m_ObjectHideFlags: 0
@@ -136,11 +136,63 @@ MonoBehaviour:
     speedLimitBeforeNotAdding: 0
     weightBrutality: 0
   debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
-  nbrOfAnticipationFrame: 3
+  nbrOfAnticipationFrame: 20
   tresholds:
   - from: 0
     speed: 80
-  distanceForSuperJump: 5
+  distanceForSuperJump: 2.7
+--- !u!1 &1661750426266220162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8507274318267530660}
+  - component: {fileID: 2994721012408616689}
+  m_Layer: 0
+  m_Name: SuperUppercutReady
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8507274318267530660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661750426266220162}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 12.9, z: -0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5228071171204924300}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2994721012408616689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661750426266220162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75f022f614e54e2ead098c86aea699ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneButtonPlatformingGame.Scripts.PlayerStates.SuperUppercutReady
+  stateDatas: {fileID: 11400000, guid: 014c5ed6ba3f41842897cb3088bec172, type: 2}
+  canDrift: 0
+  canSwitchDirectionAtEnter: 0
+  drift:
+    airAccel: 0
+    speedLimitBeforeNotAdding: 0
+    weightBrutality: 0
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &2147529273277654696
 GameObject:
   m_ObjectHideFlags: 0
@@ -156,7 +208,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3470895595694547752
 Transform:
   m_ObjectHideFlags: 0
@@ -401,7 +453,7 @@ MonoBehaviour:
           Value: 1
         - Key: 2
           Value: 1
-    - Key: {fileID: 6840584874789780589}
+    - Key: {fileID: 2994721012408616689}
       Value:
         _serializedList:
         - Key: 0
@@ -410,7 +462,7 @@ MonoBehaviour:
           Value: 7
         - Key: 2
           Value: 7
-    - Key: {fileID: 2245522987214722215}
+    - Key: {fileID: 7061400507560816041}
       Value:
         _serializedList:
         - Key: 0
@@ -419,7 +471,7 @@ MonoBehaviour:
           Value: 2
         - Key: 2
           Value: 2
-    - Key: {fileID: 7139700297691552228}
+    - Key: {fileID: 4095396914456375632}
       Value:
         _serializedList:
         - Key: 0
@@ -461,7 +513,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3034748200910285917
 Transform:
   m_ObjectHideFlags: 0
@@ -681,7 +733,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &347185210593232374
 Transform:
   m_ObjectHideFlags: 0
@@ -910,7 +962,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Diving
   stateDatas: {fileID: 11400000, guid: 5926c478e3d36834d9008b51b7e5710b, type: 2}
   canDrift: 0
-  canSwitchDirectionAtEnter: 0
+  canSwitchDirectionAtEnter: 1
   drift:
     airAccel: 0
     speedLimitBeforeNotAdding: 0
@@ -959,6 +1011,9 @@ Transform:
   - {fileID: 7417482415967022701}
   - {fileID: 9223305334595627667}
   - {fileID: 5104328130167443058}
+  - {fileID: 8507274318267530660}
+  - {fileID: 7464963392803100331}
+  - {fileID: 8272214217976706389}
   m_Father: {fileID: 7213095150344101065}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1554379144418669206
@@ -1068,7 +1123,7 @@ MonoBehaviour:
       currentAction: 3
       isGrounded: 1
       isOnWall: 1
-    value: {fileID: 7139700297691552228}
+    value: {fileID: 4095396914456375632}
   - key:
       currentAction: 5
       isGrounded: 0
@@ -1093,7 +1148,7 @@ MonoBehaviour:
       currentAction: 6
       isGrounded: 1
       isOnWall: 1
-    value: {fileID: 6840584874789780589}
+    value: {fileID: 2994721012408616689}
   - key:
       currentAction: 6
       isGrounded: 0
@@ -1108,7 +1163,7 @@ MonoBehaviour:
       currentAction: 6
       isGrounded: 1
       isOnWall: 0
-    value: {fileID: 6840584874789780589}
+    value: {fileID: 2994721012408616689}
   - key:
       currentAction: 8
       isGrounded: 1
@@ -1138,12 +1193,12 @@ MonoBehaviour:
       currentAction: 7
       isGrounded: 1
       isOnWall: 0
-    value: {fileID: 2245522987214722215}
+    value: {fileID: 7061400507560816041}
   - key:
       currentAction: 7
       isGrounded: 1
       isOnWall: 1
-    value: {fileID: 2245522987214722215}
+    value: {fileID: 7061400507560816041}
   - key:
       currentAction: 7
       isGrounded: 0
@@ -1153,22 +1208,22 @@ MonoBehaviour:
       currentAction: 9
       isGrounded: 1
       isOnWall: 0
-    value: {fileID: 7139700297691552228}
+    value: {fileID: 4095396914456375632}
   - key:
       currentAction: 9
       isGrounded: 0
       isOnWall: 1
-    value: {fileID: 7139700297691552228}
+    value: {fileID: 4095396914456375632}
   - key:
       currentAction: 9
       isGrounded: 1
       isOnWall: 1
-    value: {fileID: 7139700297691552228}
+    value: {fileID: 4095396914456375632}
   - key:
       currentAction: 9
       isGrounded: 0
       isOnWall: 0
-    value: {fileID: 7139700297691552228}
+    value: {fileID: 4095396914456375632}
 --- !u!1 &6358740761082807771
 GameObject:
   m_ObjectHideFlags: 0
@@ -1184,7 +1239,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3776918331335621997
 Transform:
   m_ObjectHideFlags: 0
@@ -1215,7 +1270,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7772662710352999756
 Transform:
   m_ObjectHideFlags: 0
@@ -1298,7 +1353,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2116016803049023743
 Transform:
   m_ObjectHideFlags: 0
@@ -1329,7 +1384,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &9153410856699361610
 Transform:
   m_ObjectHideFlags: 0
@@ -1360,7 +1415,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7082441092730970221
 Transform:
   m_ObjectHideFlags: 0
@@ -1376,6 +1431,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3997016473799108796}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7336821653314852340
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8272214217976706389}
+  - component: {fileID: 4095396914456375632}
+  m_Layer: 0
+  m_Name: SlideWallBonk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8272214217976706389
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7336821653314852340}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.5597098, y: 5.656039, z: 5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5228071171204924300}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4095396914456375632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7336821653314852340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c35b834c9b04797add9455e6c37e29d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneButtonPlatformingGame.Scripts.PlayerStates.SlideWallBonk
+  stateDatas: {fileID: 11400000, guid: ca7086bf312c96c4bbe3301eb098a8cc, type: 2}
+  canDrift: 0
+  canSwitchDirectionAtEnter: 0
+  drift:
+    airAccel: 0
+    speedLimitBeforeNotAdding: 0
+    weightBrutality: 0
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &7481574835086544106
 GameObject:
   m_ObjectHideFlags: 0
@@ -1435,6 +1542,58 @@ MonoBehaviour:
     value: {fileID: 11400000, guid: e0f0775a04d8c2d4c8fc5d33bd134456, type: 2}
   - key: -1
     value: {fileID: 11400000, guid: 1f09f68621ef2204d9552c5894fad463, type: 2}
+--- !u!1 &7764877465596607659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7464963392803100331}
+  - component: {fileID: 7061400507560816041}
+  m_Layer: 0
+  m_Name: SUpperCut
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7464963392803100331
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7764877465596607659}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 12.9, z: -0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5228071171204924300}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7061400507560816041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7764877465596607659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7244e8900cc445e6a2192d25b35bd66b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneButtonPlatformingGame.Scripts.PlayerStates.SUpperCut
+  stateDatas: {fileID: 11400000, guid: dd6747fd92aeb8346a73aefef0781b27, type: 2}
+  canDrift: 1
+  canSwitchDirectionAtEnter: 0
+  drift:
+    airAccel: 160
+    speedLimitBeforeNotAdding: 2000
+    weightBrutality: 0
+  debugmat: {fileID: 2100000, guid: d3a6d9537170f0541b7cd180698ebf05, type: 2}
 --- !u!1 &8218177498248590596
 GameObject:
   m_ObjectHideFlags: 0
@@ -1826,30 +1985,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollisionHandler
   groups:
   - group:
-    - {fileID: 3776918331335621997}
-    - {fileID: 2116016803049023743}
-    - {fileID: 7082441092730970221}
-    mask: []
-    groundOrWall: 1
-    dirToCheck: {x: 0, y: -1, z: 0}
-  - group:
-    - {fileID: 7772662710352999756}
-    - {fileID: 347185210593232374}
-    - {fileID: 3034748200910285917}
+    - {x: 0, y: 1.4, z: 0}
+    - {x: 0, y: 0.8, z: 0}
+    - {x: 0, y: 0.2, z: 0}
     mask:
     - key: 2
-      value: 02000000i
+      value: 00000000i
     groundOrWall: 0
     dirToCheck: {x: -1, y: 0, z: 0}
   - group:
-    - {fileID: 9153410856699361610}
-    - {fileID: 1988468656856929437}
-    - {fileID: 3470895595694547752}
+    - {x: 0, y: 1.4, z: 0}
+    - {x: 0, y: 0.8, z: 0}
+    - {x: 0, y: 0.2, z: 0}
     mask:
     - key: 2
-      value: 02000000i
+      value: 00000000i
     groundOrWall: 0
     dirToCheck: {x: 1, y: 0, z: 0}
+  - group:
+    - {x: -0.4, y: 0.549, z: 0}
+    - {x: 0, y: 0.549, z: 0}
+    - {x: 0.4, y: 0.549, z: 0}
+    mask: []
+    groundOrWall: 1
+    dirToCheck: {x: 0, y: -1, z: 0}
   defaultValideForGround: 2
   defaultValideForWall: 2
   _validNbrsOverride:
@@ -1857,7 +2016,7 @@ MonoBehaviour:
     value:
       grounded: 2
       walled: 1
-  distToCheck: 0.65
+  distToCheck: 0.55
 --- !u!1 &6204748088411740758 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4233532947741768718, guid: 989f0f66e3fed8f4f964bc6ff26cea4c, type: 3}
