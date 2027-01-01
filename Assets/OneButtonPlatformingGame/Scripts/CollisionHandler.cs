@@ -33,14 +33,14 @@ public class CollisionHandler : MonoBehaviour
     }
     //Manifesto plus bas
 
-    [SerializeField] private CategorGroupePair[] groups = new CategorGroupePair[]{};
+    [SerializeField] public CategorGroupePair[] groups = new CategorGroupePair[]{};
     [SerializeField] private int defaultValideForGround = 2;
     [SerializeField] private int defaultValideForWall = 2;
     [SerializeField] private Dictionary<ActionState, ValidNbr> _validNbrsOverride;
     
 
     [Tooltip("puttin this value to 0 will make the value Epsilon")] [SerializeField]
-    private float distToCheck = 0;
+    public float distToCheck = 0;
 
 
     private void OnCollisionEnter()

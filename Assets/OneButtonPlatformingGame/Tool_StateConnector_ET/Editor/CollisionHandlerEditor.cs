@@ -1,12 +1,11 @@
-using System;
+
 using System.Collections.Generic;
-using FMOD;
+
 using OneButtonPlatformingGame.Tool_StateConnector_ET.ScriptableOBject;
 using UnityEditor;
-using UnityEditor.Searcher;
+
 using UnityEditor.UIElements;
-using UnityEngine;
-using UnityEngine.UI;
+
 using UnityEngine.UIElements;
 using Button = UnityEngine.UIElements.Button;
 using Debug = UnityEngine.Debug;
@@ -17,6 +16,8 @@ using Debug = UnityEngine.Debug;
 [CustomEditor(typeof(CollisionHandler))]
 public class CollisionHandlerEditor : Editor
 {
+    #region Inspector
+
     private CollisionHandlerData data;
     private string newAssetName;
     public override VisualElement CreateInspectorGUI()
@@ -179,4 +180,9 @@ public class CollisionHandlerEditor : Editor
         AssetDatabase.CreateAsset(newSo, fullPath);
     }
     
+
+    #endregion
+    
+    
 }
+
