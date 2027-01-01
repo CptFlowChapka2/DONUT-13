@@ -13,8 +13,7 @@ public class Sliding : PlayerState
     [SerializeField] private List<SlideTresholds> SlideTresholdsList = new List<SlideTresholds>();
 
     private int t;
-
-    private (Vector3 startScale, Vector3 StartPosition) meshInfo;
+    
     
     public override void OnEnter()
     {
@@ -24,9 +23,6 @@ public class Sliding : PlayerState
         player.cumulState.currentAction = ActionState.Slide;
         CollisionHandler.instance.ReverifyCumulState(out var hits);
         StateMachine.instance.CheckForChange();
-
-        meshInfo.StartPosition = player.meshRenderer.gameObject.transform.localPosition;
-        meshInfo.startScale = player.meshRenderer.gameObject.transform.localScale;
         
         player.currentMovementVector = 
             new Vector3(incidenceVector.x+ 
@@ -65,9 +61,9 @@ public class Sliding : PlayerState
         #region Update les visuel et le collider
 
         Player.instance.boxCollider.size = Player.instance.yColiderHeight;
-        player.meshRenderer.gameObject.transform.localScale = meshInfo.startScale;
+        player.meshRenderer.gameObject.transform.localScale = Vector3.one;
         Player.instance.boxCollider.center = Player.instance.yColiderCenter;
-        player.meshRenderer.gameObject.transform.localPosition = meshInfo.StartPosition;
+        player.meshRenderer.gameObject.transform.localPosition = new Vector3(0,1,0);
 
         #endregion
         
