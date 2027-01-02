@@ -6,6 +6,7 @@ using UnityEngine;
 public class Sliding : PlayerState
 {
     [SerializeField] private float playerHeightWhileSliding = 2;
+    [Range(0,150)][SerializeField] private float percentOfYspeedKept = 100;
     
     [SerializeField] private float absoluteValueForStopping = 0;
     [SerializeField] private int nbrOfAnticipationFrame = 3;
@@ -25,8 +26,8 @@ public class Sliding : PlayerState
         StateMachine.instance.CheckForChange();
         
         player.currentMovementVector = 
-            new Vector3(incidenceVector.x+ 
-                        ((Mathf.Abs(incidenceVector.y))*Mathf.Sign(incidenceVector.x))
+            new Vector3(player.currentMovementVector.x+ 
+                        ((Mathf.Abs(player.currentMovementVector.y)*percentOfYspeedKept/100)*Mathf.Sign(player.currentMovementVector.x))
                 , 0, 0);
 
         #region Changement du collider et visuel
