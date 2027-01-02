@@ -43,10 +43,11 @@ public class CollisionHandler : MonoBehaviour
     public float distToCheck = 0;
 
 
-    private void OnCollisionEnter()
+    private void OnCollisionEnter(Collision collision)
     {
         ReverifyCumulState(out var hits);
         StateMachine.instance.CheckForChange();
+        if(collision.gameObject.gameObject.CompareTag("Death"))Player.instance.KillPlayer();
     }
 
     public void ReverifyCumulState(out (RaycastHit hit, bool hasValue)[][] hits)//export 2 valeurs optionel,aurait put être un simple returnType

@@ -64,6 +64,7 @@ public class Player : MonoBehaviour
             {
                 deathTimer = 0;
                 ResetPosition();
+                transform.position = new Vector3(0,0,transform.position.z);
             }
         }
         if(cumulState.currentAction==ActionState.None)VerifyOrientation();
@@ -90,6 +91,7 @@ public class Player : MonoBehaviour
 
     public void ApplyVelocityChange()
     {
+        if(playerDead)return;
         CollisionHandler.instance.ReverifyCumulState(out var hits);
         StateMachine.instance.CheckForChange();
         (int left, int right) answer=(0,0);
