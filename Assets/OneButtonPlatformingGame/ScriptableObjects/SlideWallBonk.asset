@@ -84,3 +84,6 @@ MonoBehaviour:
   debugAnticipationMesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
   debugExecutionMesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
   debugRelachementMesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+  debugSprite:
+    sprite: {fileID: 3376262582108525011, guid: 2bd15ab8e9c16804c8e66ccc40299f6b, type: 3}
+    material: {fileID: 2100000, guid: 210db0c3bbd7e5043abbee87f8d4abe3, type: 2}

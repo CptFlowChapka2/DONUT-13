@@ -24,6 +24,13 @@ public class PlayerStateData : ScriptableObject
     public Mesh debugAnticipationMesh;
     public Mesh debugExecutionMesh;
     public Mesh debugRelachementMesh;
+
+    public DebugSprite debugSprite;
+    [Serializable] public struct DebugSprite
+    {
+        public Sprite sprite;
+        public Material material;
+    }
 }
 
 [Serializable]
